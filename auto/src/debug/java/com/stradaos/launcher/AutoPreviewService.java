@@ -35,7 +35,17 @@ public final class AutoPreviewService extends Service {
             startForeground(77, new Notification.Builder(this, "p").setSmallIcon(R.drawable.aa_nav).setContentTitle("prueba").build());
         }
         getSharedPreferences("launcher", 0).edit().putBoolean("setup_done", true).putBoolean("home_never", true).apply();
-        reader = ImageReader.newInstance(1280, 720, PixelFormat.RGBA_8888, 2);
+        reader = ImageReader.newInstance(1280, 720, PixelFormat.RGBA_8888, 3);
+        // se toma cada cuadro nuevo (si no, la cola se llena y la pantalla virtual deja de entregar cuadros)
+        reader.setOnImageAvailableListener(new ImageReader.OnImageAvailableListener() {
+            public void onImageAvailable(ImageReader r) {
+                Image i = null;
+                try { i = r.acquireLatestImage(); } catch (Throwable ignored) { }
+                if (i == null) return;
+                if (last != null) last.close();
+                last = i;
+            }
+        }, h);
         surf = new AutoSurface(this);
         try {
             if (AutoSurface.appSupported()) surf.attachApp(reader.getSurface(), 1280, 720, 160);
@@ -91,16 +101,18 @@ public final class AutoPreviewService extends Service {
         } catch (Throwable e) { return false; }
     }
 
+    private Image last;
+
     private void save(String name) {
         try {
-            Image img = reader.acquireLatestImage();
+            Image img = last;
             if (img == null) { log.append("FALLO imagen vacía ").append(name).append('\n'); return; }
             Image.Plane p = img.getPlanes()[0];
             ByteBuffer buf = p.getBuffer();
             Bitmap full = Bitmap.createBitmap(p.getRowStride() / p.getPixelStride(), 720, Bitmap.Config.ARGB_8888);
             full.copyPixelsFromBuffer(buf);
             Bitmap b = Bitmap.createBitmap(full, 0, 0, 1280, 720);
-            img.close();
+            buf.rewind();
             FileOutputStream o = new FileOutputStream(getFileStreamPath(name));
             b.compress(Bitmap.CompressFormat.PNG, 100, o);
             o.close();
