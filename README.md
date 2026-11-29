@@ -35,13 +35,13 @@ Limba implicită este **româna**; din Setări → Aspect → Limbă poți alege
 
 ## 🚗 EvOS Auto (Android Auto)
 
-O a doua aplicație, pentru **telefon**: același cod EvOS plus partea de Android Auto (Car App Library, categoria „navigație”, deci se poate folosi și în timpul mersului). Pe ecranul mașinii apar harta EvOS cu traficul (Autobahn, surse publice, HERE, TomTom), evenimentele de pe drum (cu anunț sus și vocal), lista evenimentelor, benzinăriile cu prețuri (Tankerkönig), datele scanerului OBD (dacă e conectat la telefon) și straturile de trafic. Navigarea către un punct se deschide în aplicația de navigație din Android Auto.
+O a doua aplicație, pentru **telefon**: același cod EvOS plus partea de Android Auto (Car App Library, categoria „navigație”, deci se poate folosi și în timpul mersului). Pe ecranul mașinii se deschide **EvOS complet** (aceleași ecrane ca pe ecranul din mașină: hartă, trafic, muzică, vehicul, setări), cu butoanele Android Auto „Înapoi”, „Acasă” și „Doar harta”. Atingerile și derulările de pe ecranul mașinii merg în EvOS. În mișcare, video-ul e mereu acoperit. Aplicațiile altor producători deschise din EvOS (radio, browser…) se deschid pe telefon.
 
 1. Instalează `EvOS-Auto.apk` pe telefon cu un instalator care o marchează ca instalată din Google Play (de ex. KingInstaller). Android Auto arată aplicațiile făcute cu Car App Library doar dacă vin „din Play”.
-2. Deschide EvOS Auto o dată pe telefon: permite locația și setează sursele de trafic și cheile (Setări → Hartă). Sunt aceleași setări ca în EvOS.
+2. Deschide EvOS Auto o dată pe telefon: permite locația și, pe Android 10+, „Afișare peste alte aplicații” (fără ea, Android nu lasă EvOS să se deschidă în mașină cu telefonul blocat; pe telefon nu se afișează nimic). Setează sursele de trafic și cheile (Setări → Hartă); setările se pot copia din EvOS cu Copie de rezervă.
 3. În Android Auto: Setări → Personalizează lansatorul → bifează EvOS Auto, dacă nu apare.
 
-Versiunea de test (`EvOS-Auto-test.apk`) acceptă și Desktop Head Unit (DHU) pentru probe pe calculator.
+Dacă EvOS complet nu se poate deschide (Android 6–7), în Android Auto rămâne harta EvOS cu listele: evenimente, benzinării, vehicul, straturi.
 
 ## 🔒 Confidențialitate
 

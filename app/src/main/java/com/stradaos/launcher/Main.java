@@ -82,6 +82,8 @@ public class Main extends Activity {
     static CarToast carToast;
     /** EvOS Auto: esta instancia dibuja en la pantalla del carro (su vista está en esa pantalla, no en el teléfono). */
     boolean carHost() { return false; }
+    /** El panel de Android Auto/CarPlay del mapa: en Android Auto empieza plegado (ahí no sirve) y se recuerda aparte. */
+    private String aaPanelKey() { return carHost() ? "aa_panel_open_car" : "aa_panel_open"; }
     private boolean carResumed;
     static int RED_DARK = 0xFF2A1416;
 
@@ -982,7 +984,7 @@ public class Main extends Activity {
                     else if ("conauto".equals(d)) e.putBoolean("show_car", true);
                     else if ("normal".equals(d) || "compacta".equals(d) || "lateral".equals(d))
                         e.putString("dock_mode", "lateral".equals(d) ? "side" : "compacta".equals(d) ? "compact" : "normal");
-                    else if ("plegar".equals(d)) e.putBoolean("aa_panel_open", false);
+                    else if ("plegar".equals(d)) e.putBoolean(aaPanelKey(), false);
                     else if ("sinnombres".equals(d)) e.putBoolean("dock_labels", false);
                     else if ("railizq".equals(d) || "railder".equals(d)) e.putString("rail_side", "railizq".equals(d) ? "left" : "right");
                     else if ("siniconos".equals(d)) e.putBoolean("status_icons", false);
@@ -5453,7 +5455,7 @@ public class Main extends Activity {
         final float shift = 96 * s;
         final View[] moving = mapGaugeBox != null ? new View[]{panel, navBtn, handle, mapGaugeBox} : new View[]{panel, navBtn, handle};
         if (!hasPanel) handle.setVisibility(View.GONE);
-        final boolean open0 = prefs.getBoolean("aa_panel_open", true);
+        final boolean open0 = prefs.getBoolean(aaPanelKey(), !carHost());
         for (View v : moving) v.setTranslationY(open0 ? 0 : shift);
         chev.setRotation(open0 ? 90 : -90);
         // #68: lo que tapan abajo el panel y su flechita (abierto / plegado), para el carro «Abajo»
@@ -5463,7 +5465,7 @@ public class Main extends Activity {
         for (int k = 0; k < 2; k++) {
             final boolean show = k == 0;
             setOpen[k] = new Runnable() { public void run() {
-                prefs.edit().putBoolean("aa_panel_open", show).apply();
+                prefs.edit().putBoolean(aaPanelKey(), show).apply();
                 for (View v : moving) v.animate().translationY(show ? 0 : shift).setDuration(220);
                 chev.animate().rotation(show ? 90 : -90).setDuration(220);
                 if (liveMap != null) liveMap.setBottomCover(show ? coverOpen : coverShut);
@@ -5475,7 +5477,7 @@ public class Main extends Activity {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { y0 = e.getRawY(); return true; }
                 if (e.getActionMasked() != MotionEvent.ACTION_UP) return true;
                 float d = e.getRawY() - y0;
-                boolean isOpen = prefs.getBoolean("aa_panel_open", true);
+                boolean isOpen = prefs.getBoolean(aaPanelKey(), !carHost());
                 if (d < -12 * s) setOpen[0].run();
                 else if (d > 12 * s) setOpen[1].run();
                 else setOpen[isOpen ? 1 : 0].run();
@@ -12096,7 +12098,7 @@ public class Main extends Activity {
             .putBoolean("show_car", t.car).putBoolean("show_player", true)
             .putString("player_side", t.left ? "left" : "right")
             .putString("nav_btn_side", "auto")
-            .putBoolean("aa_panel_open", t.panel)
+            .putBoolean(aaPanelKey(), t.panel)
             .putString("dock_mode", t.compact ? "compact" : "normal")
             .remove("premium_theme");   // un tema gratis quita el premium
         if (!t.car) e.putBoolean("map_gauge", t.gauge).putBoolean("car_speed", true).putString("map_gauge_corner", t.corner);
