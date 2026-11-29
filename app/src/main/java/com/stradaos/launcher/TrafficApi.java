@@ -280,15 +280,10 @@ final class TrafficApi {
 
     private static String fmt(double v) { return String.format(Locale.US, "%.5f", v); }
 
-    /** «2026-11-29T08:15:00Z» → fecha y hora locales cortas. */
+    /** Fecha ISO (cualquier zona) → fecha y hora locales cortas. */
     static String when(String iso) {
-        if (iso == null || iso.length() < 16) return iso;
-        try {
-            java.text.SimpleDateFormat in = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-            in.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
-            String s = iso.length() >= 19 ? iso.substring(0, 19) : iso.substring(0, 16) + ":00";
-            java.util.Date d = in.parse(s);
-            return new java.text.SimpleDateFormat("dd.MM.yy HH:mm", Locale.US).format(d);
-        } catch (Throwable e) { return iso; }
+        long t = OpenTraffic.iso(iso);
+        if (t == 0) return iso;
+        return new java.text.SimpleDateFormat("dd.MM.yy HH:mm", Locale.US).format(new java.util.Date(t));
     }
 }

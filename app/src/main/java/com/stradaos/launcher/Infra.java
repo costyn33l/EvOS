@@ -249,7 +249,7 @@ final class Infra {
      * por delante. Devuelve true si apareció un aviso nuevo.
      */
     static boolean tick(final Context c, final double la, final double lo, float br, float kmh) {
-        boolean keyed = TrafficApi.wanted(c);
+        boolean keyed = TrafficApi.wanted(c) || OpenTraffic.wanted(c);
         if (!on(c) && !keyed) {
             if (!items.isEmpty() || wxEvent != null) { items = Collections.<Item>emptyList(); wxEvent = null; gen++; }
             inGermany = false;
@@ -390,8 +390,12 @@ final class Infra {
         }
         // HERE y TomTom (con la clave del usuario): en cualquier país; lo que ya trae otra fuente (mismo tipo, a menos
         // de 300 m) no se repite
+        // primero las fuentes públicas (datos abiertos de cada país), después HERE y TomTom
+        try { OpenTraffic.update(c, la, lo); } catch (Throwable e) { err = "Open data: " + e.getMessage(); }
         try { TrafficApi.update(c, la, lo); } catch (Throwable e) { err = "HERE/TomTom: " + e.getMessage(); }
-        for (Item it : TrafficApi.items(c)) {
+        List<Item> extra = OpenTraffic.items(c);
+        extra.addAll(TrafficApi.items(c));
+        for (Item it : extra) {
             if (it.type == CLOSED ? !layer(c, "infra_closed") : it.type == WORKS ? !layer(c, "infra_works")
                     : !layer(c, "infra_warn") && !layer(c, "infra_alert")) continue;
             boolean dup = false;
@@ -677,10 +681,24 @@ final class Infra {
         return b.toString().trim();
     }
 
+    /** Nombre y licencia de la fuente de un aviso (HERE, TomTom o datos abiertos). */
+    static String credit(String src) {
+        if (TrafficApi.HERE.equals(src)) return "© HERE";
+        if (TrafficApi.TOMTOM.equals(src)) return "© TomTom";
+        OpenTraffic.Src s = OpenTraffic.src(src);
+        return s != null ? s.credit + " (" + s.lic + ")" : String.valueOf(src);
+    }
+
     /** Detalle de un aviso de HERE o TomTom (su texto ya viene en el idioma de la app, si lo tienen). */
     private static String detailsApi(Item it) {
         StringBuilder b = new StringBuilder();
         if (it.sub != null) b.append(I18n.t("Tramo")).append(": ").append(it.sub).append('\n');
+        OpenTraffic.Src os = OpenTraffic.src(it.src);
+        if (it.text != null && os != null) {
+            // los textos de los datos abiertos vienen en el idioma del país
+            String ln = "fr".equals(os.id) ? "francés" : "es".equals(os.id) ? "español" : "fi".equals(os.id) ? "finés" : "neerlandés";
+            if (!("es".equals(os.id) && "es".equals(I18n.lang))) b.append(I18n.t("Texto original (" + ln + "):")).append('\n');
+        }
         if (it.text != null) b.append(it.text).append('\n');
         if (it.delayMin > 0) b.append(I18n.f("Retraso: %d min", it.delayMin)).append('\n');
         if (it.blocked) b.append(I18n.t("La vía está cerrada")).append('\n');
@@ -690,7 +708,7 @@ final class Infra {
         if (it.until != null) b.append(I18n.t("Hasta")).append(": ").append(TrafficApi.when(it.until)).append('\n');
         if (it.routeKm >= 0) b.append(I18n.f("En tu ruta, a %s km", String.format(I18n.num, "%.0f", it.routeKm))).append('\n');
         else if (it.distKm > 0) b.append(I18n.f("A %s km de ti", String.format(I18n.num, "%.1f", it.distKm))).append('\n');
-        b.append('\n').append(I18n.t("Fuente")).append(": ").append(TrafficApi.HERE.equals(it.src) ? "© HERE" : "© TomTom");
+        b.append('\n').append(I18n.t("Fuente")).append(": ").append(credit(it.src));
         return b.toString().trim();
     }
 
@@ -814,8 +832,10 @@ final class Infra {
     static String attribution() {
         List<Item> list = items;
         boolean ab = false, tk = false, pk = false, he = false, tt = false;
+        java.util.LinkedHashSet<String> od = new java.util.LinkedHashSet<String>();
         for (Item it : list) {
-            if (TrafficApi.HERE.equals(it.src)) he = true;
+            if (it.src != null && OpenTraffic.src(it.src) != null) od.add(credit(it.src));
+            else if (TrafficApi.HERE.equals(it.src)) he = true;
             else if (TrafficApi.TOMTOM.equals(it.src)) tt = true;
             else if (it.type <= REST) ab = true;
             else if (it.type == FUEL) tk = true;
@@ -825,6 +845,7 @@ final class Infra {
         if (ab) b.append(I18n.t("Tráfico: Die Autobahn GmbH des Bundes"));
         if (he) b.append(b.length() > 0 ? " · " : "").append("© HERE");
         if (tt) b.append(b.length() > 0 ? " · " : "").append("© TomTom");
+        for (String o : od) b.append(b.length() > 0 ? " · " : "").append(I18n.t("Tráfico")).append(": ").append(o);
         if (tk) b.append(b.length() > 0 ? " · " : "").append(I18n.t("Precios: Tankerkönig.de, CC BY 4.0, MTS-K"));
         if (pk && parkAttr != null) b.append(b.length() > 0 ? " · " : "").append(parkAttr);
         if (wxEvent != null && wxAttr != null) b.append(b.length() > 0 ? " · " : "").append(wxAttr);
@@ -930,6 +951,12 @@ final class Infra {
         if (updatedAt > 0) b.append("\n").append(I18n.t("Actualizado")).append(": ")
             .append(new java.text.SimpleDateFormat("HH:mm", Locale.US).format(new java.util.Date(updatedAt)));
         if (lastError != null) b.append("\n").append(I18n.t("Error")).append(": ").append(lastError);
+        for (OpenTraffic.Src o : OpenTraffic.SRC) {
+            if (o.at == 0 && o.error == null) continue;
+            b.append("\n\n").append(o.name).append(": ").append(I18n.f("%d avisos", o.items.size()));
+            if (o.at > 0) b.append(", ").append(new java.text.SimpleDateFormat("HH:mm", Locale.US).format(new java.util.Date(o.at)));
+            if (o.error != null) b.append("\n").append(I18n.t("Error")).append(": ").append(o.error);
+        }
         for (String sv : new String[]{TrafficApi.HERE, TrafficApi.TOMTOM}) {
             if (TrafficApi.at(sv) == 0 && TrafficApi.error(sv) == null) continue;
             b.append("\n\n").append(TrafficApi.HERE.equals(sv) ? "HERE" : "TomTom").append(": ")
@@ -943,6 +970,7 @@ final class Infra {
     /** Después de cambiar un ajuste: se vuelve a pedir y a armar todo. */
     static synchronized void reset() {
         TrafficApi.reset();
+        OpenTraffic.reset();
         ROADS.clear();
         tPark = tWx = 0;
         parkCity = wxCity = null;

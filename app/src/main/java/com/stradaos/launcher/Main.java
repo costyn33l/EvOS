@@ -5918,6 +5918,7 @@ public class Main extends Activity {
 
     /** Ajustes › Mapa › Tráfico en Alemania: cada capa se prende o se apaga. */
     private void infraSettings(LinearLayout body) {
+        openTrafficSettings(body);
         trafficKeySettings(body);
         LinearLayout g = section(body, "Tráfico en Alemania");
         final boolean on = Infra.on(this);
@@ -5989,6 +5990,31 @@ public class Main extends Activity {
                 new TB(Main.this, dlg()).raw().setTitle(I18n.t("Tráfico en Alemania")).setMessage(Infra.status())
                     .setPositiveButton("OK", null).show();
             }});
+    }
+
+    /** Fuentes públicas de tráfico (datos abiertos de cada país): encender o apagar cada una y ver su estado. */
+    private void openTrafficSettings(LinearLayout body) {
+        LinearLayout h = section(body, "Tráfico de fuentes públicas (datos abiertos)");
+        for (final OpenTraffic.Src o : OpenTraffic.SRC) {
+            boolean son = OpenTraffic.on(this, o.id);
+            String sub;
+            if (!son) sub = I18n.t("Accidentes, atascos, obras y cierres") + " · " + o.lic;
+            else if (o.error != null) sub = I18n.t("Error") + ": " + o.error;
+            else if (o.at > 0) sub = I18n.f("%d avisos", o.items.size()) + " · "
+                + new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new java.util.Date(o.at)) + " · " + o.lic;
+            else sub = I18n.t("Se descarga solo estando en ese país") + " · " + o.lic;
+            toggle(h, I18n.t(o.country) + " · " + o.name, sub, son, new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("od_" + o.id, i == 1).apply();
+                Infra.reset();
+                if (liveMap != null) liveMap.invalidate();
+                infraRedraw();
+            }});
+        }
+        row(h, "Sobre estas fuentes", "Licencias y qué se envía", null, new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle("Tráfico de fuentes públicas")
+                .setMessage("Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.")
+                .setPositiveButton("OK", null).show();
+        }});
     }
 
     /** HERE y TomTom con la clave de cada uno: encender, escribir la clave y ver el estado. */

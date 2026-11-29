@@ -97,6 +97,53 @@ public class Net {
         }
     }
 
+    /**
+     * Como get(), pero pide la respuesta comprimida (gzip) y la descomprime; también descomprime los archivos .gz.
+     * hdr: pares nombre, valor de cabeceras extra.
+     */
+    public static byte[] getZip(String url, int timeoutMs, String... hdr) throws Exception {
+        byte[] b;
+        try {
+            b = getH(url, timeoutMs, factory, hdr);
+        } catch (javax.net.ssl.SSLException e) {
+            if (factory == null || !url.startsWith("https")) throw e;
+            b = getH(url, timeoutMs, null, hdr);
+        }
+        if (b.length > 2 && (b[0] & 0xFF) == 0x1F && (b[1] & 0xFF) == 0x8B) {
+            java.util.zip.GZIPInputStream in = new java.util.zip.GZIPInputStream(new java.io.ByteArrayInputStream(b), 32768);
+            ByteArrayOutputStream out = new ByteArrayOutputStream(b.length * 8);
+            byte[] buf = new byte[32768];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close();
+            b = out.toByteArray();
+        }
+        return b;
+    }
+
+    private static byte[] getH(String url, int timeoutMs, SSLSocketFactory f, String... hdr) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        if (c instanceof HttpsURLConnection && f != null) ((HttpsURLConnection) c).setSSLSocketFactory(f);
+        c.setConnectTimeout(timeoutMs);
+        c.setReadTimeout(timeoutMs);
+        c.setRequestProperty("User-Agent", "EvOS/2.1 (Android head unit launcher)");
+        c.setRequestProperty("Accept-Encoding", "gzip");
+        for (int i = 0; i + 1 < hdr.length; i += 2) c.setRequestProperty(hdr[i], hdr[i + 1]);
+        try {
+            int code = c.getResponseCode();
+            if (code != 200) throw new Exception("HTTP " + code);
+            InputStream in = c.getInputStream();
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close();
+            return out.toByteArray();
+        } finally {
+            c.disconnect();
+        }
+    }
+
     /** Conexión configurada (TLS 1.2 y raíces actuales en Android 4.x) para descargas grandes por partes. */
     public static HttpURLConnection open(String url, int timeoutMs) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();

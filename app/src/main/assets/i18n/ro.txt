@@ -2268,3 +2268,20 @@ Inundación	Inundație
 Mal tiempo	Vreme rea
 Evento	Eveniment
 Transporte público	Transport public
+Tráfico	Trafic
+Francia	Franța
+España	Spania
+Países Bajos	Țările de Jos
+Finlandia	Finlanda
+Bélgica (Flandes)	Belgia (Flandra)
+Tráfico de fuentes públicas (datos abiertos)	Trafic din surse publice (date deschise)
+Accidentes, atascos, obras y cierres	Accidente, ambuteiaje, lucrări și drumuri închise
+Se descarga solo estando en ese país	Se descarcă doar când ești în acea țară
+Sobre estas fuentes	Despre aceste surse
+Licencias y qué se envía	Licențe și ce se trimite
+Tráfico de fuentes públicas	Trafic din surse publice
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Date deschise publicate de fiecare țară, fără cheie sau cont:\n\n• Țările de Jos: NDW (CC0)\n• Belgia (Flandra): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Franța: Bison Futé, rețeaua națională fără concesiune (Licence Ouverte)\n• Spania: DGT (CC BY)\n• Finlanda: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSe descarcă doar sursa țării în care ești, la cel puțin 10 minute; poziția ta nu se trimite. Textele sunt în limba țării. Datele rămân doar în memoria dispozitivului și sunt afișate cu sursa lor.
+Texto original (francés):	Text original (franceză):
+Texto original (español):	Text original (spaniolă):
+Texto original (finés):	Text original (finlandeză):
+Texto original (neerlandés):	Text original (neerlandeză):

@@ -2298,3 +2298,20 @@ Inundación	Flooding
 Mal tiempo	Bad weather
 Evento	Event
 Transporte público	Public transport
+Tráfico	Traffic
+Francia	France
+España	Spain
+Países Bajos	Netherlands
+Finlandia	Finland
+Bélgica (Flandes)	Belgium (Flanders)
+Tráfico de fuentes públicas (datos abiertos)	Traffic from public sources (open data)
+Accidentes, atascos, obras y cierres	Accidents, jams, roadworks and closures
+Se descarga solo estando en ese país	Downloaded only while you are in that country
+Sobre estas fuentes	About these sources
+Licencias y qué se envía	Licences and what is sent
+Tráfico de fuentes públicas	Traffic from public sources
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Open data published by each country, no key or account:\n\n• Netherlands: NDW (CC0)\n• Belgium (Flanders): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• France: Bison Futé, non-concession national network (Licence Ouverte)\n• Spain: DGT (CC BY)\n• Finland: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nOnly the source of the country you are in is downloaded, every 10 minutes at most; your position is not sent. Texts come in the country's language. The data stays only in the device's memory and is shown with its source.
+Texto original (francés):	Original text (French):
+Texto original (español):	Original text (Spanish):
+Texto original (finés):	Original text (Finnish):
+Texto original (neerlandés):	Original text (Dutch):
