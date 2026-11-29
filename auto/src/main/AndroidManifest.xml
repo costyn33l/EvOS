@@ -32,6 +32,7 @@
         <!-- EvOS completo en la pantalla de Android Auto (pantalla virtual): tarea aparte de la del teléfono -->
         <activity android:name="com.stradaos.launcher.AutoMain" android:label="${appLabel}" android:exported="false"
             android:taskAffinity="${applicationId}.carro" android:launchMode="singleTask" android:resizeableActivity="true"
+            android:allowEmbedded="true"
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density"
             android:windowSoftInputMode="adjustNothing"/>

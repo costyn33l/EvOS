@@ -70,17 +70,28 @@ final class AutoSurface {
         pres.setContentView(t);
         pres.show();
         app = true;
+        // Android abre la actividad aunque EvOS Auto esté en segundo plano solo si ya tiene una ventana visible:
+        // se espera a que la de arriba se haya dibujado y, si no se abrió, se prueba otra vez
+        launchTries = 0;
+        h.postDelayed(launch, 700);
+    }
+
+    private int launchTries;
+    private final Runnable launch = new Runnable() { public void run() {
+        if (!app || vd == null || AutoMain.current != null) return;
+        launchTries++;
         try {
             Intent i = new Intent(ctx, AutoMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ActivityOptions o = ActivityOptions.makeBasic();
             o.setLaunchDisplayId(displayId);
             ctx.startActivity(i, o.toBundle());
-            status = "abriendo EvOS";
+            status = "abriendo EvOS (" + launchTries + ")";
         } catch (Throwable e) {
             status = "no se abrió EvOS: " + e;
             Guard.log("AA app: " + e);
         }
-    }
+        if (launchTries < 4) h.postDelayed(this, 1500);
+    }};
 
     /** Abrió AutoMain en la pantalla virtual? */
     static boolean appOpen() { return AutoMain.current != null; }
@@ -148,6 +159,7 @@ final class AutoSurface {
     }
 
     void release() {
+        h.removeCallbacks(launch);
         AutoMain a = AutoMain.current;
         final Presentation p = pres;
         final VirtualDisplay v = vd;

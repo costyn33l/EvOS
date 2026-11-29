@@ -188,7 +188,7 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
                         CarToast.makeText(getCarContext(), I18n.t("No se pudo abrir EvOS completo: se muestra el mapa"), CarToast.LENGTH_LONG).show();
                         invalidate();
                     }
-                }}, 6000);
+                }}, 9000);
                 return;
             } catch (Throwable e) {
                 Guard.log("AA app: " + e);
