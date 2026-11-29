@@ -43,7 +43,7 @@ public final class AutoFgs extends Service {
                 }
                 b = new Notification.Builder(this, CH);
             } else b = new Notification.Builder(this);
-            Intent open = new Intent(this, Main.class);
+            Intent open = new Intent(this, AutoPhone.class);
             PendingIntent pi = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE);
             b.setSmallIcon(R.drawable.aa_nav)
                 .setContentTitle("EvOS · Android Auto")

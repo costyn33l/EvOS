@@ -92,10 +92,45 @@ final class AutoSurface {
     }
 
     private int launchTries;
+    private View overlay;
+
+    /** ¿Tiene EvOS Auto permiso de «Mostrar sobre otras apps»? (lo necesita en Android 14+ para abrir EvOS completo) */
+    static boolean overlayAllowed(Context c) {
+        return Build.VERSION.SDK_INT < 23 || android.provider.Settings.canDrawOverlays(c);
+    }
+
+    private void overlayOn() {
+        if (overlay != null || Build.VERSION.SDK_INT < 26 || !overlayAllowed(ctx)) return;
+        try {
+            android.view.WindowManager wm = (android.view.WindowManager) ctx.getApplicationContext().getSystemService(Context.WINDOW_SERVICE);
+            android.view.WindowManager.LayoutParams lp = new android.view.WindowManager.LayoutParams(1, 1,
+                android.view.WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                android.graphics.PixelFormat.TRANSLUCENT);
+            lp.gravity = Gravity.TOP | Gravity.START;
+            overlay = new View(ctx.getApplicationContext());
+            wm.addView(overlay, lp);
+            h.postDelayed(new Runnable() { public void run() { overlayOff(); } }, 8000);
+        } catch (Throwable e) {
+            overlay = null;
+            Guard.log("AA overlay: " + e);
+        }
+    }
+
+    private void overlayOff() {
+        if (overlay == null) return;
+        try {
+            ((android.view.WindowManager) ctx.getApplicationContext().getSystemService(Context.WINDOW_SERVICE)).removeView(overlay);
+        } catch (Throwable ignored) { }
+        overlay = null;
+    }
     private final Runnable launch = new Runnable() { public void run() {
         if (!app || vd == null || AutoMain.current != null) return;
         launchTries++;
         try {
+            // Android 14+: abrir desde segundo plano solo con «Mostrar sobre otras apps» y una ventana propia visible
+            // en el teléfono: una de 1×1 px, transparente y que no recibe toques, mientras se abre
+            overlayOn();
             // en el teléfono (invisible); su pantalla se muda aquí en AutoMain.onCreate
             Intent i = new Intent(ctx, AutoMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             ctx.startActivity(i);
@@ -174,6 +209,7 @@ final class AutoSurface {
 
     void release() {
         h.removeCallbacks(launch);
+        overlayOff();
         if (active == this) active = null;
         AutoMain a = AutoMain.current;
         final Presentation p = pres;

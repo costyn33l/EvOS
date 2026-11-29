@@ -2337,3 +2337,7 @@ Capas de tráfico	Traffic layers
 No se pudo abrir EvOS completo: se muestra el mapa	Couldn't open full EvOS: showing the map
 Atrás	Back
 Solo el mapa	Map only
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	For full EvOS, allow "Display over other apps" for EvOS Auto on the phone
+EvOS completo en Android Auto	Full EvOS in Android Auto
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	To open full EvOS on the car screen with the phone locked or in your pocket, Android requires EvOS Auto to "Display over other apps". Nothing is shown on the phone: it is only used to open EvOS in the car. Without it, Android Auto shows the map with the lists.
+Permitir	Allow

@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <!-- Android 10+: abrir EvOS completo en Android Auto con el teléfono en segundo plano -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <!-- Android Auto: plantillas de navegación y dibujar el mapa propio en la pantalla del carro -->
     <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES"/>
     <uses-permission android:name="androidx.car.app.ACCESS_SURFACE"/>
@@ -20,7 +22,7 @@
         <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc"/>
         <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1"/>
         <!-- en el teléfono: los ajustes de EvOS (mapa, tráfico, claves, escáner); no se ofrece como pantalla de inicio -->
-        <activity android:name="com.stradaos.launcher.Main" android:label="${appLabel}" android:exported="true"
+        <activity android:name="com.stradaos.launcher.AutoPhone" android:label="${appLabel}" android:exported="true"
             android:launchMode="singleTask" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:windowSoftInputMode="adjustNothing">
@@ -29,6 +31,9 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- el código de EvOS a veces se abre a sí mismo por nombre -->
+        <activity android:name="com.stradaos.launcher.Main" android:exported="false" android:launchMode="singleTask"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
         <!-- EvOS completo en la pantalla de Android Auto (pantalla virtual): tarea aparte de la del teléfono -->
         <activity android:name="com.stradaos.launcher.AutoMain" android:label="${appLabel}" android:exported="false"
             android:taskAffinity="${applicationId}.carro" android:launchMode="singleTask" android:resizeableActivity="true"
