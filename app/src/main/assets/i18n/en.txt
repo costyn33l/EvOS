@@ -2271,3 +2271,30 @@ Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con ani
 Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Cyberpunk showroom: a city at night with a neon bridge and wet asphalt, glass panels with blue and violet edges. Always dark.
 Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Racing showroom: carbon fibre, the track kerb under the car, shift lights and signal yellow. Always dark.
 Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	If you enjoy EvOS, give it a star on GitHub. That way more people find it.
+Tráfico de HERE y TomTom	HERE and TomTom traffic
+Tráfico de HERE	HERE traffic
+Tráfico de TomTom	TomTom traffic
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	With your HERE key: jams, accidents, roadworks and closures in any country
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	With your TomTom key: jams, accidents, roadworks and closures in any country
+Clave de HERE	HERE key
+Clave de TomTom	TomTom key
+Clave de HERE (API key)	HERE key (API key)
+Clave de TomTom (API key)	TomTom key (API key)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	You use your own account and key. The HERE and TomTom terms do not allow their data on screens installed in a vehicle without a contract with them: check them and decide.\n\nEvOS requests the events around you (about 50 km) every few minutes, only while the map receives your location; each request counts against your account. The data stays only in the device's memory and is shown with its source.
+Encender	Turn on
+Toca para escribirla. No la compartas	Tap to enter it. Don't share it
+La clave no parece válida: solo letras, números, «-» y «_»	The key doesn't look valid: only letters, digits, "-" and "_"
+Cómo conseguir las claves	How to get the keys
+HERE y TomTom	HERE and TomTom
+Claves de HERE y TomTom	HERE and TomTom keys
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: on platform.here.com create an app and generate an API key with access to "Traffic API v7".\n\nTomTom: on developer.tomtom.com, in your dashboard, the "My first API key" already works for "Traffic API".\n\nEnter each key here. It is stored only on this device, never shown in full and sent only to its own service. The data is shown with "© HERE" or "© TomTom".
+%d avisos	%d alerts
+Clave no válida o sin permiso para el tráfico	Invalid key or no traffic access
+Límite de consultas alcanzado	Request limit reached
+Tramo	Section
+Hielo	Ice
+Viento fuerte	Strong wind
+Inundación	Flooding
+Mal tiempo	Bad weather
+Evento	Event
+Transporte público	Public transport

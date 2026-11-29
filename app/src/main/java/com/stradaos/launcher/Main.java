@@ -5918,6 +5918,7 @@ public class Main extends Activity {
 
     /** Ajustes › Mapa › Tráfico en Alemania: cada capa se prende o se apaga. */
     private void infraSettings(LinearLayout body) {
+        trafficKeySettings(body);
         LinearLayout g = section(body, "Tráfico en Alemania");
         final boolean on = Infra.on(this);
         toggle(g, "Información de tráfico en Alemania", "Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania",
@@ -5988,6 +5989,61 @@ public class Main extends Activity {
                 new TB(Main.this, dlg()).raw().setTitle(I18n.t("Tráfico en Alemania")).setMessage(Infra.status())
                     .setPositiveButton("OK", null).show();
             }});
+    }
+
+    /** HERE y TomTom con la clave de cada uno: encender, escribir la clave y ver el estado. */
+    private void trafficKeySettings(LinearLayout body) {
+        LinearLayout h = section(body, "Tráfico de HERE y TomTom");
+        final String[][] sv = {
+            {TrafficApi.HERE, "Tráfico de HERE", "Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país",
+                "Clave de HERE", "Clave de HERE (API key)"},
+            {TrafficApi.TOMTOM, "Tráfico de TomTom", "Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país",
+                "Clave de TomTom", "Clave de TomTom (API key)"},
+        };
+        for (final String[] v : sv) {
+            final boolean son = TrafficApi.on(this, v[0]);
+            toggle(h, v[1], v[2], son, new IntCb() { public void on(int i) {
+                if (i == 1 && !prefs.getBoolean("tr_" + v[0] + "_ok", false)) {
+                    // la primera vez: lo que dicen sus condiciones sobre las pantallas del vehículo
+                    new TB(Main.this, dlg()).setTitle(v[1])
+                        .setMessage("Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.")
+                        .setPositiveButton("Encender", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                            prefs.edit().putBoolean("tr_" + v[0], true).putBoolean("tr_" + v[0] + "_ok", true).apply();
+                            Infra.reset();
+                            infraRedraw();
+                        }})
+                        .setNegativeButton("Cancelar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { infraRedraw(); }})
+                        .show();
+                    return;
+                }
+                prefs.edit().putBoolean("tr_" + v[0], i == 1).apply();
+                Infra.reset();
+                if (liveMap != null) liveMap.invalidate();
+                infraRedraw();
+            }});
+            if (!son) continue;
+            String key = TrafficApi.key(this, v[0]);
+            String st = key.length() == 0 ? I18n.t("Sin clave") : !TrafficApi.keyOk(key) ? I18n.t("No es válida")
+                : "••••" + key.substring(key.length() - 4);
+            String err = TrafficApi.error(v[0]);
+            String sub = err != null ? err : TrafficApi.at(v[0]) > 0 ? I18n.f("%d avisos", TrafficApi.count(v[0])) + " · "
+                + new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new java.util.Date(TrafficApi.at(v[0])))
+                : I18n.t("Toca para escribirla. No la compartas");
+            row(h, v[3], sub, st, new Runnable() { public void run() {
+                askText(I18n.t(v[4]), TrafficApi.key(Main.this, v[0]), new TextCb() { public void on(String k) {
+                    k = k.trim();
+                    if (k.length() > 0 && !TrafficApi.keyOk(k)) { toast("La clave no parece válida: solo letras, números, «-» y «_»"); return; }
+                    prefs.edit().putString("tr_" + v[0] + "_key", k).apply();
+                    Infra.reset();
+                    infraRedraw();
+                }});
+            }});
+        }
+        row(h, "Cómo conseguir las claves", "HERE y TomTom", null, new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle("Claves de HERE y TomTom")
+                .setMessage("HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».")
+                .setPositiveButton("OK", null).show();
+        }});
     }
 
     private IntCb infraCb(final String key) {

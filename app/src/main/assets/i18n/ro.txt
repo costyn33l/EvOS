@@ -2241,3 +2241,30 @@ Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con ani
 Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Showroom cyberpunk: oraș noaptea cu un pod de neon și asfalt ud, panouri de sticlă cu margini albastre și violet. Mereu întunecat.
 Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Showroom de curse: fibră de carbon, bordura pistei sub mașină, lumini de schimbare a treptei și galben de semnalizare. Mereu întunecat.
 Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	Dacă îți place EvOS, dă-i o stea pe GitHub. Așa îl găsesc mai mulți oameni.
+Tráfico de HERE y TomTom	Trafic HERE și TomTom
+Tráfico de HERE	Trafic HERE
+Tráfico de TomTom	Trafic TomTom
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	Cu cheia ta HERE: ambuteiaje, accidente, lucrări și drumuri închise în orice țară
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	Cu cheia ta TomTom: ambuteiaje, accidente, lucrări și drumuri închise în orice țară
+Clave de HERE	Cheie HERE
+Clave de TomTom	Cheie TomTom
+Clave de HERE (API key)	Cheie HERE (API key)
+Clave de TomTom (API key)	Cheie TomTom (API key)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Folosești contul și cheia ta. Condițiile HERE și TomTom nu permit folosirea datelor lor pe ecrane montate în vehicul fără un contract cu ei: verifică-le și decide tu.\n\nEvOS cere evenimentele din jur (circa 50 km) la câteva minute, doar cât timp harta primește locația; fiecare cerere se numără în contul tău. Datele rămân doar în memoria dispozitivului și sunt afișate cu sursa lor.
+Encender	Pornește
+Toca para escribirla. No la compartas	Atinge ca s-o scrii. Nu o împărtăși
+La clave no parece válida: solo letras, números, «-» y «_»	Cheia nu pare validă: doar litere, cifre, „-” și „_”
+Cómo conseguir las claves	Cum obții cheile
+HERE y TomTom	HERE și TomTom
+Claves de HERE y TomTom	Chei HERE și TomTom
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: pe platform.here.com creează o aplicație și generează o API key cu acces la „Traffic API v7”.\n\nTomTom: pe developer.tomtom.com, în panoul tău, cheia „My first API key” merge deja pentru „Traffic API”.\n\nScrie fiecare cheie aici. Se păstrează doar pe acest dispozitiv, nu se afișează întreagă și nu se trimite nimănui în afară de serviciul ei. Datele sunt afișate cu „© HERE” sau „© TomTom”.
+%d avisos	%d evenimente
+Clave no válida o sin permiso para el tráfico	Cheie invalidă sau fără acces la trafic
+Límite de consultas alcanzado	Limita de cereri a fost atinsă
+Tramo	Porțiune
+Hielo	Polei
+Viento fuerte	Vânt puternic
+Inundación	Inundație
+Mal tiempo	Vreme rea
+Evento	Eveniment
+Transporte público	Transport public

@@ -1367,8 +1367,9 @@ public class LiveMapView extends View {
         c.drawCircle(x, y + 2 * s, r + 1 * s, ip);
         ip.setColor(0xF0141619);
         c.drawCircle(x, y, r, ip);
-        if (Infra.on(getContext())) {          // un punto verde: la capa de Alemania está encendida
-            ip.setColor(Infra.inGermany ? 0xFF3DDC84 : 0xFF8A8F98);
+        boolean keyed = TrafficApi.wanted(getContext());
+        if (Infra.on(getContext()) || keyed) {          // un punto verde: hay una fuente de tráfico trabajando aquí
+            ip.setColor(Infra.inGermany || keyed && !Infra.items.isEmpty() ? 0xFF3DDC84 : 0xFF8A8F98);
             c.drawCircle(x + r * 0.62f, y - r * 0.62f, 5 * s, ip);
         }
         Bitmap g = infraIcon("layers");

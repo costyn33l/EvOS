@@ -54,6 +54,10 @@ final class Infra {
         float distKm;                  // al carro, en la última revisión
         float routeKm = -1;            // por la ruta, desde el carro (navegando); -1 si no está en la ruta
         boolean closed;                // gasolinera cerrada ahora
+        // de HERE o TomTom (src = TrafficApi.HERE / TOMTOM; null = Autobahn GmbH)
+        String src, text, from, until;
+        float lengthM = -1;
+        boolean major;
     }
 
     // ── lo que se ve ──
@@ -245,17 +249,20 @@ final class Infra {
      * por delante. Devuelve true si apareció un aviso nuevo.
      */
     static boolean tick(final Context c, final double la, final double lo, float br, float kmh) {
-        if (!on(c)) {
+        boolean keyed = TrafficApi.wanted(c);
+        if (!on(c) && !keyed) {
             if (!items.isEmpty() || wxEvent != null) { items = Collections.<Item>emptyList(); wxEvent = null; gen++; }
             inGermany = false;
             return false;
         }
         load(c);
         posLa = la; posLo = lo;
-        if (ROWS == 0) return false;
-        boolean de = germany(la, lo);
+        boolean de = on(c) && ROWS > 0 && germany(la, lo);
         if (de != inGermany) { inGermany = de; gen++; }
-        if (!de && !demo) return false;
+        if (!de && !demo && !keyed) {
+            if (!items.isEmpty()) { items = Collections.<Item>emptyList(); gen++; }
+            return false;
+        }
         long now = SystemClock.elapsedRealtime();
         boolean moved = Double.isNaN(cLat) || km(la, lo, cLat, cLon) > 8;
         if (!busy && (moved || now - lastRun > 60000)) {
@@ -308,11 +315,13 @@ final class Infra {
         // las autopistas a menos de 100 km del carro (máximo 30, de la más cercana a la más lejana)
         final Map<String, Double> roadKm = new HashMap<String, Double>();
         List<String> roads = new ArrayList<String>();
-        for (String r : roadsWithin(la, lo, RADIUS_KM, roadKm)) if (roads.size() < 30) roads.add(r);
+        // Autobahn GmbH e InfraNode: solo con la información de Alemania encendida y estando allí
+        boolean ab = on(c) && ROWS > 0 && (germany(la, lo) || demo);
+        if (ab) for (String r : roadsWithin(la, lo, RADIUS_KM, roadKm)) if (roads.size() < 30) roads.add(r);
         // navegando: además, las de toda la ruta que queda por delante (avisos y cierres de todo el camino)
         Nav.Route rt = Nav.active;
         double[] ahead = rt != null && rt.pts != null && rt.pts.length >= 4 ? routeAhead(rt, la, lo) : null;
-        if (ahead != null) {
+        if (ahead != null && ab) {
             Map<String, Integer> score = new HashMap<String, Integer>();
             for (int i = 0; i + 2 < ahead.length; i += 3) roadsNear(ahead[i], ahead[i + 1], score, 1);
             for (String r : score.keySet()) if (!roads.contains(r) && roads.size() < 40) { roads.add(r); roadKm.put(r, 999.0); }
@@ -349,7 +358,7 @@ final class Infra {
             } catch (Throwable e) { err = "Autobahn " + r + ": " + e.getMessage(); }
         }
         // ciudad más cercana (InfraNode): precios, estacionamientos, avisos meteorológicos
-        String[] ct = nearestCity(la, lo, 30);
+        String[] ct = ab ? nearestCity(la, lo, 30) : null;
         city = ct != null ? ct[0] : null;
         cityName = ct != null ? ct[3] : null;
         try {
@@ -378,6 +387,18 @@ final class Infra {
             }
             if (wWorks) for (Item it : rd.works) { onRoute(it, ahead); add(out, it, la, lo, RADIUS_KM); }
             for (Item it : rd.fixed) if (layer(c, it.type == CHARGE ? "infra_charge" : "infra_rest")) add(out, it, la, lo, RADIUS_KM);
+        }
+        // HERE y TomTom (con la clave del usuario): en cualquier país; lo que ya trae otra fuente (mismo tipo, a menos
+        // de 300 m) no se repite
+        try { TrafficApi.update(c, la, lo); } catch (Throwable e) { err = "HERE/TomTom: " + e.getMessage(); }
+        for (Item it : TrafficApi.items(c)) {
+            if (it.type == CLOSED ? !layer(c, "infra_closed") : it.type == WORKS ? !layer(c, "infra_works")
+                    : !layer(c, "infra_warn") && !layer(c, "infra_alert")) continue;
+            boolean dup = false;
+            for (Item o : out) if (o.type == it.type && km(o.lat, o.lon, it.lat, it.lon) < 0.3) { dup = true; break; }
+            if (dup) continue;
+            onRoute(it, ahead);
+            add(out, it, la, lo, RADIUS_KM);
         }
         // navegando: el suceso más cercano de la ruta que no se anunció todavía («En tu ruta, a 42 km: atasco»)
         if (ahead != null && layer(c, "infra_alert")) {
@@ -590,6 +611,7 @@ final class Infra {
      * retraso; y al final el texto original en alemán.
      */
     static String details(Item it) {
+        if (it.src != null) return detailsApi(it);
         StringBuilder b = new StringBuilder();
         if (it.sub != null && it.sub.length() > 0) b.append(I18n.t(it.type == REST ? "Hacia" : "Sentido")).append(": ").append(it.sub.replace("->", "→")).append('\n');
         if (it.heavy && it.event != null) b.append("• ").append(I18n.t(it.event)).append('\n');
@@ -652,6 +674,23 @@ final class Infra {
             b.append('\n').append(I18n.t("Texto original (alemán), Die Autobahn GmbH des Bundes:")).append('\n');
             for (String l : it.desc) if (l.trim().length() > 0) b.append(l.trim()).append('\n');
         }
+        return b.toString().trim();
+    }
+
+    /** Detalle de un aviso de HERE o TomTom (su texto ya viene en el idioma de la app, si lo tienen). */
+    private static String detailsApi(Item it) {
+        StringBuilder b = new StringBuilder();
+        if (it.sub != null) b.append(I18n.t("Tramo")).append(": ").append(it.sub).append('\n');
+        if (it.text != null) b.append(it.text).append('\n');
+        if (it.delayMin > 0) b.append(I18n.f("Retraso: %d min", it.delayMin)).append('\n');
+        if (it.blocked) b.append(I18n.t("La vía está cerrada")).append('\n');
+        if (it.lengthM > 0) b.append(I18n.t("Largo")).append(": ")
+            .append(it.lengthM >= 1000 ? String.format(I18n.num, "%.1f km", it.lengthM / 1000f) : Math.round(it.lengthM) + " m").append('\n');
+        if (it.from != null) b.append(I18n.t("Desde")).append(": ").append(TrafficApi.when(it.from)).append('\n');
+        if (it.until != null) b.append(I18n.t("Hasta")).append(": ").append(TrafficApi.when(it.until)).append('\n');
+        if (it.routeKm >= 0) b.append(I18n.f("En tu ruta, a %s km", String.format(I18n.num, "%.0f", it.routeKm))).append('\n');
+        else if (it.distKm > 0) b.append(I18n.f("A %s km de ti", String.format(I18n.num, "%.1f", it.distKm))).append('\n');
+        b.append('\n').append(I18n.t("Fuente")).append(": ").append(TrafficApi.HERE.equals(it.src) ? "© HERE" : "© TomTom");
         return b.toString().trim();
     }
 
@@ -774,14 +813,18 @@ final class Infra {
     /** Las fuentes de lo que está en el mapa, como piden sus licencias (una línea corta). */
     static String attribution() {
         List<Item> list = items;
-        boolean ab = false, tk = false, pk = false;
+        boolean ab = false, tk = false, pk = false, he = false, tt = false;
         for (Item it : list) {
-            if (it.type <= REST) ab = true;
+            if (TrafficApi.HERE.equals(it.src)) he = true;
+            else if (TrafficApi.TOMTOM.equals(it.src)) tt = true;
+            else if (it.type <= REST) ab = true;
             else if (it.type == FUEL) tk = true;
             else if (it.type == PARK) pk = true;
         }
         StringBuilder b = new StringBuilder();
         if (ab) b.append(I18n.t("Tráfico: Die Autobahn GmbH des Bundes"));
+        if (he) b.append(b.length() > 0 ? " · " : "").append("© HERE");
+        if (tt) b.append(b.length() > 0 ? " · " : "").append("© TomTom");
         if (tk) b.append(b.length() > 0 ? " · " : "").append(I18n.t("Precios: Tankerkönig.de, CC BY 4.0, MTS-K"));
         if (pk && parkAttr != null) b.append(b.length() > 0 ? " · " : "").append(parkAttr);
         if (wxEvent != null && wxAttr != null) b.append(b.length() > 0 ? " · " : "").append(wxAttr);
@@ -887,11 +930,19 @@ final class Infra {
         if (updatedAt > 0) b.append("\n").append(I18n.t("Actualizado")).append(": ")
             .append(new java.text.SimpleDateFormat("HH:mm", Locale.US).format(new java.util.Date(updatedAt)));
         if (lastError != null) b.append("\n").append(I18n.t("Error")).append(": ").append(lastError);
+        for (String sv : new String[]{TrafficApi.HERE, TrafficApi.TOMTOM}) {
+            if (TrafficApi.at(sv) == 0 && TrafficApi.error(sv) == null) continue;
+            b.append("\n\n").append(TrafficApi.HERE.equals(sv) ? "HERE" : "TomTom").append(": ")
+                .append(I18n.f("%d avisos", TrafficApi.count(sv)));
+            if (TrafficApi.at(sv) > 0) b.append(", ").append(new java.text.SimpleDateFormat("HH:mm", Locale.US).format(new java.util.Date(TrafficApi.at(sv))));
+            if (TrafficApi.error(sv) != null) b.append("\n").append(I18n.t("Error")).append(": ").append(TrafficApi.error(sv));
+        }
         return b.toString();
     }
 
     /** Después de cambiar un ajuste: se vuelve a pedir y a armar todo. */
     static synchronized void reset() {
+        TrafficApi.reset();
         ROADS.clear();
         tPark = tWx = 0;
         parkCity = wxCity = null;
