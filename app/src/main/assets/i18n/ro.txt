@@ -2304,3 +2304,6 @@ Códigos de error	Coduri de eroare
 Testigo de avería encendido	Martorul de avarie aprins
 Leyendo los datos del carro…	Se citesc datele mașinii…
 Capas de tráfico	Straturi de trafic
+No se pudo abrir EvOS completo: se muestra el mapa	EvOS complet nu s-a putut deschide: se afișează harta
+Atrás	Înapoi
+Solo el mapa	Doar harta

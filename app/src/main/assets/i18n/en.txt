@@ -2334,3 +2334,6 @@ Códigos de error	Trouble codes
 Testigo de avería encendido	Check engine light on
 Leyendo los datos del carro…	Reading the car data…
 Capas de tráfico	Traffic layers
+No se pudo abrir EvOS completo: se muestra el mapa	Couldn't open full EvOS: showing the map
+Atrás	Back
+Solo el mapa	Map only

@@ -1,7 +1,17 @@
 package com.stradaos.launcher;
 
+import android.app.ActivityOptions;
 import android.app.Presentation;
 import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+
+import java.lang.reflect.Field;
+import java.util.List;
 import android.graphics.Rect;
 import android.hardware.display.DisplayManager;
 import android.hardware.display.VirtualDisplay;
@@ -28,7 +38,65 @@ final class AutoSurface {
     private final Rect visible = new Rect();
     private int vLeft, vTop;                 // dónde quedó el mapa (puede empezar fuera, para centrar el carro)
 
+    /** true: EvOS completo (AutoMain) en la pantalla del carro; false: solo el mapa. */
+    boolean app;
+    private int displayId = -1;
+    String status = "";
+
     AutoSurface(Context ctx) { this.ctx = ctx; }
+
+    /** ¿Se puede abrir EvOS completo? (Android 8+: abrir una actividad en una pantalla virtual propia). */
+    static boolean appSupported() { return Build.VERSION.SDK_INT >= 26; }
+
+    /**
+     * EvOS completo en la superficie: primero una ventana propia en la pantalla virtual (así Android deja abrir la
+     * actividad aunque EvOS Auto esté en segundo plano en el teléfono) y después AutoMain en esa pantalla.
+     * Si no se abre en unos segundos, queda el mapa solo.
+     */
+    void attachApp(Surface surf, int w, int hh, int dpi) {
+        release();
+        sw = w; sh = hh;
+        s = Math.max(1f, dpi / 160f);
+        DisplayManager dm = (DisplayManager) ctx.getSystemService(Context.DISPLAY_SERVICE);
+        vd = dm.createVirtualDisplay("EvOS Android Auto", sw, sh, dpi, surf, 0);
+        displayId = vd.getDisplay().getDisplayId();
+        pres = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        TextView t = new TextView(pres.getContext());
+        t.setText("EvOS");
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextSize(28);
+        t.setGravity(Gravity.CENTER);
+        t.setBackgroundColor(0xFF0D0E11);
+        pres.setContentView(t);
+        pres.show();
+        app = true;
+        try {
+            Intent i = new Intent(ctx, AutoMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ActivityOptions o = ActivityOptions.makeBasic();
+            o.setLaunchDisplayId(displayId);
+            ctx.startActivity(i, o.toBundle());
+            status = "abriendo EvOS";
+        } catch (Throwable e) {
+            status = "no se abrió EvOS: " + e;
+            Guard.log("AA app: " + e);
+        }
+    }
+
+    /** Abrió AutoMain en la pantalla virtual? */
+    static boolean appOpen() { return AutoMain.current != null; }
+
+    /** Pasa a mostrar solo el mapa en la misma pantalla virtual (si EvOS no se pudo abrir). */
+    void showMapOnly() {
+        if (pres == null || vd == null) return;
+        app = false;
+        FrameLayout root = new FrameLayout(pres.getContext());
+        root.setBackgroundColor(0xFF15171C);
+        map = new LiveMapView(pres.getContext(), s, 0);
+        map.setOwnButtons(true);
+        root.addView(map);
+        layoutMap();
+        pres.setContentView(root);
+    }
 
     void attach(Surface surf, int w, int hh, int dpi) {
         release();
@@ -53,6 +121,14 @@ final class AutoSurface {
         layoutMap();
     }
 
+    /** Lo que nunca tapan los botones de Android Auto: EvOS completo deja libre el resto. */
+    void setStable(Rect r) {
+        if (sw <= 0 || r == null || r.isEmpty()) return;
+        AutoMain.inset.set(Math.max(0, r.left), Math.max(0, r.top), Math.max(0, sw - r.right), Math.max(0, sh - r.bottom));
+        AutoMain a = AutoMain.current;
+        if (a != null) a.applyInset();
+    }
+
     /**
      * El mapa cubre toda la pantalla del carro, pero su centro (donde va el carro) queda en el centro de lo que se ve
      * entre los botones y tarjetas de Android Auto: la vista se hace más grande y se corre lo necesario.
@@ -72,16 +148,76 @@ final class AutoSurface {
     }
 
     void release() {
-        try { if (pres != null) pres.dismiss(); } catch (Throwable ignored) { }
-        try { if (vd != null) vd.release(); } catch (Throwable ignored) { }
-        pres = null; vd = null; map = null;
+        AutoMain a = AutoMain.current;
+        final Presentation p = pres;
+        final VirtualDisplay v = vd;
+        pres = null; vd = null; map = null; displayId = -1;
+        if (a != null) {
+            // primero se cierra EvOS de la pantalla del carro (si no, Android lo pasaría a la del teléfono)
+            try { a.finish(); } catch (Throwable ignored) { }
+            h.postDelayed(new Runnable() { public void run() {
+                try { if (p != null) p.dismiss(); } catch (Throwable ignored) { }
+                try { if (v != null) v.release(); } catch (Throwable ignored) { }
+            }}, 800);
+            return;
+        }
+        try { if (p != null) p.dismiss(); } catch (Throwable ignored) { }
+        try { if (v != null) v.release(); } catch (Throwable ignored) { }
+    }
+
+    // ── EvOS completo: los toques van a la ventana de arriba (la actividad o un diálogo abierto) ──
+
+    private static Field viewsField;
+
+    /** La ventana propia de más arriba en la pantalla del carro (un diálogo, si hay uno abierto). */
+    private View topWindow() {
+        try {
+            if (viewsField == null) {
+                Class<?> g = Class.forName("android.view.WindowManagerGlobal");
+                viewsField = g.getDeclaredField("mViews");
+                viewsField.setAccessible(true);
+            }
+            Object wmg = Class.forName("android.view.WindowManagerGlobal").getMethod("getInstance").invoke(null);
+            @SuppressWarnings("unchecked") List<View> l = (List<View>) viewsField.get(wmg);
+            synchronized (wmg) {
+                for (int i = l.size() - 1; i >= 0; i--) {
+                    View v = l.get(i);
+                    if (v == null || v.getDisplay() == null || v.getDisplay().getDisplayId() != displayId) continue;
+                    if (v.getWindowVisibility() != View.VISIBLE || !v.isShown()) continue;
+                    if (pres != null && v == pres.getWindow().getDecorView()) continue;
+                    return v;
+                }
+            }
+        } catch (Throwable e) {
+            if (!status.startsWith("ventanas")) status = "ventanas: " + e;
+        }
+        AutoMain a = AutoMain.current;
+        return a != null ? a.getWindow().getDecorView() : null;
+    }
+
+    private void appTouch(View w, int action, float x, float y, long down) {
+        int[] loc = new int[2];
+        w.getLocationOnScreen(loc);
+        MotionEvent e = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x - loc[0], y - loc[1], 0);
+        try { w.dispatchTouchEvent(e); } finally { e.recycle(); }
+    }
+
+    private View dragWin;
+
+    /** Atrás en EvOS completo (cierra el diálogo de arriba o vuelve). */
+    void back() {
+        View w = topWindow();
+        if (w == null) return;
+        w.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK));
+        w.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK));
     }
 
     // ── gestos ──
     private long dragDown;
     private float px, py, scaleAcc;
     private final Runnable dragEnd = new Runnable() { public void run() {
-        if (map != null && dragDown != 0) touch(MotionEvent.ACTION_UP, px, py, dragDown);
+        if (app) { if (dragWin != null && dragDown != 0) appTouch(dragWin, MotionEvent.ACTION_UP, px, py, dragDown); dragWin = null; }
+        else if (map != null && dragDown != 0) touch(MotionEvent.ACTION_UP, px, py, dragDown);
         dragDown = 0;
     }};
 
@@ -93,6 +229,26 @@ final class AutoSurface {
 
     /** Arrastrar (dx, dy: lo que se movió desde la vez anterior, como GestureDetector). */
     void scroll(float dx, float dy) {
+        if (app) {
+            if (dragDown == 0) {
+                dragWin = topWindow();
+                if (dragWin == null) return;
+                dragDown = SystemClock.uptimeMillis();
+                // empieza en el centro de la ventana de arriba (un diálogo) o de lo que se ve
+                int[] loc = new int[2];
+                dragWin.getLocationOnScreen(loc);
+                boolean dlg = dragWin.getWidth() < sw - 4 || dragWin.getHeight() < sh - 4;
+                Rect v = visible.isEmpty() ? new Rect(0, 0, sw, sh) : visible;
+                px = dlg ? loc[0] + dragWin.getWidth() / 2f : v.centerX();
+                py = dlg ? loc[1] + dragWin.getHeight() / 2f : v.centerY();
+                appTouch(dragWin, MotionEvent.ACTION_DOWN, px, py, dragDown);
+            }
+            px -= dx; py -= dy;
+            if (dragWin != null) appTouch(dragWin, MotionEvent.ACTION_MOVE, px, py, dragDown);
+            h.removeCallbacks(dragEnd);
+            h.postDelayed(dragEnd, 300);
+            return;
+        }
         if (map == null) return;
         if (dragDown == 0) {
             dragDown = SystemClock.uptimeMillis();
@@ -108,6 +264,15 @@ final class AutoSurface {
 
     /** Pellizcar: cada ~1,5× de cambio es un nivel de zoom; el doble toque (2× o ½) es un nivel. */
     void scale(float factor) {
+        if (app) {
+            // EvOS completo: el mapa de la pantalla de inicio, si está
+            AutoMain a = AutoMain.current;
+            LiveMapView m = a != null ? a.liveMap : null;
+            if (m == null || factor <= 0) return;
+            scaleAcc += (float) (Math.log(factor) / Math.log(2));
+            if (Math.abs(scaleAcc) >= 0.6f) { m.zoomBy(scaleAcc > 0 ? 1 : -1); scaleAcc = 0; }
+            return;
+        }
         if (map == null || factor <= 0) return;
         if (factor == 2f || factor == 0.5f) { map.zoomBy(factor > 1 ? 1 : -1); return; }
         scaleAcc += (float) (Math.log(factor) / Math.log(2));
@@ -116,6 +281,14 @@ final class AutoSurface {
 
     /** Tocar un punto del mapa (un aviso, una gasolinera…). */
     void click(float x, float y) {
+        if (app) {
+            View w = topWindow();
+            if (w == null) return;
+            long d = SystemClock.uptimeMillis();
+            appTouch(w, MotionEvent.ACTION_DOWN, x, y, d);
+            appTouch(w, MotionEvent.ACTION_UP, x, y, d);
+            return;
+        }
         if (map == null) return;
         long d = SystemClock.uptimeMillis();
         touch(MotionEvent.ACTION_DOWN, x, y, d);

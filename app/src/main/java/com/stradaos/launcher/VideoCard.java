@@ -1328,7 +1328,7 @@ public class VideoCard extends FrameLayout {
         if (!moving) { if (stoppedSince == 0) stoppedSince = now; } else stoppedSince = 0;
         // detenido unos segundos: el próximo arranque vuelve a avisar (no solo la primera vez)
         if (stoppedSince != 0 && now - stoppedSince > STOP_RESET_MS) { warnAccepted = false; declined = false; }
-        boolean ask = !"cover".equals(prefs.getString("video_moving", "ask"));
+        boolean ask = !Main.carScreen && !"cover".equals(prefs.getString("video_moving", "ask"));
         if (moving && !list.isEmpty()) {
             coverText.setText(I18n.t(unknown ? "Solo se muestra con el carro detenido" : "Imagen en pausa mientras manejas · el audio sigue"));
             coverSub.setText(I18n.t("Sin GPS ni escáner no se sabe si el carro va andando"));

@@ -42,6 +42,15 @@ public final class AutoPreview extends Activity implements LifecycleOwner {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (getIntent().getBooleanExtra("ver", false)) {
+            // lo que dejó AutoPreviewService (EvOS completo en la pantalla virtual)
+            ImageView iv = new ImageView(this);
+            iv.setImageBitmap(android.graphics.BitmapFactory.decodeFile(getFileStreamPath("aa_app.png").getPath()));
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            iv.setBackgroundColor(0xFF303030);
+            setContentView(iv);
+            return;
+        }
         lc.setCurrentState(Lifecycle.State.CREATED);
         I18n.init(this, getSharedPreferences("launcher", 0));
         sample();

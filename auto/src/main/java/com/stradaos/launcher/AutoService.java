@@ -44,6 +44,7 @@ public final class AutoService extends CarAppService {
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
             try { I18n.init(c, p); } catch (Throwable ignored) { }
             try { Net.init(c); } catch (Throwable ignored) { }
+            LiveMapView.headingUp = p.getBoolean("map_heading", true);
             // escáner: si está elegido en EvOS del teléfono, arranca (para «Vehículo» y sus alertas)
             if (p.getBoolean("obd_on", false) && p.contains("obd_addr") && !Obd.running()) {
                 try { ObdService.start(c); } catch (Throwable ignored) { }

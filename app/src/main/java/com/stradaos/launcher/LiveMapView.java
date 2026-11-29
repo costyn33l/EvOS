@@ -1013,16 +1013,31 @@ public class LiveMapView extends View {
             c.drawText(attr, ax, ay, text);
             // fuentes de la capa de Alemania, como piden sus licencias (debajo de la de OpenStreetMap)
             String ia = Infra.attribution();
+            float iy = ay;
             if (ia.length() > 0) {
-                float iw = text.measureText(ia);
-                text.setColor(0xFF000000);
-                text.setStyle(Paint.Style.STROKE);
-                c.drawText(ia, w - iw - 10 * s, ay + 15 * s, text);
-                text.setStyle(Paint.Style.FILL);
-                text.setColor(0xCCFFFFFF);
-                c.drawText(ia, w - iw - 10 * s, ay + 15 * s, text);
+                // en pantallas angostas (teléfono vertical) las fuentes van en varias líneas, alineadas a la derecha
+                // y sin pasar de la mitad derecha del mapa (a la izquierda están los rótulos y botones)
+                float maxW = Math.max(w * 0.62f, w - 260 * s);
+                java.util.List<String> lines = new java.util.ArrayList<String>();
+                StringBuilder cur = new StringBuilder();
+                for (String part : ia.split(" · ")) {
+                    String t = cur.length() == 0 ? part : cur + " · " + part;
+                    if (cur.length() > 0 && text.measureText(t) > maxW) { lines.add(cur.toString()); cur.setLength(0); cur.append(part); }
+                    else { cur.setLength(0); cur.append(t); }
+                }
+                if (cur.length() > 0) lines.add(cur.toString());
+                for (String ln : lines) {
+                    iy += 15 * s;
+                    float iw = text.measureText(ln);
+                    text.setColor(0xFF000000);
+                    text.setStyle(Paint.Style.STROKE);
+                    c.drawText(ln, w - iw - 10 * s, iy, text);
+                    text.setStyle(Paint.Style.FILL);
+                    text.setColor(0xCCFFFFFF);
+                    c.drawText(ln, w - iw - 10 * s, iy, text);
+                }
             }
-            drawInfraBanners(c, w, ay + (ia.length() > 0 ? 16 * s : 0));
+            drawInfraBanners(c, w, iy + (ia.length() > 0 ? 1 * s : 0));
             drawFuelButton(c);
         }
         if (bd) c.drawPath(corners, back);

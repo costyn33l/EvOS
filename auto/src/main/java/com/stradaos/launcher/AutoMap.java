@@ -145,6 +145,7 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
         la = l.getLatitude(); lo = l.getLongitude();
         if (l.hasBearing() && l.hasSpeed() && l.getSpeed() > 1.5f) br = l.getBearing();
         kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : Float.NaN;
+        if (surface.app) return;                              // EvOS completo: lo hace él (mapa, tráfico, avisos)
         if (map != null) map.setPosition(la, lo, br, Float.isNaN(kmh) ? 0 : kmh);
         try {
             boolean fresh = Infra.tick(app, la, lo, br, Float.isNaN(kmh) ? 0 : kmh);
@@ -165,12 +166,57 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
 
     // ───────────────────────── superficie (la dibuja AutoSurface) ─────────────────────────
 
+    private SurfaceContainer lastSc;
+
+    /** EvOS completo (por defecto) o solo el mapa: se elige con el botón de arriba y se recuerda. */
+    boolean wantApp() { return AutoSurface.appSupported() && app.getSharedPreferences("launcher", 0).getBoolean("aa_full", true); }
+
     @Override public void onSurfaceAvailable(@NonNull SurfaceContainer sc) {
         Surface surf = sc.getSurface();
         if (surf == null || sc.getWidth() <= 0 || sc.getHeight() <= 0) return;
+        lastSc = sc;
+        if (wantApp()) {
+            try {
+                surface.attachApp(surf, sc.getWidth(), sc.getHeight(), sc.getDpi());
+                map = null;
+                invalidate();
+                // si EvOS no se abrió en la pantalla del carro, queda el mapa solo
+                h.postDelayed(new Runnable() { public void run() {
+                    if (surface.app && !AutoSurface.appOpen()) {
+                        surface.showMapOnly();
+                        hookMap();
+                        CarToast.makeText(getCarContext(), I18n.t("No se pudo abrir EvOS completo: se muestra el mapa"), CarToast.LENGTH_LONG).show();
+                        invalidate();
+                    }
+                }}, 6000);
+                return;
+            } catch (Throwable e) {
+                Guard.log("AA app: " + e);
+            }
+        }
         try {
             surface.attach(surf, sc.getWidth(), sc.getHeight(), sc.getDpi());
+            hookMap();
+        } catch (Throwable e) {
+            Guard.log("AA surface: " + e);
+            CarToast.makeText(getCarContext(), "EvOS: " + e.getMessage(), CarToast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Cambia entre EvOS completo y solo el mapa (con la misma superficie). */
+    private void switchMode(boolean full) {
+        app.getSharedPreferences("launcher", 0).edit().putBoolean("aa_full", full).apply();
+        final SurfaceContainer sc = lastSc;
+        surface.release();
+        map = null;
+        // EvOS se cierra antes de reusar la superficie
+        h.postDelayed(new Runnable() { public void run() { if (sc != null) onSurfaceAvailable(sc); invalidate(); } }, 1000);
+    }
+
+    private void hookMap() {
+        try {
             map = surface.map;
+            if (map == null) return;
             map.infraTap = new LiveMapView.InfraTap() {
                 public void onItem(Infra.Item it) { getScreenManager().push(new AutoScreens.Detail(getCarContext(), it)); }
                 public void onFuelButton() { getScreenManager().push(new AutoScreens.Fuel(getCarContext(), AutoMap.this)); }
@@ -179,13 +225,12 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
             map.exploreListener = new LiveMapView.Listener() { public void onExplore(boolean on) { invalidate(); } };
             if (!Double.isNaN(la)) map.setPosition(la, lo, br, Float.isNaN(kmh) ? 0 : kmh);
         } catch (Throwable e) {
-            Guard.log("AA surface: " + e);
-            CarToast.makeText(getCarContext(), "EvOS: " + e.getMessage(), CarToast.LENGTH_LONG).show();
+            Guard.log("AA map: " + e);
         }
     }
 
     @Override public void onVisibleAreaChanged(@NonNull Rect r) { surface.setVisible(r); }
-    @Override public void onStableAreaChanged(@NonNull Rect r) { }
+    @Override public void onStableAreaChanged(@NonNull Rect r) { surface.setStable(r); }
     @Override public void onSurfaceDestroyed(@NonNull SurfaceContainer sc) { release(); }
     private void release() { surface.release(); map = null; }
     @Override public void onScroll(float dx, float dy) { surface.scroll(dx, dy); }
@@ -208,7 +253,23 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
     @NonNull @Override
     public Template onGetTemplate() {
         final CarContext cc = getCarContext();
+        if (surface.app) {
+            // EvOS completo: atrás, inicio y pasar a solo el mapa; el resto se toca en la pantalla
+            ActionStrip.Builder a = new ActionStrip.Builder();
+            a.addAction(act("Atrás", 0, new androidx.car.app.model.OnClickListener() { public void onClick() { surface.back(); } }));
+            a.addAction(act("Inicio", 0, new androidx.car.app.model.OnClickListener() { public void onClick() {
+                AutoMain m = AutoMain.current;
+                if (m != null) m.goHome();
+            } }));
+            a.addAction(act("Solo el mapa", 0, new androidx.car.app.model.OnClickListener() { public void onClick() { switchMode(false); } }));
+            NavigationTemplate.Builder b = new NavigationTemplate.Builder().setActionStrip(a.build())
+                .setBackgroundColor(CarColor.createCustom(0xFF0D0E11, 0xFF0D0E11));
+            try { b.setMapActionStrip(new ActionStrip.Builder().addAction(Action.PAN).build()); } catch (Throwable ignored) { }
+            return b.build();
+        }
         ActionStrip.Builder top = new ActionStrip.Builder();
+        if (AutoSurface.appSupported())
+            top.addAction(act("EvOS", R.drawable.aa_nav, new androidx.car.app.model.OnClickListener() { public void onClick() { switchMode(true); } }));
         if (!hasLocationPermission()) {
             top.addAction(act("Permitir ubicación", 0, new androidx.car.app.model.OnClickListener() { public void onClick() { askLocation(); } }));
         }
@@ -216,10 +277,10 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
             getScreenManager().push(new AutoScreens.Events(cc)); } }));
         top.addAction(act("Gasolineras", R.drawable.aa_fuel, new androidx.car.app.model.OnClickListener() { public void onClick() {
             getScreenManager().push(new AutoScreens.Fuel(cc, AutoMap.this)); } }));
-        if (hasLocationPermission() && AutoScreens.obdChosen(app))
+        if (!AutoSurface.appSupported() && hasLocationPermission() && AutoScreens.obdChosen(app))
             top.addAction(act("Vehículo", R.drawable.aa_car, new androidx.car.app.model.OnClickListener() { public void onClick() {
                 getScreenManager().push(new AutoScreens.Vehicle(cc)); } }));
-        top.addAction(act("Capas", R.drawable.aa_layers, new androidx.car.app.model.OnClickListener() { public void onClick() {
+        if (hasLocationPermission() || !AutoSurface.appSupported()) top.addAction(act("Capas", R.drawable.aa_layers, new androidx.car.app.model.OnClickListener() { public void onClick() {
             getScreenManager().push(new AutoScreens.Layers(cc)); } }));
 
         ActionStrip.Builder mapStrip = new ActionStrip.Builder();

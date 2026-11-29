@@ -4,5 +4,6 @@
         <!-- solo en la versión de prueba: las pruebas en emuladores (sin Android Auto) -->
         <activity android:name="com.stradaos.launcher.AutoPreview" android:exported="true"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+        <service android:name="com.stradaos.launcher.AutoPreviewService" android:exported="true"/>
     </application>
 </manifest>

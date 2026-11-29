@@ -74,6 +74,8 @@ public class Main extends Activity {
     static int CIRCLE = 0xFF23262E;
     static int ICON = 0xFFFFFFFF;
     static boolean LIGHT;
+    /** EvOS en la pantalla del carro por Android Auto (EvOS Auto): ahí el video se tapa siempre en movimiento. */
+    static boolean carScreen;
     static int RED_DARK = 0xFF2A1416;
 
     static final String PKG_HUR = "com.andrerinas.headunitrevived";
@@ -159,7 +161,7 @@ public class Main extends Activity {
     private Nav.LaneStripView navLaneView;
     private TextView navDistTv, navStepTv, navEtaTv, speedSignTv, camBadgeTv, topNavDistTv;
     private final List<Nav.Place> pendingStops = new ArrayList<Nav.Place>();
-    private LiveMapView liveMap;
+    LiveMapView liveMap;   // EvOS Auto (AutoSurface) usa el mapa de inicio para pellizcar
     private MediaWatcher mediaWatcher;
     private Hcn hcn;   // pantallas HCN / Hengchen (issue #5)
     private boolean askedPerms;
@@ -203,7 +205,7 @@ public class Main extends Activity {
         prefs = getSharedPreferences("launcher", MODE_PRIVATE);
         I18n.init(this, prefs);
         I18n.recordMisses = getPackageName().endsWith(".debug");
-        LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
+        LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         lm = (LocationManager) getSystemService(LOCATION_SERVICE);
         if (getPackageName().endsWith(".debug") && getIntent() != null && "saltar".equals(getIntent().getStringExtra("prueba")))
@@ -1393,7 +1395,7 @@ public class Main extends Activity {
         showMap = true;   // «ocultar el mapa» del PR #35 queda para más adelante
         if (Nav.active != null && !"internal".equals(prefs.getString("nav_app", null))) {
             Nav.stop(this);
-            LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
+            LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
         }
         // 2.18: ocultar el reproductor (el mapa gana espacio), la velocidad y el servicio (carros sin GPS) y el aceite
         showPlayer = prefs.getBoolean("show_player", true);
@@ -5769,7 +5771,7 @@ public class Main extends Activity {
                 Nav.onLocation(this, l, useMph(), new Runnable() {
                     public void run() {
                         if (Nav.active == null) {
-                            LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
+                            LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
                             toast("Llegaste a tu destino");
                         }
                         updateNavHud();
@@ -9763,7 +9765,7 @@ public class Main extends Activity {
             return;
         }
         Nav.saveRecent(this, dest);
-        if (Nav.active == null) Nav.savedHeadingUp = prefs.getBoolean("map_heading", false);
+        if (Nav.active == null) Nav.savedHeadingUp = prefs.getBoolean("map_heading", true);
         toast("Calculando ruta…");
         Nav.fetchRoutes(this, wLat, wLon, stops, wantAlt && stops.size() == 1, new Nav.RoutesCb() {
             public void onRoutes(List<Nav.Route> routes, String error) {
@@ -9908,7 +9910,7 @@ public class Main extends Activity {
 
     private void stopInternalNav() {
         Nav.stop(this);
-        LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
+        LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
         updateNavHud();
         if (liveMap != null) liveMap.invalidate();
     }
@@ -12994,7 +12996,7 @@ public class Main extends Activity {
             row(mo, "Diagnóstico del video", "Formato de cada video y lo que decodifica la pantalla", null, new Runnable() { public void run() { showVideoDiag(); } });
         }
         segmented(mo, "El mapa apunta", "Según tu dirección: gira con el carro mientras te mueves", new String[]{"Norte arriba", "Según tu dirección"},
-            prefs.getBoolean("map_heading", false) ? 1 : 0, new IntCb() { public void on(int i) {
+            prefs.getBoolean("map_heading", true) ? 1 : 0, new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("map_heading", i == 1).apply(); LiveMapView.headingUp = i == 1;
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
@@ -13742,7 +13744,7 @@ public class Main extends Activity {
     private void reloadAll() {
         I18n.init(this, prefs);
         I18n.recordMisses = getPackageName().endsWith(".debug");
-        LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
+        LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
         applyThemeNow();
         applyAccent();
@@ -14567,7 +14569,7 @@ public class Main extends Activity {
             if ("nav_app".equals(key) && !"internal".equals(prefs.getString("nav_app", null)) && Nav.active != null) {
                 Nav.stop(Main.this);
                 // sin esto el recuadro de guía seguía en el mapa hasta tocarlo (Andrés, Picanto 16 nov.)
-                LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
+                LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
                 updateNavHud();
                 if (liveMap != null) liveMap.invalidate();
             }
