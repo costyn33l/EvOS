@@ -54,6 +54,8 @@ class Dlg extends AlertDialog {
     protected void onCreate(Bundle b) {
         // A propósito sin super.onCreate(): ahí AlertDialog instala su diseño del sistema; aquí el contenido es propio.
         Window w = getWindow();
+        // EvOS Auto: ventana en la pantalla del carro (pantalla virtual propia), sin depender de una actividad
+        if (p.ctx != null && p.ctx == Main.carCtx) w.setType(android.view.WindowManager.LayoutParams.TYPE_PRIVATE_PRESENTATION);
         try { w.requestFeature(Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
         w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         // en Android 4.x la ventana del diálogo es opaca: sin esto, las esquinas redondeadas salen negras

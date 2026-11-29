@@ -9,6 +9,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.TextView;
+import android.view.ViewGroup;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -43,7 +44,19 @@ final class AutoSurface {
     private int displayId = -1;
     String status = "";
 
+    /** La superficie que está mostrando EvOS completo (AutoMain le pasa su pantalla). */
+    static volatile AutoSurface active;
+
     AutoSurface(Context ctx) { this.ctx = ctx; }
+
+    /** AutoMain: su vista raíz pasa a la ventana de la pantalla del carro. */
+    void adopt(View root) {
+        if (pres == null) return;
+        ViewGroup old = (ViewGroup) root.getParent();
+        if (old != null) old.removeView(root);
+        pres.setContentView(root);
+        status = "EvOS en la pantalla del carro";
+    }
 
     /** ¿Se puede abrir EvOS completo? (Android 8+: abrir una actividad en una pantalla virtual propia). */
     static boolean appSupported() { return Build.VERSION.SDK_INT >= 26; }
@@ -70,6 +83,8 @@ final class AutoSurface {
         pres.setContentView(t);
         pres.show();
         app = true;
+        active = this;
+        Main.carCtx = pres.getContext();
         // Android abre la actividad aunque EvOS Auto esté en segundo plano solo si ya tiene una ventana visible:
         // se espera a que la de arriba se haya dibujado y, si no se abrió, se prueba otra vez
         launchTries = 0;
@@ -81,10 +96,9 @@ final class AutoSurface {
         if (!app || vd == null || AutoMain.current != null) return;
         launchTries++;
         try {
-            Intent i = new Intent(ctx, AutoMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            ActivityOptions o = ActivityOptions.makeBasic();
-            o.setLaunchDisplayId(displayId);
-            ctx.startActivity(i, o.toBundle());
+            // en el teléfono (invisible); su pantalla se muda aquí en AutoMain.onCreate
+            Intent i = new Intent(ctx, AutoMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            ctx.startActivity(i);
             status = "abriendo EvOS (" + launchTries + ")";
         } catch (Throwable e) {
             status = "no se abrió EvOS: " + e;
@@ -94,7 +108,7 @@ final class AutoSurface {
     }};
 
     /** Abrió AutoMain en la pantalla virtual? */
-    static boolean appOpen() { return AutoMain.current != null; }
+    static boolean appOpen() { AutoMain a = AutoMain.current; return a != null && a.carRoot() != null; }
 
     /** Pasa a mostrar solo el mapa en la misma pantalla virtual (si EvOS no se pudo abrir). */
     void showMapOnly() {
@@ -160,6 +174,7 @@ final class AutoSurface {
 
     void release() {
         h.removeCallbacks(launch);
+        if (active == this) active = null;
         AutoMain a = AutoMain.current;
         final Presentation p = pres;
         final VirtualDisplay v = vd;
@@ -196,7 +211,6 @@ final class AutoSurface {
                     View v = l.get(i);
                     if (v == null || v.getDisplay() == null || v.getDisplay().getDisplayId() != displayId) continue;
                     if (v.getWindowVisibility() != View.VISIBLE || !v.isShown()) continue;
-                    if (pres != null && v == pres.getWindow().getDecorView()) continue;
                     return v;
                 }
             }
@@ -220,6 +234,9 @@ final class AutoSurface {
     void back() {
         View w = topWindow();
         if (w == null) return;
+        // la pantalla de EvOS (no un diálogo): «atrás» de EvOS, no cerrar la ventana del carro
+        AutoMain a = AutoMain.current;
+        if (pres != null && w == pres.getWindow().getDecorView()) { if (a != null) a.onBackPressed(); return; }
         w.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK));
         w.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK));
     }

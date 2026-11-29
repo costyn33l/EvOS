@@ -76,6 +76,13 @@ public class Main extends Activity {
     static boolean LIGHT;
     /** EvOS en la pantalla del carro por Android Auto (EvOS Auto): ahí el video se tapa siempre en movimiento. */
     static boolean carScreen;
+    /** EvOS Auto: el contexto de la pantalla del carro (las ventanas de EvOS se abren ahí) y los avisos breves. */
+    static Context carCtx;
+    interface CarToast { void show(String m); }
+    static CarToast carToast;
+    /** EvOS Auto: esta instancia dibuja en la pantalla del carro (su vista está en esa pantalla, no en el teléfono). */
+    boolean carHost() { return false; }
+    private boolean carResumed;
     static int RED_DARK = 0xFF2A1416;
 
     static final String PKG_HUR = "com.andrerinas.headunitrevived";
@@ -494,6 +501,7 @@ public class Main extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (carHost()) { if (carResumed) return; carResumed = true; }
         if (videoCard != null) videoCard.onResume();
         Obd.addListener(obdWatch);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras EvOS estaba detrás
@@ -670,6 +678,7 @@ public class Main extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        if (carHost()) return;       // en la pantalla del carro sigue andando aunque el teléfono muestre otra cosa
         if (videoCard != null) videoCard.onPause();
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
@@ -10111,6 +10120,7 @@ public class Main extends Activity {
     }
 
     private void toast(String m) {
+        if (carHost() && carToast != null) { carToast.show(I18n.t(m)); return; }
         Toast.makeText(this, I18n.t(m), Toast.LENGTH_LONG).show();
     }
 

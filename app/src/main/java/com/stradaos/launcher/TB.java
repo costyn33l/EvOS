@@ -25,7 +25,12 @@ public class TB extends AlertDialog.Builder {
     boolean cancelable = true, translate = true, diag, wide;
     DialogInterface.OnCancelListener onCancel;
 
-    public TB(Context c, int theme) { super(c, theme); ctx = c; this.theme = theme; }
+    public TB(Context c, int theme) { super(pick(c), theme); ctx = pick(c); this.theme = theme; }
+
+    /** EvOS Auto: las ventanas de la instancia de la pantalla del carro se abren en esa pantalla. */
+    static Context pick(Context c) {
+        return c instanceof Main && ((Main) c).carHost() && Main.carCtx != null ? Main.carCtx : c;
+    }
 
     /** Los textos ya vienen en el idioma del usuario (nombres propios o textos traducidos antes): no se traducen. */
     public TB raw() { translate = false; return this; }

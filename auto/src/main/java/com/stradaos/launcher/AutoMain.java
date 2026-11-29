@@ -1,31 +1,50 @@
 package com.stradaos.launcher;
 
 import android.graphics.Rect;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
 
 /**
- * EvOS completo (el mismo de la pantalla del carro) abierto en la pantalla de Android Auto: se lanza en la pantalla
- * virtual que dibuja en la superficie de Android Auto (ver AutoSurface). Es una tarea aparte de la de EvOS en el
- * teléfono. Ahí el video se tapa siempre en movimiento (Main.carScreen).
+ * EvOS completo (el mismo de la pantalla del carro) en la pantalla de Android Auto.
+ *
+ * Android 10+ no deja abrir una actividad en una pantalla virtual propia, así que esta actividad se abre en el
+ * teléfono, invisible y sin tocar nada, y su pantalla entera (la vista raíz de EvOS) se muda a la ventana que
+ * AutoSurface tiene en la pantalla del carro. Las ventanas de EvOS (TB/Dlg) también se abren ahí (Main.carCtx).
+ * En seguida se va al fondo: el teléfono queda como estaba; EvOS sigue andando en el carro (carHost()).
  */
 public final class AutoMain extends Main {
     static volatile AutoMain current;
     /** Lo que tapan los botones de Android Auto (px): se deja libre con un margen. */
     static final Rect inset = new Rect();
+    private View carRoot;
+
+    @Override boolean carHost() { return true; }
 
     @Override protected void onCreate(Bundle b) {
         Main.carScreen = true;
         super.onCreate(b);
         current = this;
-        if (Build.VERSION.SDK_INT >= 27) setShowWhenLocked(true);
-        applyInset();
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        ViewGroup content = findViewById(android.R.id.content);
+        if (content != null && content.getChildCount() > 0) {
+            carRoot = content.getChildAt(0);
+            content.removeView(carRoot);
+            AutoSurface host = AutoSurface.active;
+            if (host != null) host.adopt(carRoot);
+            applyInset();
+        }
+        // al fondo: el teléfono queda como estaba (EvOS sigue en el carro)
+        new android.os.Handler().postDelayed(new Runnable() { public void run() {
+            try { moveTaskToBack(true); } catch (Throwable ignored) { }
+        }}, 400);
     }
 
+    View carRoot() { return carRoot; }
+
     void applyInset() {
-        View content = findViewById(android.R.id.content);
-        if (content != null) content.setPadding(inset.left, inset.top, inset.right, inset.bottom);
+        if (carRoot != null) carRoot.setPadding(inset.left, inset.top, inset.right, inset.bottom);
     }
 
     /** «Inicio»: atrás hasta volver a la pantalla de inicio (cierra ajustes, páginas, cajón…). */
@@ -36,7 +55,7 @@ public final class AutoMain extends Main {
     }
 
     @Override protected void onDestroy() {
-        if (current == this) { current = null; Main.carScreen = false; }
+        if (current == this) { current = null; Main.carScreen = false; Main.carCtx = null; Main.carToast = null; }
         super.onDestroy();
     }
 }
