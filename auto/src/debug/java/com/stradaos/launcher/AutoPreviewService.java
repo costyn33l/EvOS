@@ -43,7 +43,8 @@ public final class AutoPreviewService extends Service {
             surf.setStable(new Rect(0, 0, 1180, 720));
         } catch (Throwable e) { log.append("FALLO attachApp: ").append(e).append('\n'); }
         h.postDelayed(new Runnable() { public void run() {
-            log.append(AutoSurface.appSupported() ? (AutoSurface.appOpen() ? "EvOS completo: abierto\n" : "FALLO EvOS completo: no se abrió\n") : "");
+            log.append(AutoSurface.appSupported() ? (surf.appOpen() ? "EvOS completo: abierto\n" : "FALLO EvOS completo: no se abrió\n") : "");
+            log.append("AutoMain: ").append(AutoMain.current != null).append('\n');
             try {
                 surf.click(640, 360);
                 surf.scroll(0, 40); surf.scroll(0, 40);

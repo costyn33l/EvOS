@@ -55,7 +55,11 @@ public final class AutoMain extends Main {
     }
 
     @Override protected void onDestroy() {
-        if (current == this) { current = null; Main.carScreen = false; Main.carCtx = null; Main.carToast = null; }
+        boolean mine = current == this;
+        if (mine) { current = null; Main.carScreen = false; }
         super.onDestroy();
+        // cerrada sin que se cerrara Android Auto: se abre otra vez en la pantalla del carro
+        AutoSurface host = AutoSurface.active;
+        if (mine && host != null && !isChangingConfigurations()) host.appGone();
     }
 }

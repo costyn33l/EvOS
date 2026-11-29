@@ -55,7 +55,19 @@ final class AutoSurface {
         ViewGroup old = (ViewGroup) root.getParent();
         if (old != null) old.removeView(root);
         pres.setContentView(root);
+        adopted = true;
         status = "EvOS en la pantalla del carro";
+    }
+
+    /** ¿Ya está EvOS en la pantalla del carro? */
+    volatile boolean adopted;
+
+    /** AutoMain se cerró (Android lo cerró por memoria, p. ej.): se vuelve a abrir. */
+    void appGone() {
+        adopted = false;
+        if (!app || vd == null) return;
+        launchTries = 0;
+        h.postDelayed(launch, 500);
     }
 
     /** ¿Se puede abrir EvOS completo? (Android 8+: abrir una actividad en una pantalla virtual propia). */
@@ -125,7 +137,7 @@ final class AutoSurface {
         overlay = null;
     }
     private final Runnable launch = new Runnable() { public void run() {
-        if (!app || vd == null || AutoMain.current != null) return;
+        if (!app || vd == null || adopted) return;
         launchTries++;
         try {
             // Android 14+: abrir desde segundo plano solo con «Mostrar sobre otras apps» y una ventana propia visible
@@ -143,7 +155,7 @@ final class AutoSurface {
     }};
 
     /** Abrió AutoMain en la pantalla virtual? */
-    static boolean appOpen() { AutoMain a = AutoMain.current; return a != null && a.carRoot() != null; }
+    boolean appOpen() { return adopted; }
 
     /** Pasa a mostrar solo el mapa en la misma pantalla virtual (si EvOS no se pudo abrir). */
     void showMapOnly() {

@@ -185,7 +185,7 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
                 invalidate();
                 // si EvOS no se abrió en la pantalla del carro, queda el mapa solo
                 h.postDelayed(new Runnable() { public void run() {
-                    if (surface.app && !AutoSurface.appOpen()) {
+                    if (surface.app && !surface.appOpen()) {
                         surface.showMapOnly();
                         hookMap();
                         CarToast.makeText(getCarContext(), I18n.t(AutoSurface.overlayAllowed(app)
