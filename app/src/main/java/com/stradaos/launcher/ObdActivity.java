@@ -50,8 +50,22 @@ public class ObdActivity extends Activity implements Obd.Listener {
     }
 
     @Override protected void onPause() {
-        Obd.removeListener(this);
+        if (!carHost()) Obd.removeListener(this);    // en la pantalla del carro sigue al fondo en el teléfono
         super.onPause();
+    }
+
+    @Override protected void onDestroy() {
+        Obd.removeListener(this);
+        super.onDestroy();
+    }
+
+    /** EvOS Auto: esta pantalla se ve en la del carro (su vista está allá, no en el teléfono). */
+    boolean carHost() { return false; }
+
+    /** Tamaño de la pantalla donde se ve (EvOS Auto: la del carro). */
+    int[] screenSize() {
+        DisplayMetrics m = getResources().getDisplayMetrics();
+        return new int[]{m.widthPixels, m.heightPixels};
     }
 
     @Override public void onConfigurationChanged(android.content.res.Configuration c) {
@@ -66,8 +80,8 @@ public class ObdActivity extends Activity implements Obd.Listener {
     private int px(float v) { return Math.round(v * u); }
 
     private void build() {
-        DisplayMetrics m = getResources().getDisplayMetrics();
-        int w = m.widthPixels, h = m.heightPixels;
+        int[] sz = screenSize();
+        int w = sz[0], h = sz[1];
         u = Math.min(Math.max(w, h) / 1024f, Math.min(w, h) / 600f);
         charts.clear();
         final long win = prefs.getLong("obd_chart_win", 300000);

@@ -80,6 +80,9 @@ public class Main extends Activity {
     static Context carCtx;
     interface CarToast { void show(String m); }
     static CarToast carToast;
+    /** EvOS Auto: la pantalla de gráficos del escáner para el carro, y lo que hay que hacer antes de abrirla. */
+    static Class<?> carChart;
+    static Runnable carBeforeLaunch;
     /** EvOS Auto: esta instancia dibuja en la pantalla del carro (su vista está en esa pantalla, no en el teléfono). */
     boolean carHost() { return false; }
     /** El panel de Android Auto/CarPlay del mapa: en Android Auto empieza plegado (ahí no sirve) y se recuerda aparte. */
@@ -445,6 +448,7 @@ public class Main extends Activity {
             return;
         }
         h.postDelayed(new Runnable() { public void run() {
+            if (carHost()) return;    // EvOS en Android Auto: no se trae al frente en el teléfono
             // si el usuario ya cambió de app, no lo movemos
             String now = topPackage();
             BtBridge.log("revisando la vuelta: al frente " + now + (hasWindowFocus() ? " (inicio con foco)" : ""));
@@ -786,6 +790,7 @@ public class Main extends Activity {
                 else if (v.startsWith("explorar:")) { if (liveMap != null) { if (v.endsWith("1")) liveMap.explore(); else liveMap.follow(); } }
                 else if (v.startsWith("explorar-zoom:")) { if (liveMap != null) { int d = Integer.parseInt(v.substring(14)); for (int k = 0; k < Math.abs(d); k++) liveMap.zoomBy(d > 0 ? 1 : -1); } }
                 else if ("obd-panel".equals(v)) openVehiclePanel();
+                else if ("obd-grafico".equals(v)) openObdChart("coolant");
                 else if (v.startsWith("obd-ajustes:")) { settingsSub = v.substring(12); showSettings(C_VEHICLE); }
                 else if ("ocultas".equals(v)) manageHidden(null);
                 else if ("salir-fabrica".equals(v)) openFactoryLauncher();
@@ -13824,6 +13829,7 @@ public class Main extends Activity {
             final ComponentName cn = ComponentName.unflattenFromString(comp);
             if (cn == null || !launchComponent(cn)) return;
             h.postDelayed(new Runnable() { public void run() {
+                if (carHost()) return;
                 // si el usuario ya abrió otra cosa, no se le quita
                 String now = topPackage();
                 if (now != null && !now.equals(cn.getPackageName()) && !now.equals(getPackageName())) return;
@@ -15211,7 +15217,9 @@ public class Main extends Activity {
     }
 
     private void openObdChart(String key) {
-        try { startActivity(new Intent(this, ObdActivity.class).putExtra("chart", key)); } catch (Throwable e) { toast("No se pudo abrir la app"); }
+        boolean car = carHost() && carChart != null;
+        if (car && carBeforeLaunch != null) carBeforeLaunch.run();
+        try { startActivity(new Intent(this, car ? carChart : ObdActivity.class).putExtra("chart", key)); } catch (Throwable e) { toast("No se pudo abrir la app"); }
     }
 
     private String obdStateText() {

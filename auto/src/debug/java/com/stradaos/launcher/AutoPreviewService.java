@@ -42,37 +42,69 @@ public final class AutoPreviewService extends Service {
             else { surf.attach(reader.getSurface(), 1280, 720, 160); log.append("Android < 8: solo el mapa\n"); }
             surf.setStable(new Rect(0, 0, 1180, 720));
         } catch (Throwable e) { log.append("FALLO attachApp: ").append(e).append('\n'); }
-        h.postDelayed(new Runnable() { public void run() {
+        // con el auto simulado: datos en vivo (panel del vehículo), después los gráficos encima y «atrás»
+        at(9000, new Runnable() { public void run() {
             log.append(AutoSurface.appSupported() ? (surf.appOpen() ? "EvOS completo: abierto\n" : "FALLO EvOS completo: no se abrió\n") : "");
-            log.append("AutoMain: ").append(AutoMain.current != null).append('\n');
+            if (AutoMain.current != null) AutoMain.current.hook("obd-demo");
+        }});
+        at(16000, new Runnable() { public void run() { if (AutoMain.current != null) AutoMain.current.hook("obd-panel"); }});
+        at(23000, new Runnable() { public void run() { save("aa_app.png"); if (AutoMain.current != null) AutoMain.current.hook("obd-grafico"); }});
+        at(31000, new Runnable() { public void run() {
+            save("aa_chart.png");
+            if (AutoSurface.appSupported()) log.append(chartOpen() ? "Gráficos: en el carro\n" : "FALLO gráficos: no se abrieron en el carro\n");
+            surf.back();
+        }});
+        at(34000, new Runnable() { public void run() {
+            if (AutoSurface.appSupported() && chartOpen()) log.append("FALLO gráficos: «atrás» no los cerró\n");
             try {
                 surf.click(640, 360);
                 surf.scroll(0, 40); surf.scroll(0, 40);
-                surf.back();
                 log.append("Toques: OK ").append(surf.status).append('\n');
             } catch (Throwable e) { log.append("FALLO toques: ").append(e).append('\n'); }
-        }}, 15000);
-        h.postDelayed(new Runnable() { public void run() {
-            try {
-                Image img = reader.acquireLatestImage();
-                if (img != null) {
-                    Image.Plane p = img.getPlanes()[0];
-                    ByteBuffer buf = p.getBuffer();
-                    Bitmap full = Bitmap.createBitmap(p.getRowStride() / p.getPixelStride(), 720, Bitmap.Config.ARGB_8888);
-                    full.copyPixelsFromBuffer(buf);
-                    Bitmap b = Bitmap.createBitmap(full, 0, 0, 1280, 720);
-                    img.close();
-                    FileOutputStream o = new FileOutputStream(getFileStreamPath("aa_app.png"));
-                    b.compress(Bitmap.CompressFormat.PNG, 100, o);
-                    o.close();
-                    log.append("Imagen: OK\n");
-                } else log.append("FALLO imagen vacía\n");
-            } catch (Throwable e) { log.append("FALLO imagen: ").append(e).append('\n'); }
+        }});
+        at(37000, new Runnable() { public void run() {
             android.util.Log.i("EvOSAuto", "app: " + log);
             surf.release();
             h.postDelayed(new Runnable() { public void run() { stopSelf(); } }, 2000);
-        }}, 21000);
+        }});
         return START_NOT_STICKY;
+    }
+
+    private void at(long ms, final Runnable r) {
+        h.postDelayed(new Runnable() { public void run() {
+            try { r.run(); } catch (Throwable e) { log.append("FALLO: ").append(e).append('\n'); }
+        }}, ms);
+    }
+
+    /** ¿Hay una ventana de gráficos abierta en la pantalla del carro? */
+    private boolean chartOpen() {
+        try {
+            Object wmg = Class.forName("android.view.WindowManagerGlobal").getMethod("getInstance").invoke(null);
+            java.lang.reflect.Field f = wmg.getClass().getDeclaredField("mViews");
+            f.setAccessible(true);
+            int n = 0;
+            for (Object o : (java.util.List<?>) f.get(wmg)) {
+                android.view.View v = (android.view.View) o;
+                if (v.getDisplay() != null && v.getDisplay().getDisplayId() != 0 && v.isShown()) n++;
+            }
+            return n >= 2;      // EvOS y los gráficos encima
+        } catch (Throwable e) { return false; }
+    }
+
+    private void save(String name) {
+        try {
+            Image img = reader.acquireLatestImage();
+            if (img == null) { log.append("FALLO imagen vacía ").append(name).append('\n'); return; }
+            Image.Plane p = img.getPlanes()[0];
+            ByteBuffer buf = p.getBuffer();
+            Bitmap full = Bitmap.createBitmap(p.getRowStride() / p.getPixelStride(), 720, Bitmap.Config.ARGB_8888);
+            full.copyPixelsFromBuffer(buf);
+            Bitmap b = Bitmap.createBitmap(full, 0, 0, 1280, 720);
+            img.close();
+            FileOutputStream o = new FileOutputStream(getFileStreamPath(name));
+            b.compress(Bitmap.CompressFormat.PNG, 100, o);
+            o.close();
+        } catch (Throwable e) { log.append("FALLO imagen ").append(name).append(": ").append(e).append('\n'); }
     }
 
     @Override public IBinder onBind(Intent i) { return null; }

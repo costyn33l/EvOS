@@ -59,6 +59,24 @@ final class AutoSurface {
         status = "EvOS en la pantalla del carro";
     }
 
+    /** Otra pantalla de EvOS (los gráficos del escáner) encima, en la pantalla del carro; al cerrarla, onClose. */
+    Presentation openLayer(View v, final Runnable onClose) {
+        if (vd == null) return null;
+        Presentation p = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        FrameLayout f = new FrameLayout(p.getContext());
+        f.setBackgroundColor(Main.BG);
+        f.setPadding(AutoMain.inset.left, AutoMain.inset.top, AutoMain.inset.right, AutoMain.inset.bottom);
+        ViewGroup old = (ViewGroup) v.getParent();
+        if (old != null) old.removeView(v);
+        f.addView(v);
+        p.setContentView(f);
+        p.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
+            public void onDismiss(android.content.DialogInterface d) { if (onClose != null) onClose.run(); }
+        });
+        p.show();
+        return p;
+    }
+
     /** ¿Ya está EvOS en la pantalla del carro? */
     volatile boolean adopted;
 
@@ -97,6 +115,8 @@ final class AutoSurface {
         app = true;
         active = this;
         Main.carCtx = pres.getContext();
+        Main.carChart = AutoObd.class;
+        Main.carBeforeLaunch = new Runnable() { public void run() { overlayOn(); } };
         // Android abre la actividad aunque EvOS Auto esté en segundo plano solo si ya tiene una ventana visible:
         // se espera a que la de arriba se haya dibujado y, si no se abrió, se prueba otra vez
         launchTries = 0;

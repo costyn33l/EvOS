@@ -211,11 +211,13 @@ if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
   if [ "$API" -ge 26 ]; then
     adb shell appops set com.evos.auto.debug SYSTEM_ALERT_WINDOW allow   # «Mostrar sobre otras apps» (Android 14+)
     adb shell input keyevent 3; sleep 3
-    adb shell am start-foreground-service -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 18
+    adb shell am start-foreground-service -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 27
     shot 99-auto-telefono-mientras    # el teléfono debe seguir como estaba (EvOS va en la pantalla del carro)
-    sleep 12
-    adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true >/dev/null; sleep 5
+    sleep 16
+    adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_app.png >/dev/null; sleep 5
     shot 99-auto-evos-completo
+    adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_chart.png >/dev/null; sleep 5
+    shot 99-auto-evos-graficos
     adb shell am force-stop com.evos.auto.debug
   fi
   adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPhone >/dev/null; sleep 12

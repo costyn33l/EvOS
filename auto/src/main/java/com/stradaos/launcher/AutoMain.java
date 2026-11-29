@@ -43,6 +43,9 @@ public final class AutoMain extends Main {
 
     View carRoot() { return carRoot; }
 
+    /** Pruebas (versión de prueba): los valores «prueba» de Main, sin pasar por el sistema. */
+    void hook(String v) { onNewIntent(new android.content.Intent().putExtra("prueba", v)); }
+
     void applyInset() {
         if (carRoot != null) carRoot.setPadding(inset.left, inset.top, inset.right, inset.bottom);
     }
