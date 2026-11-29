@@ -2315,3 +2315,22 @@ Texto original (francés):	Original text (French):
 Texto original (español):	Original text (Spanish):
 Texto original (finés):	Original text (Finnish):
 Texto original (neerlandés):	Original text (Dutch):
+Permitir ubicación	Allow location
+Gasolineras	Fuel stations
+Capas	Layers
+EvOS necesita la ubicación	EvOS needs your location
+Toca «Permitir ubicación» y acepta en el teléfono.	Tap "Allow location" and accept on the phone.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Open EvOS Auto on the phone and allow location.
+Mapa y tráfico en la pantalla del carro	Map and traffic on the car screen
+No hay una app de navegación para abrir el destino	No navigation app to open the destination
+Avisos de tráfico	Traffic alerts
+No hay avisos cerca	No alerts nearby
+Enciende una fuente de tráfico en «Capas»	Turn on a traffic source in "Layers"
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	To see prices, enter your Tankerkönig key in EvOS Auto on the phone (Settings → Map). Tankerkönig has the prices for Germany.
+La más barata	Cheapest
+El escáner no está conectado.	The scanner is not connected.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Choose and connect the scanner in EvOS Auto on the phone.
+Códigos de error	Trouble codes
+Testigo de avería encendido	Check engine light on
+Leyendo los datos del carro…	Reading the car data…
+Capas de tráfico	Traffic layers

@@ -6,7 +6,7 @@ name: Pruebas en emuladores
 on:
   push:
     branches: [ main ]
-    paths: [ 'app/**', '.github/workflows/pruebas.yml', '.github/scripts/smoke.sh' ]
+    paths: [ 'app/**', 'auto/**', '.github/workflows/pruebas.yml', '.github/scripts/smoke.sh' ]
   workflow_dispatch:
 
 permissions:
@@ -27,11 +27,15 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon assembleDebug
-      - run: cp app/build/outputs/apk/debug/*.apk app-prueba.apk
+      - run: |
+          cp app/build/outputs/apk/debug/*.apk app-prueba.apk
+          cp auto/build/outputs/apk/debug/*.apk app-auto.apk
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app-prueba.apk
+          path: |
+            app-prueba.apk
+            app-auto.apk
 
   emulador:
     needs: build

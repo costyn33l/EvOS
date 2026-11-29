@@ -199,6 +199,20 @@ go obd-panel 5
 go i18n-faltan 4
 adb shell "run-as $PKG cat files/i18n-faltan.txt" > "$OUT/i18n-faltan.txt" 2>/dev/null || true
 
+# EvOS Auto (Android Auto, para el teléfono): sin Android Auto en el emulador, una pantalla de prueba arma todas sus
+# plantillas con datos de ejemplo y dibuja el mapa por el mismo camino que en el carro (pantalla virtual)
+AUTOAPK="$(dirname "$APK")/app-auto.apk"
+if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
+  adb install -r -g "$AUTOAPK"
+  adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview >/dev/null; sleep 16
+  shot 99-auto-android-auto
+  adb shell am force-stop com.evos.auto.debug
+  adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.Main >/dev/null; sleep 12
+  shot 99-auto-telefono
+  adb shell am force-stop com.evos.auto.debug
+  adb logcat -d -s EvOSAuto:* > "$OUT/auto.txt"
+fi
+
 adb logcat -d > "$OUT/logcat.txt"
 adb shell "run-as $PKG cat files/fallos.txt" > "$OUT/fallos.txt" 2>/dev/null || true
 grep -E "FATAL EXCEPTION|ANR in com.stradaos" -A 30 "$OUT/logcat.txt" > "$OUT/CIERRES.txt"
@@ -211,6 +225,9 @@ if ! grep -q "PRUEBA verificar-apk: propio=true otro=false" "$OUT/fallos.txt"; t
 fi
 if ! grep -q "PRUEBA odo-sim: ok=true" "$OUT/fallos.txt"; then
   echo "::error::API $API: el odómetro estimado no sumó bien la distancia"; grep "odo-sim" "$OUT/fallos.txt"; exit 1
+fi
+if [ -f "$OUT/auto.txt" ] && grep -q "FALLO" "$OUT/auto.txt"; then
+  echo "::error::API $API: EvOS Auto: una plantilla o el mapa fallaron (ver auto.txt)"; grep FALLO "$OUT/auto.txt"; exit 1
 fi
 rm -f "$OUT/CIERRES.txt"
 echo "API $API: sin cierres"

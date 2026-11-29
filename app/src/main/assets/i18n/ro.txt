@@ -2285,3 +2285,22 @@ Texto original (francés):	Text original (franceză):
 Texto original (español):	Text original (spaniolă):
 Texto original (finés):	Text original (finlandeză):
 Texto original (neerlandés):	Text original (neerlandeză):
+Permitir ubicación	Permite locația
+Gasolineras	Benzinării
+Capas	Straturi
+EvOS necesita la ubicación	EvOS are nevoie de locație
+Toca «Permitir ubicación» y acepta en el teléfono.	Atinge „Permite locația” și acceptă pe telefon.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Deschide EvOS Auto pe telefon și permite locația.
+Mapa y tráfico en la pantalla del carro	Harta și traficul pe ecranul mașinii
+No hay una app de navegación para abrir el destino	Nu există o aplicație de navigație pentru destinație
+Avisos de tráfico	Evenimente de trafic
+No hay avisos cerca	Niciun eveniment în apropiere
+Enciende una fuente de tráfico en «Capas»	Pornește o sursă de trafic din „Straturi”
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	Ca să vezi prețurile, scrie cheia Tankerkönig în EvOS Auto pe telefon (Setări → Hartă). Tankerkönig are prețurile din Germania.
+La más barata	Cea mai ieftină
+El escáner no está conectado.	Scanerul nu este conectat.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Scanerul se alege și se conectează în EvOS Auto pe telefon.
+Códigos de error	Coduri de eroare
+Testigo de avería encendido	Martorul de avarie aprins
+Leyendo los datos del carro…	Se citesc datele mașinii…
+Capas de tráfico	Straturi de trafic

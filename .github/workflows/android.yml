@@ -41,7 +41,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: EvOS-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            auto/build/outputs/apk/debug/*.apk
       - name: Publicar en el Release «prueba»
         # en main al hacer push, o a mano desde cualquier rama (para probar una versión antes de publicarla)
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
@@ -49,14 +51,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/*.apk EvOS-test.apk
+          cp auto/build/outputs/apk/debug/*.apk EvOS-Auto-test.apk
           SHORT=$(git rev-parse --short HEAD)
           MSG=$(git log -1 --pretty=%s)
           NOTES=$(printf 'Versión de prueba de EvOS (se instala junto a la normal como «EvOS Test»).\n\nCompilada del commit %s: %s\n\nNo avisa actualizaciones: vuelve a esta página o usa el enlace fijo:\nhttps://github.com/%s/releases/download/prueba/EvOS-test.apk' "$SHORT" "$MSG" "$GITHUB_REPOSITORY")
           git tag -f prueba
           git push -f origin refs/tags/prueba
           if gh release view prueba >/dev/null 2>&1; then
-            gh release upload prueba EvOS-test.apk --clobber
+            gh release upload prueba EvOS-test.apk EvOS-Auto-test.apk --clobber
             gh release edit prueba --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
           else
-            gh release create prueba EvOS-test.apk --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
+            gh release create prueba EvOS-test.apk EvOS-Auto-test.apk --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
           fi

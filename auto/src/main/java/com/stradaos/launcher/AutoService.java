@@ -1,0 +1,58 @@
+package com.stradaos.launcher;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+
+import androidx.annotation.NonNull;
+import androidx.car.app.CarAppService;
+import androidx.car.app.Screen;
+import androidx.car.app.Session;
+import androidx.car.app.validation.HostValidator;
+import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.LifecycleOwner;
+
+/**
+ * EvOS en Android Auto (categoría «navegación»: dibuja su propio mapa y se puede usar manejando).
+ *
+ * Lo que hay en el carro: el mapa de EvOS con el tráfico (Autobahn, datos abiertos, HERE, TomTom), los avisos de lo
+ * que viene por delante, la lista de avisos, los precios de las gasolineras (Tankerkönig), los datos del escáner OBD
+ * (si está conectado al teléfono) y las capas, todo con las plantillas de Android Auto (aptas para manejar).
+ * Los ajustes y las claves se ponen en EvOS en el teléfono (son los mismos).
+ */
+public final class AutoService extends CarAppService {
+
+    @NonNull @Override
+    public HostValidator createHostValidator() {
+        // versión de prueba: cualquier anfitrión (para el Desktop Head Unit); normal: los de Google (Android Auto)
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) return HostValidator.ALLOW_ALL_HOSTS_VALIDATOR;
+        return new HostValidator.Builder(getApplicationContext())
+            .addAllowedHosts(androidx.car.app.R.array.hosts_allowlist_sample)
+            .build();
+    }
+
+    @NonNull @Override
+    public Session onCreateSession() {
+        return new AutoSession();
+    }
+
+    static final class AutoSession extends Session {
+        @NonNull @Override
+        public Screen onCreateScreen(@NonNull Intent intent) {
+            final Context c = getCarContext().getApplicationContext();
+            SharedPreferences p = c.getSharedPreferences("launcher", 0);
+            try { I18n.init(c, p); } catch (Throwable ignored) { }
+            try { Net.init(c); } catch (Throwable ignored) { }
+            // escáner: si está elegido en EvOS del teléfono, arranca (para «Vehículo» y sus alertas)
+            if (p.getBoolean("obd_on", false) && p.contains("obd_addr") && !Obd.running()) {
+                try { ObdService.start(c); } catch (Throwable ignored) { }
+            }
+            getLifecycle().addObserver(new DefaultLifecycleObserver() {
+                @Override public void onStart(@NonNull LifecycleOwner o) { AutoFgs.start(c); }
+                @Override public void onStop(@NonNull LifecycleOwner o) { AutoFgs.stop(c); }
+            });
+            return new AutoMap(getCarContext());
+        }
+    }
+}

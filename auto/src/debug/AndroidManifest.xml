@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- solo en la versión de prueba: las pruebas en emuladores (sin Android Auto) -->
+        <activity android:name="com.stradaos.launcher.AutoPreview" android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"/>
+    </application>
+</manifest>

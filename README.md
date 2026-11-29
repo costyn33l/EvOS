@@ -33,6 +33,16 @@ Limba implicită este **româna**; din Setări → Aspect → Limbă poți alege
 2. Activează **Setări → Securitate → Surse necunoscute** și instalează-l.
 3. Apasă **Acasă** și alege **EvOS → Întotdeauna**. Un asistent te ghidează în rest.
 
+## 🚗 EvOS Auto (Android Auto)
+
+O a doua aplicație, pentru **telefon**: același cod EvOS plus partea de Android Auto (Car App Library, categoria „navigație”, deci se poate folosi și în timpul mersului). Pe ecranul mașinii apar harta EvOS cu traficul (Autobahn, surse publice, HERE, TomTom), evenimentele de pe drum (cu anunț sus și vocal), lista evenimentelor, benzinăriile cu prețuri (Tankerkönig), datele scanerului OBD (dacă e conectat la telefon) și straturile de trafic. Navigarea către un punct se deschide în aplicația de navigație din Android Auto.
+
+1. Instalează `EvOS-Auto.apk` pe telefon cu un instalator care o marchează ca instalată din Google Play (de ex. KingInstaller). Android Auto arată aplicațiile făcute cu Car App Library doar dacă vin „din Play”.
+2. Deschide EvOS Auto o dată pe telefon: permite locația și setează sursele de trafic și cheile (Setări → Hartă). Sunt aceleași setări ca în EvOS.
+3. În Android Auto: Setări → Personalizează lansatorul → bifează EvOS Auto, dacă nu apare.
+
+Versiunea de test (`EvOS-Auto-test.apk`) acceptă și Desktop Head Unit (DHU) pentru probe pe calculator.
+
 ## 🔒 Confidențialitate
 
 Fără conturi, reclame sau statistici. Locația se folosește doar pe unitate. Detalii în [PRIVACY.md](PRIVACY.md).

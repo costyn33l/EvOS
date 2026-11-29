@@ -1,0 +1,85 @@
+plugins {
+    id 'com.android.application'
+}
+
+// EvOS Auto: el mismo código de EvOS (app/src/main) más la parte de Android Auto (Car App Library), para el TELÉFONO.
+// Es una app aparte (otro paquete, sin «pantalla de inicio»): la de la pantalla del carro sigue sin dependencias y
+// funcionando desde Android 4.1. Android Auto solo muestra apps de la Car App Library que Android cree instaladas
+// desde Google Play: instalándola con un instalador que lo indique (p. ej. KingInstaller) aparece en el menú del carro.
+evaluationDependsOn(':app')
+def ksPath = System.getenv('STRADAOS_KEYSTORE')
+
+android {
+    namespace 'com.stradaos.launcher'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.evos.auto'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [appLabel: 'EvOS Auto']
+    }
+
+    signingConfigs {
+        if (ksPath) {
+            release {
+                storeFile file(ksPath)
+                storePassword System.getenv('STRADAOS_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('STRADAOS_KEY_ALIAS')
+                keyPassword System.getenv('STRADAOS_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksPath) signingConfig signingConfigs.release
+        }
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-test'
+            manifestPlaceholders = [appLabel: 'EvOS Auto Test']
+            if (ksPath) signingConfig signingConfigs.release
+        }
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs = ['../app/src/main/java', 'src/main/java']
+            res.srcDirs = ['../app/src/main/res', 'src/main/res']
+            assets.srcDirs = ['../app/src/main/assets']
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    dependenciesInfo {
+        includeInApk false
+        includeInBundle false
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach {
+            outputFileName = "EvOS-Auto-${variant.versionName}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.car.app:app:1.7.0'
+    // la clase que lee la pista en Android 4.0–4.3 (la arma :app); en el teléfono no se usa, pero el código la nombra
+    implementation files(project(':app').layout.buildDirectory.file('intermediates/hiddenapi/stradaos-legacy-rc.jar'))
+        .builtBy(project(':app').tasks.named('legacyRcJar'))
+}
