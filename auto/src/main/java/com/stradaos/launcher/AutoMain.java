@@ -1,5 +1,6 @@
 package com.stradaos.launcher;
 
+import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
@@ -9,16 +10,20 @@ import android.view.WindowManager;
 /**
  * EvOS completo (el mismo de la pantalla del carro) en la pantalla de Android Auto.
  *
- * Android 10+ no deja abrir una actividad en una pantalla virtual propia, así que esta actividad se abre en el
- * teléfono, invisible y sin tocar nada, y su pantalla entera (la vista raíz de EvOS) se muda a la ventana que
- * AutoSurface tiene en la pantalla del carro. Las ventanas de EvOS (TB/Dlg) también se abren ahí (Main.carCtx).
- * En seguida se va al fondo: el teléfono queda como estaba; EvOS sigue andando en el carro (carHost()).
+ * Normalmente se crea «sin sistema» (hostless): AutoSurface la arma con Instrumentation sobre el contexto de la
+ * pantalla del carro, sin abrir ninguna actividad en el teléfono (Android 10+ no deja abrir actividades desde
+ * segundo plano, y en muchos teléfonos ni con permisos). Su vista raíz va a la ventana de la pantalla del carro; las
+ * ventanas de EvOS (TB/Dlg) también (Main.carCtx). Lo que en una actividad normal pasa por el sistema (abrir otras
+ * apps, pedir permisos, cerrarse) aquí se resuelve aparte.
+ * Si eso falla, queda el camino anterior: abrirla en el teléfono, invisible, y mudar su vista.
  */
 public final class AutoMain extends Main {
     static volatile AutoMain current;
     /** Lo que tapan los botones de Android Auto (px): se deja libre con un margen. */
     static final Rect inset = new Rect();
     private View carRoot;
+    /** Creada por AutoSurface, sin el sistema (no hay tarea ni ventana de actividad). */
+    boolean hostless;
 
     @Override boolean carHost() { return true; }
 
@@ -26,7 +31,7 @@ public final class AutoMain extends Main {
         Main.carScreen = true;
         super.onCreate(b);
         current = this;
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        if (!hostless) getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         ViewGroup content = findViewById(android.R.id.content);
         if (content != null && content.getChildCount() > 0) {
             carRoot = content.getChildAt(0);
@@ -35,16 +40,18 @@ public final class AutoMain extends Main {
             if (host != null) host.adopt(carRoot);
             applyInset();
         }
-        // al fondo: el teléfono queda como estaba (EvOS sigue en el carro)
-        new android.os.Handler().postDelayed(new Runnable() { public void run() {
-            try { moveTaskToBack(true); } catch (Throwable ignored) { }
-        }}, 400);
+        if (!hostless) {
+            // al fondo: el teléfono queda como estaba (EvOS sigue en el carro)
+            new android.os.Handler().postDelayed(new Runnable() { public void run() {
+                try { moveTaskToBack(true); } catch (Throwable ignored) { }
+            }}, 400);
+        }
     }
 
     View carRoot() { return carRoot; }
 
     /** Pruebas (versión de prueba): los valores «prueba» de Main, sin pasar por el sistema. */
-    void hook(String v) { onNewIntent(new android.content.Intent().putExtra("prueba", v)); }
+    void hook(String v) { onNewIntent(new Intent().putExtra("prueba", v)); }
 
     void applyInset() {
         if (carRoot != null) carRoot.setPadding(inset.left, inset.top, inset.right, inset.bottom);
@@ -57,12 +64,44 @@ public final class AutoMain extends Main {
         }
     }
 
+    // ── sin sistema: lo que una actividad normal le pide al sistema ──
+
+    @Override public void finish() { if (!hostless) super.finish(); }
+
+    @Override public void startActivity(Intent i) { startActivity(i, null); }
+
+    @Override public void startActivity(Intent i, Bundle o) {
+        if (!hostless) { super.startActivity(i, o); return; }
+        // otras apps (radio, navegador…): en el teléfono, si Android lo deja
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getApplicationContext().startActivity(i);
+    }
+
+    @Override public void startActivityForResult(Intent i, int code) { startActivityForResult(i, code, null); }
+
+    @Override public void startActivityForResult(Intent i, int code, Bundle o) {
+        if (!hostless) { super.startActivityForResult(i, code, o); return; }
+        toastCar("Esto se hace en EvOS Auto en el teléfono");
+    }
+
+    @Override public void setRequestedOrientation(int o) { if (!hostless) super.setRequestedOrientation(o); }
+
+    @Override public void recreate() {
+        if (!hostless) { super.recreate(); return; }
+        AutoSurface host = AutoSurface.active;
+        if (host != null) host.restartApp();
+    }
+
+    private void toastCar(String m) {
+        if (Main.carToast != null) Main.carToast.show(I18n.t(m));
+    }
+
     @Override protected void onDestroy() {
         boolean mine = current == this;
         if (mine) { current = null; Main.carScreen = false; }
         super.onDestroy();
         // cerrada sin que se cerrara Android Auto: se abre otra vez en la pantalla del carro
         AutoSurface host = AutoSurface.active;
-        if (mine && host != null && !isChangingConfigurations()) host.appGone();
+        if (mine && !hostless && host != null && !isChangingConfigurations()) host.appGone();
     }
 }

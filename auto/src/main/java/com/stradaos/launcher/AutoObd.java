@@ -12,6 +12,8 @@ import android.view.WindowManager;
  */
 public final class AutoObd extends ObdActivity {
     private Presentation layer;
+    /** Creada por AutoSurface sin el sistema (ver AutoMain). */
+    boolean hostless;
 
     @Override boolean carHost() { return true; }
 
@@ -23,7 +25,7 @@ public final class AutoObd extends ObdActivity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        if (!hostless) getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         ViewGroup content = findViewById(android.R.id.content);
         AutoSurface host = AutoSurface.active;
         if (content != null && content.getChildCount() > 0 && host != null) {
@@ -31,9 +33,22 @@ public final class AutoObd extends ObdActivity {
             content.removeView(v);
             layer = host.openLayer(v, new Runnable() { public void run() { layer = null; finish(); } });
         }
-        new android.os.Handler().postDelayed(new Runnable() { public void run() {
+        if (!hostless) new android.os.Handler().postDelayed(new Runnable() { public void run() {
             try { moveTaskToBack(true); } catch (Throwable ignored) { }
         }}, 400);
+    }
+
+    /** Cerrar (la flecha «←» o «Atrás»): sin sistema, lo hace AutoSurface. */
+    @Override public void finish() {
+        if (!hostless) { super.finish(); return; }
+        AutoSurface host = AutoSurface.active;
+        if (host != null) host.closeChart(); else closeLayer();
+    }
+
+    void closeLayer() {
+        Presentation p = layer;
+        layer = null;
+        try { if (p != null) p.dismiss(); } catch (Throwable ignored) { }
     }
 
     @Override protected void onDestroy() {

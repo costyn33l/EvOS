@@ -209,7 +209,7 @@ if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
   adb shell am force-stop com.evos.auto.debug
   # EvOS completo en la pantalla del carro, con EvOS Auto en segundo plano (como con Android Auto)
   if [ "$API" -ge 26 ]; then
-    adb shell appops set com.evos.auto.debug SYSTEM_ALERT_WINDOW allow   # «Mostrar sobre otras apps» (Android 14+)
+    # sin «Mostrar sobre otras apps»: EvOS se arma directo en la pantalla del carro, sin abrir nada en el teléfono
     adb shell input keyevent 3; sleep 3
     adb shell am start-foreground-service -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 27
     shot 99-auto-telefono-mientras    # el teléfono debe seguir como estaba (EvOS va en la pantalla del carro)

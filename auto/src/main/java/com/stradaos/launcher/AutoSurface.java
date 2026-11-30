@@ -117,10 +117,99 @@ final class AutoSurface {
         Main.carCtx = pres.getContext();
         Main.carChart = AutoObd.class;
         Main.carBeforeLaunch = new Runnable() { public void run() { overlayOn(); } };
-        // Android abre la actividad aunque EvOS Auto esté en segundo plano solo si ya tiene una ventana visible:
-        // se espera a que la de arriba se haya dibujado y, si no se abrió, se prueba otra vez
-        launchTries = 0;
-        h.postDelayed(launch, 700);
+        Main.carChartOpener = new Main.CarChart() { public boolean open(String key) { return openChart(key); } };
+        // EvOS se arma aquí mismo, sin abrir nada en el teléfono; si eso fallara, se abre como actividad
+        h.post(new Runnable() { public void run() {
+            if (!createHostless()) { launchTries = 0; h.postDelayed(launch, 700); }
+        }});
+    }
+
+    // ── EvOS sin sistema (hostless): Instrumentation crea la actividad sobre el contexto de la pantalla del carro ──
+
+    private AutoMain hosted;
+    private final android.app.Instrumentation ins = new android.app.Instrumentation();
+
+    private boolean createHostless() {
+        if (vd == null) return false;
+        try {
+            Context dc = ctx.getApplicationContext().createDisplayContext(vd.getDisplay());
+            android.content.ComponentName cn = new android.content.ComponentName(ctx, AutoMain.class);
+            android.content.pm.ActivityInfo ai = ctx.getPackageManager().getActivityInfo(cn, 0);
+            Intent it = new Intent(Intent.ACTION_MAIN).setComponent(cn);
+            AutoMain a = (AutoMain) ins.newActivity(AutoMain.class, dc, null,
+                (android.app.Application) ctx.getApplicationContext(), it, ai, "EvOS", null, null, null);
+            a.hostless = true;
+            hosted = a;
+            ins.callActivityOnCreate(a, null);
+            try { ins.callActivityOnStart(a); } catch (Throwable e) { Guard.log("AA start: " + e); }
+            try { ins.callActivityOnResume(a); } catch (Throwable e) { Guard.log("AA resume: " + e); }
+            if (!adopted) throw new IllegalStateException("sin vista");
+            status = "EvOS en la pantalla del carro (directo)";
+            return true;
+        } catch (Throwable e) {
+            status = "directo: " + e;
+            Guard.log("AA hostless: " + android.util.Log.getStackTraceString(e));
+            destroyHosted();
+            return false;
+        }
+    }
+
+    private void destroyHosted() {
+        AutoMain a = hosted;
+        hosted = null;
+        if (a == null) return;
+        try { ins.callActivityOnPause(a); } catch (Throwable ignored) { }
+        try { ins.callActivityOnStop(a); } catch (Throwable ignored) { }
+        try { ins.callActivityOnDestroy(a); } catch (Throwable ignored) { }
+    }
+
+    /** «recreate» de EvOS (p. ej. al cambiar el idioma): se arma de nuevo. */
+    void restartApp() {
+        h.post(new Runnable() { public void run() {
+            closeChart();
+            destroyHosted();
+            adopted = false;
+            createHostless();
+        }});
+    }
+
+    // ── gráficos del escáner encima (AutoObd, también sin sistema) ──
+
+    private AutoObd chart;
+    private Presentation chartLayer;
+
+    boolean openChart(String key) {
+        if (vd == null || hosted == null) return false;
+        closeChart();
+        try {
+            Context dc = ctx.getApplicationContext().createDisplayContext(vd.getDisplay());
+            android.content.ComponentName cn = new android.content.ComponentName(ctx, AutoObd.class);
+            android.content.pm.ActivityInfo ai = ctx.getPackageManager().getActivityInfo(cn, 0);
+            Intent it = new Intent().setComponent(cn).putExtra("chart", key);
+            final AutoObd o = (AutoObd) ins.newActivity(AutoObd.class, dc, null,
+                (android.app.Application) ctx.getApplicationContext(), it, ai, "EvOS", null, null, null);
+            o.hostless = true;
+            chart = o;
+            ins.callActivityOnCreate(o, null);
+            try { ins.callActivityOnStart(o); } catch (Throwable ignored) { }
+            try { ins.callActivityOnResume(o); } catch (Throwable ignored) { }
+            return true;
+        } catch (Throwable e) {
+            Guard.log("AA chart: " + android.util.Log.getStackTraceString(e));
+            closeChart();
+            return false;
+        }
+    }
+
+    /** AutoObd (sin sistema) pide cerrarse: se cierra su capa y se destruye. */
+    void closeChart() {
+        AutoObd o = chart;
+        chart = null;
+        if (o == null) return;
+        o.closeLayer();
+        try { ins.callActivityOnPause(o); } catch (Throwable ignored) { }
+        try { ins.callActivityOnStop(o); } catch (Throwable ignored) { }
+        try { ins.callActivityOnDestroy(o); } catch (Throwable ignored) { }
     }
 
     private int launchTries;
@@ -242,6 +331,9 @@ final class AutoSurface {
     void release() {
         h.removeCallbacks(launch);
         overlayOff();
+        closeChart();
+        destroyHosted();
+        adopted = false;
         if (active == this) active = null;
         AutoMain a = AutoMain.current;
         final Presentation p = pres;

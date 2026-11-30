@@ -19,6 +19,7 @@ public class Modern {
                 : new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.READ_EXTERNAL_STORAGE};
         for (String p : all) if (a.checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
         if (need.isEmpty()) return true;
+        if (a instanceof Main && ((Main) a).carHost()) return false;   // EvOS Auto: se piden en el teléfono
         a.requestPermissions(need.toArray(new String[0]), req);
         return false;
     }
@@ -32,6 +33,7 @@ public class Modern {
 
     public static void requestPermissions(Activity a, int req, String... perms) {
         if (android.os.Build.VERSION.SDK_INT < 23) return;
+        if (a instanceof Main && ((Main) a).carHost()) return;          // EvOS Auto: se piden en el teléfono
         a.requestPermissions(perms, req);
     }
 

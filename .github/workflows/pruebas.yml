@@ -52,6 +52,7 @@ jobs:
           - { api: 28, arch: x86 }
           - { api: 30, arch: x86_64 }
           - { api: 34, arch: x86_64 }
+          - { api: 35, arch: x86_64 }   # Android 15 (teléfonos actuales, EvOS Auto)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

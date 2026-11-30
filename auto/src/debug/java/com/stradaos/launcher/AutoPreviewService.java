@@ -55,6 +55,8 @@ public final class AutoPreviewService extends Service {
         // con el auto simulado: datos en vivo (panel del vehículo), después los gráficos encima y «atrás»
         at(9000, new Runnable() { public void run() {
             log.append(AutoSurface.appSupported() ? (surf.appOpen() ? "EvOS completo: abierto\n" : "FALLO EvOS completo: no se abrió\n") : "");
+            log.append("Modo: ").append(surf.status).append('\n');
+            if (AutoSurface.appSupported() && !surf.status.contains("directo")) log.append("FALLO no se armó directo en la pantalla del carro\n");
             if (AutoMain.current != null) AutoMain.current.hook("obd-demo");
         }});
         at(16000, new Runnable() { public void run() { if (AutoMain.current != null) AutoMain.current.hook("obd-panel"); }});

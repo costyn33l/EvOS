@@ -83,8 +83,16 @@ public class Main extends Activity {
     /** EvOS Auto: la pantalla de gráficos del escáner para el carro, y lo que hay que hacer antes de abrirla. */
     static Class<?> carChart;
     static Runnable carBeforeLaunch;
+    /** EvOS Auto: abre los gráficos del escáner en la pantalla del carro (sin pasar por el sistema). */
+    interface CarChart { boolean open(String key); }
+    static CarChart carChartOpener;
     /** EvOS Auto: esta instancia dibuja en la pantalla del carro (su vista está en esa pantalla, no en el teléfono). */
     boolean carHost() { return false; }
+    /** Pedir permisos: en la pantalla del carro (EvOS Auto) se piden en el teléfono. */
+    void askPerm(String[] perms, int code) {
+        if (carHost()) { toast("Permítelo en EvOS Auto en el teléfono"); return; }
+        if (SDK >= 23) requestPermissions(perms, code);
+    }
     /** El panel de Android Auto/CarPlay del mapa: en Android Auto empieza plegado (ahí no sirve) y se recuerda aparte. */
     private String aaPanelKey() { return carHost() ? "aa_panel_open_car" : "aa_panel_open"; }
     private boolean carResumed;
@@ -13000,7 +13008,7 @@ public class Main extends Activity {
             new IntCb() { public void on(int i) {
                 prefs.edit().putString("center_card", i == 1 ? "both" : "map").apply();
                 if (i == 1 && SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
-                    requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_VIDEO);
+                    askPerm(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_VIDEO);
                 rebuild(); showSettings(settingsCat);
             }});
         if (vid) {
@@ -13125,7 +13133,7 @@ public class Main extends Activity {
         if (folder.length() == 0 && SDK >= 23 && SDK <= 28 && !askedWrite
                 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             askedWrite = true;
-            requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_STORAGE_W);
+            askPerm(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_STORAGE_W);
             return;
         }
         toast("Cargando la lista de mapas…");
@@ -13355,7 +13363,7 @@ public class Main extends Activity {
     /** Busca archivos .map en la memoria y en las USB, y deja elegir uno. */
     private void pickMapFile() {
         if (SDK >= 23 && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_STORAGE);
+            askPerm(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_STORAGE);
             return;
         }
         toast("Buscando mapas…");
@@ -13597,7 +13605,7 @@ public class Main extends Activity {
     private void backupSave() {
         // Android 6 a 9: permiso para escribir en la memoria (en Android 10+ se usa el selector de archivos)
         if (SDK >= 23 && SDK <= 28 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_BACKUP_W);
+            askPerm(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, REQ_BACKUP_W);
             return;
         }
         backupSave0();
@@ -13683,7 +13691,7 @@ public class Main extends Activity {
     private void backupRestore() {
         if (SDK >= 23 && !askedBackupRead && checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             askedBackupRead = true;
-            requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_BACKUP_R);
+            askPerm(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE}, REQ_BACKUP_R);
             return;
         }
         backupRestore0();
@@ -15217,6 +15225,7 @@ public class Main extends Activity {
     }
 
     private void openObdChart(String key) {
+        if (carHost() && carChartOpener != null && carChartOpener.open(key)) return;
         boolean car = carHost() && carChart != null;
         if (car && carBeforeLaunch != null) carBeforeLaunch.run();
         try { startActivity(new Intent(this, car ? carChart : ObdActivity.class).putExtra("chart", key)); } catch (Throwable e) { toast("No se pudo abrir la app"); }
