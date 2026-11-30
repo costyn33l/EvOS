@@ -2085,6 +2085,7 @@ public class Main extends Activity {
         liveDock = new FrameLayout(this);
         place(parent, liveDock, x, y, w, h);
         liveW = w; liveH = h; liveKey = "";
+        liveSeen.clear();          // otro tema: otros datos ya a la vista (los de la tarjeta no se repiten abajo)
         liveSkip.clear();
         for (String k : skip) if (k != null) liveSkip.add(k);
         refreshLiveDock();
