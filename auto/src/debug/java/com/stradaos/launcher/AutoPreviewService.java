@@ -59,6 +59,8 @@ public final class AutoPreviewService extends Service {
             if (AutoSurface.appSupported() && !surf.status.contains("directo")) log.append("FALLO no se armó directo en la pantalla del carro\n");
             if (AutoMain.current != null) AutoMain.current.hook("obd-demo");
         }});
+        // el inicio con la barra de datos en vivo (en vez de los botones de abajo)
+        at(15000, new Runnable() { public void run() { save("aa_home.png"); }});
         at(16000, new Runnable() { public void run() { if (AutoMain.current != null) AutoMain.current.hook("obd-panel"); }});
         at(23000, new Runnable() { public void run() { save("aa_app.png"); if (AutoMain.current != null) AutoMain.current.hook("obd-grafico"); }});
         at(31000, new Runnable() { public void run() {
@@ -83,7 +85,12 @@ public final class AutoPreviewService extends Service {
             save("aa_showroom.png");
             log.append(surf.appOpen() && !chartOpen() ? "Showroom: abierto\n" : "FALLO Showroom: no se abrió\n");
         }});
-        at(49000, new Runnable() { public void run() {
+        at(48000, new Runnable() { public void run() { if (AutoMain.current != null) AutoMain.current.hook("tema-ev:inferno"); }});
+        at(57000, new Runnable() { public void run() {
+            save("aa_inferno.png");
+            log.append(surf.appOpen() ? "Inferno: abierto\n" : "FALLO Inferno: no se abrió\n");
+        }});
+        at(59000, new Runnable() { public void run() {
             android.util.Log.i("EvOSAuto", "app: " + log);
             surf.release();
             h.postDelayed(new Runnable() { public void run() { stopSelf(); } }, 2000);

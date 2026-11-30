@@ -2311,3 +2311,6 @@ Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el telé
 EvOS completo en Android Auto	EvOS complet în Android Auto
 Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	Ca să deschidă EvOS complet pe ecranul mașinii cu telefonul blocat sau în buzunar, Android cere ca EvOS Auto să poată „Afișa peste alte aplicații”. Pe telefon nu se afișează nimic: permisiunea se folosește doar ca să deschidă EvOS în mașină. Fără ea, în Android Auto rămâne harta cu listele.
 Permitir	Permite
+En uso por {}	Folosit de {}
+Elige tu escáner en Ajustes	Alege scanerul în Setări
+Datos en vivo del escáner OBD	Date live de la scanerul OBD

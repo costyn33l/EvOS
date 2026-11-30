@@ -412,10 +412,28 @@ public class Obd {
         initVoice();
         thread = new Thread(new Runnable() { public void run() { loop(); } }, "StradaOBD");
         thread.start();
+        try { ObdShare.begin(app); } catch (Throwable ignored) { }
+    }
+
+    private static volatile boolean yielded;
+
+    /** La otra app (EvOS / EvOS Auto) tiene prioridad con este escáner: se suelta sin anunciar «se perdió». */
+    static void yieldNow() {
+        yielded = true;
+        Elm e = elm;
+        if (e != null) e.close();
+        wake();
+    }
+
+    /** Corta la espera entre intentos (el hilo no está leyendo en ese momento). */
+    static void wake() {
+        Thread t = thread;
+        if (t != null && status != LIVE) t.interrupt();
     }
 
     static synchronized void stop() {
         running = false;
+        try { ObdShare.end(); } catch (Throwable ignored) { }
         if (thread != null) thread.interrupt();
         thread = null;
         Elm e = elm;
@@ -493,6 +511,19 @@ public class Obd {
         int fails = 0;
         boolean wasLive = false;
         while (running) {
+            // la otra app (EvOS / EvOS Auto) usa este mismo escáner: esperar a que lo suelte, sin pelearlo
+            if (ObdShare.yielding()) {
+                if (wasLive || status != WAITING) log("en espera: el escáner lo usa " + ObdShare.holder);
+                wasLive = false;
+                status = WAITING;
+                statusMsg = "En uso por " + ObdShare.holder;
+                changed();
+                while (running && ObdShare.yielding()) sleep(2000);
+                yielded = false;
+                fails = 0;
+                continue;
+            }
+            yielded = false;
             status = CONNECTING;
             statusMsg = "Conectando con el escáner…";
             changed();
@@ -534,6 +565,7 @@ public class Obd {
                 fails++;
                 status = wasLive ? ERROR : fails > 1 ? ERROR : CONNECTING;
                 statusMsg = t.getMessage() != null ? t.getMessage() : t.toString();
+                if (yielded || ObdShare.yielding()) { fails = 0; wasLive = false; changed(); continue; }
                 if (wasLive) {
                     say("lost", WARN, I18n.t("Se perdió la conexión con el escáner."));
                     wasLive = false;

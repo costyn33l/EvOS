@@ -45,6 +45,8 @@ public final class AutoService extends CarAppService {
             try { I18n.init(c, p); } catch (Throwable ignored) { }
             try { Net.init(c); } catch (Throwable ignored) { }
             LiveMapView.headingUp = p.getBoolean("map_heading", true);
+            // con Android Auto conectado, el escáner es de EvOS Auto (EvOS del teléfono lo suelta, ver ObdShare)
+            ObdShare.setPrio(c, 2);
             // escáner: si está elegido en EvOS del teléfono, arranca (para «Vehículo» y sus alertas)
             if (p.getBoolean("obd_on", false) && p.contains("obd_addr") && !Obd.running()) {
                 try { ObdService.start(c); } catch (Throwable ignored) { }
@@ -52,6 +54,7 @@ public final class AutoService extends CarAppService {
             getLifecycle().addObserver(new DefaultLifecycleObserver() {
                 @Override public void onStart(@NonNull LifecycleOwner o) { AutoFgs.start(c); }
                 @Override public void onStop(@NonNull LifecycleOwner o) { AutoFgs.stop(c); }
+                @Override public void onDestroy(@NonNull LifecycleOwner o) { ObdShare.setPrio(c, 0); }
             });
             return new AutoMap(getCarContext());
         }

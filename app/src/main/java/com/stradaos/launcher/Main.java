@@ -1461,6 +1461,7 @@ public class Main extends Activity {
         vertical = "vertical".equals(lmode) ? canVertical(W, H) : !"horizontal".equals(lmode) && H >= W * 1.05f;
         if (vertical) sideDock = false;   // en vertical la barra va abajo (la lateral le quitaría ancho al mapa)
         if (premium) sideDock = false;
+        if (carHost()) sideDock = false;      // Android Auto: abajo van los datos en vivo, no la barra lateral
         if (Ev.show() && !vertical) { sideDock = false; compactDock = false; noDock = true; }
         // Vertical bajo (2.22, Jorge Morales: Tesla con barra de clima, ~768×880): menos de 900 de alto en el lienzo de
         // 720 de ancho. La barra de botones normal se vuelve compacta para que el mapa tenga espacio. Las verticales de
@@ -1503,7 +1504,7 @@ public class Main extends Activity {
             premBgHolder = sim > 0 && root.getChildCount() > 0 ? root.getChildAt(0) : root;
             premBgHolder.setBackground(ab);
         } else { premBg = null; premBgHolder = null; }
-        evGauge = null; evTiles.clear();
+        evGauge = null; evTiles.clear(); liveDock = null;
         board = new FrameLayout(this);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams((int) ((dw + ex) * s), (int) (dh * s));
         blp.gravity = Gravity.CENTER;
@@ -1527,7 +1528,7 @@ public class Main extends Activity {
             buildCarCard();
             buildAaCard();
             buildAudioCard();
-            if (!noDock) buildDock();
+            if (!noDock) { if (carHost()) buildLiveDockBar(); else buildDock(); }
         }
         if (!showMap) updateNavHud();
         // vertical con solo la tarjeta del vehículo: flota encima del mapa
@@ -2036,8 +2037,11 @@ public class Main extends Activity {
         place(sec, srMaintHome, rx, y, 306, 46);
         srRenderMaintHome();
 
-        // consola (en Android Auto no: Android Auto, CarPlay, Wi-Fi, Bluetooth, radio y cámara son del teléfono o del carro)
-        if (carHost()) return;
+        // consola; en Android Auto, datos en vivo (Android Auto, CarPlay, Wi-Fi, Bluetooth, radio y cámara no sirven ahí)
+        if (carHost()) {
+            buildLiveDock(sec, 24, 432, W - 48, 100, carSpeed ? "speed" : null, carSpeed ? "rpm" : null, "coolant", "consumption");
+            return;
+        }
         List<View> tiles = new ArrayList<View>();
         String cm = connButtons();
         if ("both".equals(cm) || "aa".equals(cm))
@@ -2062,6 +2066,143 @@ public class Main extends Activity {
     private Show.Arc srArc;
 
     /** Pone los botones centrados en una fila (más angostos si no caben). */
+    // ── EvOS Auto: en la pantalla de Android Auto la barra de botones de abajo pasa a ser datos en vivo ──
+    // (Android Auto, CarPlay, radio, apps… no sirven ahí). Solo los datos que este auto entrega de verdad: aparecen
+    // cuando el escáner los lee y se quedan mientras siga conectado; sin escáner, una franja con su estado.
+
+    private FrameLayout liveDock;
+    private float liveW, liveH;
+    private String liveKey = "";
+    private final java.util.HashSet<String> liveSkip = new java.util.HashSet<String>();
+    private final java.util.LinkedHashSet<String> liveSeen = new java.util.LinkedHashSet<String>();
+    /** {clave, valor, barra, ancho de la barra} */
+    private final List<Object[]> liveCells = new ArrayList<Object[]>();
+    private TextView liveStateTv;
+    private static final String[] LIVE_KEYS = {"speed", "rpm", "coolant", "consumption", "volt", "oilt", "boost", "intake",
+        "load", "fuel", "power", "torque", "throttle", "ambient", "fuel_rate", "maf"};
+
+    private void buildLiveDock(FrameLayout parent, float x, float y, float w, float h, String... skip) {
+        liveDock = new FrameLayout(this);
+        place(parent, liveDock, x, y, w, h);
+        liveW = w; liveH = h; liveKey = "";
+        liveSkip.clear();
+        for (String k : skip) if (k != null) liveSkip.add(k);
+        refreshLiveDock();
+    }
+
+    /** Barra de abajo de los temas EvOS y el de siempre, en la pantalla de Android Auto. */
+    private void buildLiveDockBar() {
+        float x = vertical ? 12 : 40, w = vertical ? 720 - 24 : 1024 + ex - 80;
+        float y = dockTop + (compactDock ? 6 : 14), h = boardH - y - (compactDock ? 6 : 14);
+        List<String> skip = new ArrayList<String>();
+        if (showCar && carSpeed) { skip.add("speed"); if (Ev.on()) skip.add("rpm"); }
+        if (showCar && Ev.on() && obdOn()) java.util.Collections.addAll(skip, evKeys());
+        buildLiveDock(board, x, y, w, h, skip.toArray(new String[0]));
+    }
+
+    private void refreshLiveDock() {
+        if (liveDock == null) return;
+        boolean live = obdOn() && Obd.status == Obd.LIVE;
+        int max = Math.max(3, Math.min(8, (int) (liveW / 150)));
+        if (!live) liveSeen.clear();
+        else for (String k : LIVE_KEYS) if (!liveSkip.contains(k) && obdFresh(obdSensor(k))) liveSeen.add(k);
+        List<String> keys = new ArrayList<String>();
+        for (String k : LIVE_KEYS) { if (keys.size() >= max) break; if (liveSeen.contains(k)) keys.add(k); }
+        String st = live && !keys.isEmpty() ? android.text.TextUtils.join(",", keys) : "-";
+        if (!st.equals(liveKey)) { liveKey = st; buildLiveCells(keys); }
+        if (liveStateTv != null) {
+            String t = !obdOn() || !prefs.contains("obd_addr") ? I18n.t("Elige tu escáner en Ajustes") : obdStateText();
+            if (!t.contentEquals(liveStateTv.getText())) liveStateTv.setText(t);
+        }
+        for (Object[] o : liveCells) {
+            Obd.Sensor sn = obdSensor((String) o[0]);
+            if (sn == null) continue;
+            boolean fresh = obdFresh(sn);
+            String v = fresh ? sn.text() : "—";
+            TextView tv = (TextView) o[1];
+            if (!v.contentEquals(tv.getText())) tv.setText(v);
+            float frac = fresh ? Math.max(0, Math.min(1, (sn.value - sn.min) / Math.max(0.0001f, sn.max - sn.min))) : 0;
+            View fill = (View) o[2];
+            int fw = (int) (frac * (Float) o[3] * s);
+            ViewGroup.LayoutParams lp = fill.getLayoutParams();
+            if (lp.width != fw) { lp.width = fw; fill.setLayoutParams(lp); }
+        }
+    }
+
+    private Drawable liveTileBg() {
+        if (Ev.on()) return evTileBg(12);
+        if (Ev.show()) return Show.panel(s, false);
+        return round(CARD, 14);
+    }
+
+    private Typeface liveNumFace() {
+        return Ev.on() ? Ev.numFace() : Ev.show() ? Show.numFace() : Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    }
+
+    private void buildLiveCells(List<String> keys) {
+        liveDock.removeAllViews();
+        liveCells.clear();
+        liveStateTv = null;
+        float W = liveW, H = liveH;
+        if (keys.isEmpty()) {
+            // sin datos todavía: el estado del escáner; tocar lleva a sus ajustes
+            FrameLayout t = new FrameLayout(this);
+            t.setBackground(liveTileBg());
+            place(liveDock, t, 0, 0, W, H);
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.addView(obdIcon("engine", obdOn() ? 0xFFFFB547 : MUTED), new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setPadding((int) (14 * s), 0, 0, 0);
+            col.addView(tv("Datos en vivo del escáner OBD", 13, MUTED, false));
+            liveStateTv = tv("", 19, TEXT, true);
+            col.addView(liveStateTv);
+            r.addView(col, new LinearLayout.LayoutParams(-1, -2));
+            place(t, r, 22, 0, W - 44, H);
+            t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                if (obdOn() && prefs.contains("obd_addr") && Obd.running()) openVehiclePanel();
+                else { settingsSub = "obd"; showSettings(C_VEHICLE); }
+            }});
+            return;
+        }
+        int n = keys.size();
+        float gap = 10, cw = (W - gap * (n - 1)) / n;
+        boolean small = H < 90;
+        for (int i = 0; i < n; i++) {
+            final Obd.Sensor sn = obdSensor(keys.get(i));
+            if (sn == null) continue;
+            FrameLayout t = new FrameLayout(this);
+            t.setBackground(liveTileBg());
+            place(liveDock, t, i * (cw + gap), 0, cw, H);
+            LinearLayout lr = new LinearLayout(this);
+            lr.setGravity(Gravity.CENTER_VERTICAL);
+            lr.addView(obdIcon(sn.key, Ev.sensorColor(sn.key)), new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
+            TextView lb = tv(sn.label, 12, MUTED, false);
+            lb.setPadding((int) (6 * s), 0, 0, 0);
+            lr.addView(lb, new LinearLayout.LayoutParams(-1, -2));
+            place(t, lr, 12, small ? 6 : 10, cw - 22, 18);
+            LinearLayout vr = new LinearLayout(this);
+            vr.setBaselineAligned(true);
+            TextView val = tv("—", small ? 22 : Math.min(30, H * 0.3f), TEXT, true);
+            val.setTypeface(liveNumFace());
+            vr.addView(val);
+            TextView un = tv(sn.unit, 12, MUTED, false);
+            un.setPadding((int) (5 * s), 0, 0, 0);
+            vr.addView(un);
+            placeWrap(t, vr, 12, small ? 26 : 32);
+            FrameLayout track = new FrameLayout(this);
+            track.setBackground(round(LIGHT ? 0x14000000 : 0x14FFFFFF, 2));
+            View fill = new View(this);
+            fill.setBackground(round(Ev.sensorColor(sn.key), 2));
+            track.addView(fill, new FrameLayout.LayoutParams(0, -1));
+            float bw = cw - 24;
+            place(t, track, 12, H - (small ? 9 : 14), bw, 3);
+            liveCells.add(new Object[]{sn.key, val, fill, bw});
+            t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openObdChart(sn.key); } });
+        }
+    }
+
     private void srConsole(FrameLayout parent, List<View> tiles, float W, float y, float maxW) {
         int n = tiles.size();
         if (n == 0) return;
@@ -10856,7 +10997,7 @@ public class Main extends Activity {
 
     // ───────────────────────── configuración ─────────────────────────
 
-    private void openSettings() { showSettings(C_VEHICLE); }
+    void openSettings() { showSettings(C_VEHICLE); }
 
     private void usbHelp() {
         new TB(this, dlg())
@@ -15263,6 +15404,7 @@ public class Main extends Activity {
         try { srObd(); } catch (Throwable e) { Guard.log("Showroom OBD: " + e); }
         try { clRefresh(); } catch (Throwable e) { Guard.log("Cuadro: " + e); }
         if (!evTiles.isEmpty()) updateEvTiles();
+        if (liveDock != null) try { refreshLiveDock(); } catch (Throwable e) { Guard.log("Datos en vivo (barra): " + e); }
         java.util.HashSet<String> now = new java.util.HashSet<String>();
         boolean fresh = false;
         synchronized (Obd.alerts) {

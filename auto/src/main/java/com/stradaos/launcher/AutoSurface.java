@@ -310,13 +310,16 @@ final class AutoSurface {
         layoutMap();
     }
 
-    /** Lo que nunca tapan los botones de Android Auto: EvOS completo deja libre el resto. */
+    /**
+     * Zona que Android Auto promete no tapar. Antes EvOS completo se achicaba a ella, pero Android Auto la cambia
+     * sola (llamadas, avisos, la barra de botones que aparece y desaparece) y a veces no la devolvía: EvOS quedaba
+     * chico en un rincón. Ahora EvOS usa siempre toda la pantalla; arriba a la derecha queda solo el botón de Ajustes.
+     */
     void setStable(Rect r) {
         if (sw <= 0 || r == null || r.isEmpty()) return;
-        AutoMain.inset.set(Math.max(0, r.left), Math.max(0, r.top), Math.max(0, sw - r.right), Math.max(0, sh - r.bottom));
-        AutoMain a = AutoMain.current;
-        if (a != null) a.applyInset();
+        stable.set(r);          // solo se anota (AutoMain.inset queda en 0)
     }
+    final Rect stable = new Rect();
 
     /**
      * El mapa cubre toda la pantalla del carro, pero su centro (donde va el carro) queda en el centro de lo que se ve

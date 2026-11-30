@@ -259,13 +259,15 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
     public Template onGetTemplate() {
         final CarContext cc = getCarContext();
         if (surface.app) {
-            // EvOS completo: atrás, inicio y pasar a solo el mapa; el resto se toca en la pantalla
+            // EvOS completo: Android Auto exige al menos un botón arriba a la derecha. Va uno solo, el de Ajustes de
+            // EvOS: tapa justo esa esquina, donde los temas tienen su propio engranaje (antes «Atrás» y «Solo el
+            // mapa» tapaban los ajustes y no dejaban entrar)
             ActionStrip.Builder a = new ActionStrip.Builder();
-            // solo íconos (tapan menos a EvOS); «Inicio» ya está en el menú de EvOS
-            a.addAction(new Action.Builder().setIcon(icon(R.drawable.aa_back))
-                .setOnClickListener(new androidx.car.app.model.OnClickListener() { public void onClick() { surface.back(); } }).build());
-            a.addAction(new Action.Builder().setIcon(icon(R.drawable.aa_map))
-                .setOnClickListener(new androidx.car.app.model.OnClickListener() { public void onClick() { switchMode(false); } }).build());
+            a.addAction(new Action.Builder().setIcon(icon(R.drawable.aa_gear))
+                .setOnClickListener(new androidx.car.app.model.OnClickListener() { public void onClick() {
+                    AutoMain m = AutoMain.current;
+                    if (m != null) m.goSettings();
+                } }).build());
             NavigationTemplate.Builder b = new NavigationTemplate.Builder().setActionStrip(a.build())
                 .setBackgroundColor(CarColor.createCustom(0xFF0D0E11, 0xFF0D0E11));
             try { b.setMapActionStrip(new ActionStrip.Builder().addAction(Action.PAN).build()); } catch (Throwable ignored) { }

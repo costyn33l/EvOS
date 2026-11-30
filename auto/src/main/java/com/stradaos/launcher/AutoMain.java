@@ -57,6 +57,12 @@ public final class AutoMain extends Main {
         if (carRoot != null) carRoot.setPadding(inset.left, inset.top, inset.right, inset.bottom);
     }
 
+    /** Botón de Android Auto: Ajustes de EvOS (cierra antes lo que esté abierto encima). */
+    void goSettings() {
+        try { if (AutoSurface.active != null) AutoSurface.active.closeChart(); } catch (Throwable ignored) { }
+        try { openSettings(); } catch (Throwable e) { Guard.log("Ajustes (Android Auto): " + e); }
+    }
+
     /** «Inicio»: atrás hasta volver a la pantalla de inicio (cierra ajustes, páginas, cajón…). */
     void goHome() {
         for (int i = 0; i < 6; i++) {
