@@ -79,6 +79,43 @@ public class Main extends Activity {
     static boolean carScreen;
     /** EvOS Auto: el contexto de la pantalla del carro (las ventanas de EvOS se abren ahí) y los avisos breves. */
     static Context carCtx;
+    /** EvOS Auto: escribir en un campo desde la pantalla del carro (teclado de Android Auto). */
+    interface CarInput { void ask(android.widget.EditText e); }
+    static CarInput carInput;
+
+    /**
+     * EvOS Auto: los campos de texto de esta ventana abren el teclado de Android Auto (el del teléfono no llega a la
+     * pantalla del carro). Al tomar el foco y en cada toque.
+     */
+    static void watchCarInput(View root) {
+        if (root == null || carInput == null) return;
+        root.getViewTreeObserver().addOnGlobalFocusChangeListener(new android.view.ViewTreeObserver.OnGlobalFocusChangeListener() {
+            public void onGlobalFocusChanged(View old, View now) {
+                if (now instanceof android.widget.EditText) carAsk((android.widget.EditText) now);
+            }
+        });
+    }
+
+    private static long carAskAt;
+    static void carAsk(final android.widget.EditText e) {
+        if (carInput == null || e == null || !e.isEnabled()) return;
+        if (android.os.Build.VERSION.SDK_INT >= 21) e.setShowSoftInputOnFocus(false);
+        if (e.getTag(R.id.car_input) == null) {
+            e.setTag(R.id.car_input, Boolean.TRUE);
+            e.setOnTouchListener(new View.OnTouchListener() {
+                public boolean onTouch(View v, android.view.MotionEvent ev) {
+                    if (ev.getAction() == android.view.MotionEvent.ACTION_UP) carAsk(e);
+                    return false;
+                }
+            });
+        }
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - carAskAt < 900) return;           // el foco y el toque llegan juntos
+        carAskAt = now;
+        try { carInput.ask(e); } catch (Throwable t) { Guard.log("Teclado Android Auto: " + t); }
+    }
+    /** EvOS Auto: lo que Android Auto tapa de la pantalla del carro (EvOS va en el resto). */
+    static final android.graphics.Rect carInset = new android.graphics.Rect();
     interface CarToast { void show(String m); }
     static CarToast carToast;
     /** EvOS Auto: la pantalla de gráficos del escáner para el carro, y lo que hay que hacer antes de abrirla. */
@@ -1224,6 +1261,7 @@ public class Main extends Activity {
         if (videoBig != null && videoCard != null) { videoMode(videoCard, 0); return; }
         if (liveMap != null && liveMap.isExploring()) { liveMap.follow(); return; }
         if (vpanel != null && vpanel.isOpen()) { vpanel.close(); return; }
+        if (srHub != null && settingsView == null) { if (srSub == 6) srShowSub(0); else closeVehicleHub(); return; }
         if (settingsView != null) {
             if (settingsSub != null && settingsCat == C_VEHICLE) { settingsBack(); return; }
             closeSettings(); return;
@@ -1386,10 +1424,12 @@ public class Main extends Activity {
     private void build(int W, int H) {
         build0(W, H);
         attachVehicle();
+        if (hubReopen) { hubReopen = false; try { openVehicleHub(); if (srHub != null) srShowSub(6); } catch (Throwable e) { Guard.log("Vehículo: " + e); } }
     }
 
     private void build0(int W, int H) {
         srSecs[0] = null;
+        if (srHub != null) { h.removeCallbacks(hubTick); srHub = null; srCrumb = null; }
         clusters.clear();
         if (evObdPage != null) { Obd.removeListener(evObdL); evObdPage = null; evCells.clear(); VehicleDb.wanted = false; }
         root.removeAllViews();
@@ -2104,7 +2144,7 @@ public class Main extends Activity {
     private void refreshLiveDock() {
         if (liveDock == null) return;
         boolean live = obdOn() && Obd.status == Obd.LIVE;
-        int max = Math.max(3, Math.min(8, (int) (liveW / 150)));
+        int max = Math.max(3, Math.min(8, (int) ((liveW - 128) / 150)));
         if (!live) liveSeen.clear();
         else for (String k : LIVE_KEYS) if (!liveSkip.contains(k) && obdFresh(obdSensor(k))) liveSeen.add(k);
         List<String> keys = new ArrayList<String>();
@@ -2144,12 +2184,31 @@ public class Main extends Activity {
         liveDock.removeAllViews();
         liveCells.clear();
         liveStateTv = null;
-        float W = liveW, H = liveH;
+        float H = liveH;
+        // primero, «Vehículo» (la pantalla con instrumentos, parámetros, diagnóstico, mantenimiento y viaje)
+        float vw = Math.min(118, liveW * 0.16f);
+        FrameLayout vt = new FrameLayout(this);
+        vt.setBackground(liveTileBg());
+        place(liveDock, vt, 0, 0, vw, H);
+        LinearLayout vc = new LinearLayout(this);
+        vc.setOrientation(LinearLayout.VERTICAL);
+        vc.setGravity(Gravity.CENTER);
+        ImageView vi = new ImageView(this);
+        vi.setImageBitmap(asset("ic/sr_car.png"));
+        vi.setColorFilter(RED);
+        vc.addView(vi, new LinearLayout.LayoutParams((int) (30 * s), (int) (30 * s)));
+        TextView vl = tv("Vehículo", 12, TEXT, true);
+        vl.setGravity(Gravity.CENTER);
+        vl.setPadding(0, (int) (4 * s), 0, 0);
+        vc.addView(vl);
+        place(vt, vc, 0, 0, vw, H);
+        vt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openVehicleHub(); } });
+        final float x0 = vw + 10, W = liveW - x0;
         if (keys.isEmpty()) {
             // sin datos todavía: el estado del escáner; tocar lleva a sus ajustes
             FrameLayout t = new FrameLayout(this);
             t.setBackground(liveTileBg());
-            place(liveDock, t, 0, 0, W, H);
+            place(liveDock, t, x0, 0, W, H);
             LinearLayout r = new LinearLayout(this);
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.addView(obdIcon("engine", obdOn() ? 0xFFFFB547 : MUTED), new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
@@ -2175,7 +2234,7 @@ public class Main extends Activity {
             if (sn == null) continue;
             FrameLayout t = new FrameLayout(this);
             t.setBackground(liveTileBg());
-            place(liveDock, t, i * (cw + gap), 0, cw, H);
+            place(liveDock, t, x0 + i * (cw + gap), 0, cw, H);
             LinearLayout lr = new LinearLayout(this);
             lr.setGravity(Gravity.CENTER_VERTICAL);
             lr.addView(obdIcon(sn.key, Ev.sensorColor(sn.key)), new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
@@ -2307,7 +2366,7 @@ public class Main extends Activity {
 
     /** Datos del escáner (desde obdWatch): revoluciones, los datos elegidos, instrumentos y parámetros. */
     private void srObd() {
-        if (!srOn()) return;
+        if (!srCar()) return;
         boolean live = Obd.status == Obd.LIVE;
         if (srObdDot != null) srObdDot.setBackground(round(live ? 0xFF3DDC84 : MUTED, 4));
         float rpm = live && Obd.RPM.has() ? Obd.RPM.value : Float.NaN;
@@ -2379,6 +2438,90 @@ public class Main extends Activity {
     }
 
     // ── Vehículo ──
+
+    // ── Vehículo (el del Showroom) en todos los temas: Presentación, Instrumentos, Parámetros, Diagnóstico,
+    //    Mantenimiento y Viaje en una pantalla encima del inicio ──
+
+    private FrameLayout srHub;
+    private boolean hubReopen;
+
+    /** Hay una pantalla Vehículo abierta (la del Showroom o la de cualquier otro tema). */
+    private boolean srCar() { return srOn() || srHub != null; }
+
+    void openVehicleHub() {
+        if (srOn()) { srShow(3); return; }
+        if (vertical || premium || board == null) { openVehiclePanelOld(); return; }
+        if (srHub != null) return;
+        if (settingsView != null) closeSettings();
+        closeDrawer();
+        if (vpanel != null && vpanel.isOpen()) vpanel.close();
+        srVals.clear(); srSparks.clear(); srParamKey = ""; srDiagKey = "";
+        srTach = srSpeedo = null; srGaugeRow = null;
+        for (int i = 0; i < srSubs.length; i++) srSubs[i] = null;
+        float bw = 1024 + ex + (sideDock ? RAIL + 8 : 0), bh = boardH;
+        srCW = 912 + ex + (sideDock ? RAIL + 8 : 0);
+        srPW = srCW - 104;
+        srHub = new FrameLayout(this);
+        srHub.setBackgroundColor(0xFF0A0A0A);
+        srHub.setClickable(true);
+        place(board, srHub, 0, 0, bw, bh);
+        // arriba: atrás y dónde estás
+        FrameLayout back = new FrameLayout(this);
+        back.setBackground(Show.skinTile(s, RED));
+        ImageView bi = new ImageView(this);
+        bi.setImageBitmap(asset("ic/arrow_back.png"));
+        bi.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        bi.setColorFilter(0xFFE6E6E6);
+        back.addView(bi, new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s), Gravity.CENTER));
+        place(srHub, back, 16, 8, 56, 44);
+        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { closeVehicleHub(); } });
+        srCrumb = srLabel("", 17, 0xFFF2F2F2);
+        srCrumb.setGravity(Gravity.CENTER_VERTICAL);
+        place(srHub, srCrumb, 88, 0, bw * 0.6f, 60);
+        place(srHub, srHair(0xFF1C1C1C), 0, 59, bw, 1);
+        // el contenido se arma en su tamaño de siempre (912×540) y se achica si la pantalla es más baja
+        FrameLayout sec = new FrameLayout(this);
+        float f = Math.min(1f, (bh - 60) / 540f);
+        place(srHub, sec, (bw - srCW * f) / 2, 60, srCW, 540);
+        if (f < 1f) { sec.setPivotX(0); sec.setPivotY(0); sec.setScaleX(f); sec.setScaleY(f); }
+        srSec = 3;
+        srBuildCar(sec);
+        srShowSub(srSub == 6 ? 0 : srSub);
+        srObd();
+        h.removeCallbacks(hubTick);
+        h.post(hubTick);
+    }
+
+    void closeVehicleHub() {
+        if (srHub == null) return;
+        h.removeCallbacks(hubTick);
+        ViewGroup p = (ViewGroup) srHub.getParent();
+        if (p != null) p.removeView(srHub);
+        srHub = null;
+        srCrumb = null;
+        srVals.clear(); srSparks.clear();
+        srTach = srSpeedo = null; srGaugeRow = null;
+        for (int i = 0; i < srSubs.length; i++) srSubs[i] = null;
+    }
+
+    /** Con la pantalla Vehículo abierta en otro tema: el viaje se redibuja (el Showroom lo hace en srTick). */
+    private final Runnable hubTick = new Runnable() { public void run() {
+        if (srHub == null) return;
+        if (srSub == 5) try { srBuildTrip(); } catch (Throwable e) { Guard.log("Vehículo › viaje: " + e); }
+        h.postDelayed(this, 2000);
+    }};
+
+    /** La tarjeta del vehículo abre la pantalla Vehículo (tocando la tarjeta o el nombre, que lleva «›»). */
+    private void vehicleEntry(FrameLayout card, TextView name) {
+        View.OnClickListener go = new View.OnClickListener() { public void onClick(View v) { openVehicleHub(); } };
+        card.setOnClickListener(go);
+        name.setOnClickListener(go);
+        name.setCompoundDrawablePadding((int) (6 * s));
+        android.graphics.drawable.BitmapDrawable d = new android.graphics.drawable.BitmapDrawable(getResources(), asset("ic/chevron_right.png"));
+        d.setBounds(0, 0, (int) (18 * s), (int) (18 * s));
+        d.setColorFilter(MUTED, android.graphics.PorterDuff.Mode.SRC_IN);
+        name.setCompoundDrawables(null, null, d, null);
+    }
 
     private void srBuildCar(FrameLayout sec) {
         FrameLayout menu = new FrameLayout(this);
@@ -2862,6 +3005,7 @@ public class Main extends Activity {
 
     /** Cuando cambian los mantenimientos o el kilometraje (desde updateOilBadge). */
     private void srMaintChanged() {
+        if (srHub != null) { if (srSub == 4) srBuildMaint(); return; }
         if (!srOn()) return;
         srRenderMaintHome();
         if (srSec == 3 && srSub == 4) srBuildMaint();
@@ -3069,6 +3213,7 @@ public class Main extends Activity {
 
     /** Cambió el modelo, el color o la foto: se vuelve a armar todo (el carro sale en varias pantallas). */
     private void srCarsChanged() {
+        if (srHub != null) { hubReopen = true; rebuild(); return; }
         if (!srOn()) return;
         rebuild();
     }
@@ -3449,6 +3594,7 @@ public class Main extends Activity {
         final float dy = cardH - 380 + (carSpeed ? 0 : 130) - gx;
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 20, TEXT, true);
         place(card, carTv, 20, 16, 260, 26);
+        vehicleEntry(card, carTv);
         TextView chip = tv(prefs.getString("car_tag", ""), 11, Color.WHITE, true);
         chipTv = chip;
         chip.setPadding((int) (8 * s), (int) (3 * s), (int) (8 * s), (int) (3 * s));
@@ -3621,6 +3767,7 @@ public class Main extends Activity {
         plate.addView(chipTv);
         plate.setVisibility(tag.length() == 0 ? View.GONE : View.VISIBLE);
         place(card, carTv, pad + 2, 16, tag.length() == 0 ? W - 2 * pad : 160, 26);
+        vehicleEntry(card, carTv);
         FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(-2, (int) (22 * s));
         plp.gravity = Gravity.TOP | Gravity.RIGHT;
         plp.topMargin = (int) (17 * s);
@@ -15373,7 +15520,11 @@ public class Main extends Activity {
     }
 
     /** Abre el panel del vehículo; con el monitor apagado lleva a sus ajustes. */
-    private void openVehiclePanel() {
+    /** La pantalla Vehículo (la del Showroom), en todos los temas. */
+    private void openVehiclePanel() { openVehicleHub(); }
+
+    /** El panel de datos del escáner de antes (en vertical, donde la pantalla Vehículo no cabe). */
+    private void openVehiclePanelOld() {
         if (!obdOn()) { settingsSub = null; showSettings(C_VEHICLE); toast(I18n.t("Enciende el monitor del motor en «Escáner OBD-II»")); return; }
         if (settingsView != null) closeSettings();
         closeDrawer();

@@ -54,8 +54,16 @@ final class AutoSurface {
         if (pres == null) return;
         ViewGroup old = (ViewGroup) root.getParent();
         if (old != null) old.removeView(root);
-        pres.setContentView(root);
+        // EvOS va dentro de una caja del tamaño de la pantalla: se corre y se achica a la tarjeta que Android Auto le
+        // deja (pantalla dividida con música o con el cajón de apps) y, al cambiar de tamaño, se vuelve a armar
+        FrameLayout box = new FrameLayout(pres.getContext());
+        box.setBackgroundColor(Main.BG);
+        box.addView(root, new FrameLayout.LayoutParams(-1, -1));
+        pres.setContentView(box);
         adopted = true;
+        fitCard();
+        AutoMain m = AutoMain.current;
+        if (m != null) m.applyInset();
         status = "EvOS en la pantalla del carro";
     }
 
@@ -106,7 +114,10 @@ final class AutoSurface {
 
     void attachApp(Surface surf, int w, int hh, int dpi) {
         release();
+        dpiNow = dpi;
         sw = w; sh = hh;
+        AutoMain.inset.setEmpty();
+        first = true;
         s = Math.max(1f, dpi / 160f);
         DisplayManager dm = (DisplayManager) ctx.getSystemService(Context.DISPLAY_SERVICE);
         vd = dm.createVirtualDisplay("EvOS Android Auto", sw, sh, dpi, surf, 0);
@@ -308,7 +319,44 @@ final class AutoSurface {
     void setVisible(Rect r) {
         visible.set(r);
         layoutMap();
+        fitCard();
     }
+
+    /**
+     * La tarjeta donde va EvOS completo. Con la pantalla dividida (música, apps o un mensaje a un lado) Android Auto
+     * dibuja sus tarjetas encima: EvOS se corre a la zona que se ve. Solo cuentan los cambios grandes (otra
+     * división): la barra de botones que aparece y desaparece o la burbuja de una llamada no mueven nada, y el
+     * alto se queda entero salvo que Android Auto tape más de un tercio.
+     */
+    private void fitCard() {
+        if (sw <= 0 || sh <= 0) return;
+        Rect v = visible.isEmpty() ? new Rect(0, 0, sw, sh) : new Rect(visible);
+        if (!v.intersect(0, 0, sw, sh) || v.width() < sw * 0.25f) return;
+        int top = 0, bottom = sh;
+        if (v.height() < sh * 0.66f) { top = v.top; bottom = v.bottom; }
+        Rect want = new Rect(v.left, top, v.right, bottom);
+        Rect cur = AutoMain.inset;
+        int curL = cur.left, curR = sw - cur.right, curT = cur.top, curB = sh - cur.bottom;
+        float th = sw * 0.12f;
+        boolean big = Math.abs(want.left - curL) > th || Math.abs(want.right - curR) > th
+            || Math.abs(want.top - curT) > sh * 0.2f || Math.abs(want.bottom - curB) > sh * 0.2f;
+        if (!big && !first) return;
+        pendingCard = want;
+        h.removeCallbacks(applyCard);
+        h.postDelayed(applyCard, first ? 0 : 450);
+    }
+    private boolean first = true;
+    private Rect pendingCard;
+    private final Runnable applyCard = new Runnable() { public void run() {
+        Rect w = pendingCard;
+        if (w == null) return;
+        first = false;
+        AutoMain.inset.set(w.left, w.top, sw - w.right, sh - w.bottom);
+        status2 = "tarjeta " + w.width() + "x" + w.height();
+        AutoMain a = AutoMain.current;
+        if (a != null) a.applyInset();
+    }};
+    String status2 = "";
 
     /**
      * Zona que Android Auto promete no tapar. Antes EvOS completo se achicaba a ella, pero Android Auto la cambia
@@ -317,7 +365,7 @@ final class AutoSurface {
      */
     void setStable(Rect r) {
         if (sw <= 0 || r == null || r.isEmpty()) return;
-        stable.set(r);          // solo se anota (AutoMain.inset queda en 0)
+        stable.set(r);          // solo se anota: la tarjeta sale de la zona visible (fitCard)
     }
     final Rect stable = new Rect();
 
@@ -339,7 +387,34 @@ final class AutoSurface {
         map.setControlsInset(v.top - vTop, (vTop + hh) - v.bottom, 0, 0, 0);
     }
 
+    // ── La superficie de Android Auto se va y vuelve (el teclado de Android Auto u otra pantalla encima) ──
+
+    private boolean parked;
+    private int dpiNow;
+    private final Runnable parkTimeout = new Runnable() { public void run() { if (parked) { parked = false; release(); } } };
+
+    /** Sin superficie, EvOS sigue abierto (con lo que estabas escribiendo) hasta que vuelva; a los 2 min se cierra. */
+    boolean park() {
+        if (!app || vd == null || !adopted) return false;
+        try { vd.setSurface(null); } catch (Throwable e) { return false; }
+        parked = true;
+        h.removeCallbacks(parkTimeout);
+        h.postDelayed(parkTimeout, 120000);
+        return true;
+    }
+
+    /** Volvió la superficie del mismo tamaño: EvOS sigue donde estaba (si cambió de tamaño se arma de nuevo). */
+    boolean resume(Surface surf, int w, int hh, int dpi) {
+        if (!parked || vd == null || w != sw || hh != sh || dpi != dpiNow) return false;
+        try { vd.setSurface(surf); } catch (Throwable e) { return false; }
+        parked = false;
+        h.removeCallbacks(parkTimeout);
+        return true;
+    }
+
     void release() {
+        parked = false;
+        h.removeCallbacks(parkTimeout);
         h.removeCallbacks(launch);
         overlayOff();
         closeChart();

@@ -21,6 +21,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.AbsListView;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
@@ -62,11 +63,24 @@ class Dlg extends AlertDialog {
         w.setFormat(android.graphics.PixelFormat.TRANSLUCENT);
         DisplayMetrics dm = getContext().getResources().getDisplayMetrics();
         int sw = dm.widthPixels, sh = dm.heightPixels;
+        boolean car = p.ctx != null && p.ctx == Main.carCtx;
+        if (car) {
+            // EvOS Auto: centrado en la tarjeta que deja Android Auto (pantalla dividida), no en toda la pantalla
+            android.graphics.Rect in = Main.carInset;
+            sw = Math.max(1, sw - in.left - in.right);
+            sh = Math.max(1, sh - in.top - in.bottom);
+            WindowManager.LayoutParams a = w.getAttributes();
+            a.gravity = android.view.Gravity.CENTER;
+            a.x = (in.left - in.right) / 2;
+            a.y = (in.top - in.bottom) / 2;
+            w.setAttributes(a);
+        }
         S = sw >= sh ? Math.min(sw / 1024f, sh / 600f) : Math.min(sw / 600f, sh / 1024f);
         if (S <= 0) S = 1f;
         int width = (int) Math.min(sw * 0.94f, (p.wide ? 640 : 540) * S);
         setContentView(card((int) (sh * 0.9f)), new ViewGroup.LayoutParams(width, ViewGroup.LayoutParams.WRAP_CONTENT));
         w.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (car) Main.watchCarInput(w.getDecorView());     // EvOS Auto: los campos usan el teclado de Android Auto
     }
 
     private int px(float v) { return (int) (v * S); }

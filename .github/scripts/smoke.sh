@@ -214,7 +214,7 @@ if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
     if [ "$API" -ge 26 ]; then SV=start-foreground-service; else SV=startservice; fi
     adb shell am $SV -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 27
     shot 99-auto-telefono-mientras    # el teléfono debe seguir como estaba (EvOS va en la pantalla del carro)
-    sleep 38
+    sleep 52
     adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_app.png >/dev/null; sleep 5
     shot 99-auto-evos-completo
     adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_chart.png >/dev/null; sleep 5
@@ -225,6 +225,10 @@ if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
     shot 99-auto-evos-inicio
     adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_inferno.png >/dev/null; sleep 5
     shot 99-auto-evos-inferno
+    adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_split.png >/dev/null; sleep 5
+    shot 99-auto-evos-dividida
+    adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_narrow.png >/dev/null; sleep 5
+    shot 99-auto-evos-angosta
     adb shell am force-stop com.evos.auto.debug
   fi
   adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPhone >/dev/null; sleep 12

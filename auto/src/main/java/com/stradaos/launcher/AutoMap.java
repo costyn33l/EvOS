@@ -175,6 +175,8 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
         Surface surf = sc.getSurface();
         if (surf == null || sc.getWidth() <= 0 || sc.getHeight() <= 0) return;
         lastSc = sc;
+        Main.carInput = input;
+        if (wantApp() && surface.resume(surf, sc.getWidth(), sc.getHeight(), sc.getDpi())) { invalidate(); return; }
         if (wantApp()) {
             try {
                 surface.attachApp(surf, sc.getWidth(), sc.getHeight(), sc.getDpi());
@@ -234,9 +236,17 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
         }
     }
 
+    /** Los campos de texto de EvOS en el carro abren el teclado de Android Auto. */
+    private final Main.CarInput input = new Main.CarInput() {
+        public void ask(android.widget.EditText e) { getScreenManager().push(new AutoInput(getCarContext(), e)); }
+    };
+
     @Override public void onVisibleAreaChanged(@NonNull Rect r) { surface.setVisible(r); }
     @Override public void onStableAreaChanged(@NonNull Rect r) { surface.setStable(r); }
-    @Override public void onSurfaceDestroyed(@NonNull SurfaceContainer sc) { release(); }
+    @Override public void onSurfaceDestroyed(@NonNull SurfaceContainer sc) {
+        if (surface.park()) return;       // EvOS queda abierto hasta que vuelva la superficie (p. ej. tras escribir)
+        release();
+    }
     private void release() { surface.release(); map = null; }
     @Override public void onScroll(float dx, float dy) { surface.scroll(dx, dy); }
     @Override public void onFling(float vx, float vy) { }

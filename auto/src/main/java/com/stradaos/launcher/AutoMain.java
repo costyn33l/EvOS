@@ -20,7 +20,7 @@ import android.view.WindowManager;
 public final class AutoMain extends Main {
     static volatile AutoMain current;
     /** Lo que tapan los botones de Android Auto (px): se deja libre con un margen. */
-    static final Rect inset = new Rect();
+    static final Rect inset = Main.carInset;
     private View carRoot;
     /** Creada por AutoSurface, sin el sistema (no hay tarea ni ventana de actividad). */
     boolean hostless;
@@ -35,6 +35,7 @@ public final class AutoMain extends Main {
         ViewGroup content = findViewById(android.R.id.content);
         if (content != null && content.getChildCount() > 0) {
             carRoot = content.getChildAt(0);
+            Main.watchCarInput(carRoot);
             content.removeView(carRoot);
             AutoSurface host = AutoSurface.active;
             if (host != null) host.adopt(carRoot);
@@ -53,8 +54,16 @@ public final class AutoMain extends Main {
     /** Pruebas (versión de prueba): los valores «prueba» de Main, sin pasar por el sistema. */
     void hook(String v) { onNewIntent(new Intent().putExtra("prueba", v)); }
 
+    /** EvOS ocupa la tarjeta que deja Android Auto (al cambiar de tamaño se vuelve a armar solo). */
     void applyInset() {
-        if (carRoot != null) carRoot.setPadding(inset.left, inset.top, inset.right, inset.bottom);
+        if (carRoot == null) return;
+        ViewGroup.LayoutParams lp = carRoot.getLayoutParams();
+        if (!(lp instanceof android.widget.FrameLayout.LayoutParams)) return;
+        android.widget.FrameLayout.LayoutParams f = (android.widget.FrameLayout.LayoutParams) lp;
+        if (f.leftMargin == inset.left && f.topMargin == inset.top && f.rightMargin == inset.right && f.bottomMargin == inset.bottom) return;
+        f.width = f.height = -1;
+        f.setMargins(inset.left, inset.top, inset.right, inset.bottom);
+        carRoot.setLayoutParams(f);
     }
 
     /** Botón de Android Auto: Ajustes de EvOS (cierra antes lo que esté abierto encima). */

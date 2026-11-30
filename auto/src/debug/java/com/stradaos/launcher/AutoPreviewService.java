@@ -90,7 +90,19 @@ public final class AutoPreviewService extends Service {
             save("aa_inferno.png");
             log.append(surf.appOpen() ? "Inferno: abierto\n" : "FALLO Inferno: no se abrió\n");
         }});
-        at(59000, new Runnable() { public void run() {
+        // pantalla dividida de Android Auto: tarjeta de música a la derecha, y después EvOS en una tarjeta angosta
+        at(58000, new Runnable() { public void run() { surf.setVisible(new Rect(0, 0, 860, 720)); }});
+        at(63000, new Runnable() { public void run() {
+            save("aa_split.png");
+            log.append(surf.status2.contains("860x720") ? "Pantalla dividida: OK\n" : "FALLO pantalla dividida: " + surf.status2 + "\n");
+            surf.setVisible(new Rect(800, 0, 1280, 720));
+        }});
+        at(69000, new Runnable() { public void run() {
+            save("aa_narrow.png");
+            log.append(surf.status2.contains("480x720") ? "Tarjeta angosta: OK\n" : "FALLO tarjeta angosta: " + surf.status2 + "\n");
+            surf.setVisible(new Rect(0, 0, 1280, 720));
+        }});
+        at(73000, new Runnable() { public void run() {
             android.util.Log.i("EvOSAuto", "app: " + log);
             surf.release();
             h.postDelayed(new Runnable() { public void run() { stopSelf(); } }, 2000);
