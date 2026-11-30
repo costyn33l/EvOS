@@ -14,6 +14,7 @@ import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -88,6 +89,9 @@ public class Main extends Activity {
     static CarChart carChartOpener;
     /** EvOS Auto: esta instancia dibuja en la pantalla del carro (su vista está en esa pantalla, no en el teléfono). */
     boolean carHost() { return false; }
+
+    /** Botones de Android Auto/CarPlay: en la pantalla de Android Auto no sirven de nada (ya estás en Android Auto). */
+    private String connButtons() { return carHost() ? "none" : prefs.getString("conn_buttons", "both"); }
     /** Pedir permisos: en la pantalla del carro (EvOS Auto) se piden en el teléfono. */
     void askPerm(String[] perms, int code) {
         if (carHost()) { toast("Permítelo en EvOS Auto en el teléfono"); return; }
@@ -1725,6 +1729,13 @@ public class Main extends Activity {
         return v;
     }
 
+    /** Achica el texto (una línea) para que quepa entero en {@code boxH} (en px de diseño). */
+    private void fitHeight(TextView v, float boxH) {
+        Paint.FontMetrics fm = v.getPaint().getFontMetrics();
+        float h = fm.descent - fm.ascent, max = boxH * s;
+        if (h > max && h > 0) v.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.getTextSize() * max / h);
+    }
+
     private View srHair(int color) {
         View v = new View(this);
         v.setBackgroundColor(color);
@@ -1866,6 +1877,8 @@ public class Main extends Activity {
         float y = 0;
         for (int i = 0; i < 6; i++) {
             final int idx = i;
+            // EvOS Auto (pantalla de Android Auto): sin Música ni Aplicaciones (allí los dan Android Auto y el teléfono)
+            if (carHost() && (i == 2 || i == 4)) continue;
             float hh = i == 0 ? 64 : 84;
             FrameLayout b = new FrameLayout(this);
             ImageView iv = srIcon(ic[i], 30, TEXT);
@@ -1965,6 +1978,7 @@ public class Main extends Activity {
             LinearLayout sp = new LinearLayout(this);
             sp.setGravity(Gravity.BOTTOM);
             srSpeedTv = srNum("--", skinned ? 96 : 132, TEXT);
+            fitHeight(srSpeedTv, 124);       // con letras más altas (otro teléfono, Android Auto) el número no se corta arriba
             sp.addView(srSpeedTv);
             srSpeedUnit = srLabel(useMph() ? "mph" : "km/h", 20, MUTED);
             srSpeedUnit.setPadding((int) (10 * s), 0, 0, (int) (14 * s));
@@ -2022,9 +2036,10 @@ public class Main extends Activity {
         place(sec, srMaintHome, rx, y, 306, 46);
         srRenderMaintHome();
 
-        // consola
+        // consola (en Android Auto no: Android Auto, CarPlay, Wi-Fi, Bluetooth, radio y cámara son del teléfono o del carro)
+        if (carHost()) return;
         List<View> tiles = new ArrayList<View>();
-        String cm = prefs.getString("conn_buttons", "both");
+        String cm = connButtons();
         if ("both".equals(cm) || "aa".equals(cm))
             tiles.add(srTile("aa", "Android Auto", true, 0, 78, srGo(new Runnable() { public void run() { openAndroidAuto(); } })));
         if ("both".equals(cm) || "cp".equals(cm))
@@ -2308,7 +2323,7 @@ public class Main extends Activity {
         place(p, col, W - 236, 22, 210, 300);
         List<View> tiles = new ArrayList<View>();
         tiles.add(srTile("car", "Modelo", true, 0, 78, srGo(new Runnable() { public void run() { srOpenModel(); } })));
-        tiles.add(srTile("photo", "Foto", false, 0, 78, srGo(new Runnable() { public void run() {
+        if (!carHost()) tiles.add(srTile("photo", "Foto", false, 0, 78, srGo(new Runnable() { public void run() {
             boolean has = CarPhoto.load(Main.this) != null;
             prefs.edit().putString("sr_model", Show.PHOTO).apply();
             if (has && !Show.PHOTO.equals(srModelShown)) rebuild(); else photoMenu();
@@ -5332,7 +5347,7 @@ public class Main extends Activity {
         place(card, hud, 12, 12, mapW - 24, 72);
 
         // 2.18: qué botones de conexión se ven (Reinaldo, MIGSGx #12). Con uno o ninguno, el clima usa el espacio libre.
-        String cm = prefs.getString("conn_buttons", "both");
+        String cm = connButtons();
         // Carbono: Android Auto y CarPlay van en la barra de arriba (el reproductor y el clima flotan abajo del mapa)
         boolean carbT = premium && Prem.carb();
         boolean showAa = !carbT && ("both".equals(cm) || "aa".equals(cm)), showCp = !carbT && ("both".equals(cm) || "cp".equals(cm));
@@ -8027,7 +8042,7 @@ public class Main extends Activity {
         // Android Auto y CarPlay: siempre a la vista en la barra, centrados sobre la tarjeta del vehículo en horizontal
         LinearLayout proj = new LinearLayout(this);
         proj.setGravity(vertical ? Gravity.LEFT | Gravity.CENTER_VERTICAL : Gravity.CENTER);
-        String cm = prefs.getString("conn_buttons", "both");
+        String cm = connButtons();
         aaBtnTv = null; aaSubTv = null; cpSubTv = null;
         if ("both".equals(cm) || "aa".equals(cm)) {
             LinearLayout aa = carbProj("navigation", "Android Auto", true);
@@ -12293,7 +12308,7 @@ public class Main extends Activity {
 
         // mismas reglas que la pantalla de inicio, para que la miniatura muestre lo que de verdad aparece
         boolean navShown = prefs.getInt("nav_btn_size", 0) != 3;
-        String cm = prefs.getString("conn_buttons", "both");
+        String cm = connButtons();
         boolean hasPanel = !"none".equals(cm) || prefs.getBoolean("weather_on", true);
         boolean labels = prefs.getBoolean("dock_labels", true);
         boolean forceCompact = portrait && vertical && shortVertical;

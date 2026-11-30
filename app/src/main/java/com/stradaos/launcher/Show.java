@@ -423,6 +423,7 @@ final class Show {
 
     /** Letra de las etiquetas (mayúsculas espaciadas). */
     static Typeface labelFace() {
+        if (skin == CLASSIC) return cond(true);
         if (fLabel == null) fLabel = skin == GLACIER ? font("inter_r", cond(true)) : skin == CYBER ? font("exo2_mi", cond(true))
             : skin == CIRCUIT ? font("barlowc_sb", cond(true)) : cond(true);
         return fLabel;
@@ -430,6 +431,7 @@ final class Show {
 
     /** Letra de los números grandes (velocidad, datos). */
     static Typeface numFace() {
+        if (skin == CLASSIC) return cond(true);
         if (fNum == null) fNum = skin == GLACIER ? font("inter_l", cond(false)) : skin == CYBER || skin == CIRCUIT ? font("exo2_xbi", cond(true)) : cond(true);
         return fNum;
     }
@@ -761,7 +763,16 @@ final class Show {
         fLabel = fNum = fTitle = null;
     }
 
-    static Typeface cond(boolean bold) { return Typeface.create("sans-serif-condensed", bold ? Typeface.BOLD : Typeface.NORMAL); }
+    static Typeface cond(boolean bold) {
+        // EvOS Auto: la letra condensada del sistema cambia de un teléfono a otro (en Samsung es más alta y los números
+        // grandes se cortaban): en la pantalla del carro va la incluida, igual en todos
+        if (Main.carScreen && app != null) {
+            if (bold) { if (condB == null) condB = font("barlowc_sb", null); if (condB != null) return condB; }
+            else { if (condR == null) condR = font("barlowc_m", null); if (condR != null) return condR; }
+        }
+        return Typeface.create("sans-serif-condensed", bold ? Typeface.BOLD : Typeface.NORMAL);
+    }
+    private static Typeface condB, condR;
 
     /** Cuadrante de Instrumentos (turómetro o velocímetro) con zona roja, aguja y el número grande en el centro. */
     static final class Dial extends View {

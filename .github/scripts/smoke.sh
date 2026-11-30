@@ -208,16 +208,19 @@ if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
   shot 99-auto-android-auto
   adb shell am force-stop com.evos.auto.debug
   # EvOS completo en la pantalla del carro, con EvOS Auto en segundo plano (como con Android Auto)
-  if [ "$API" -ge 26 ]; then
+  if [ "$API" -ge 23 ]; then
     # sin «Mostrar sobre otras apps»: EvOS se arma directo en la pantalla del carro, sin abrir nada en el teléfono
     adb shell input keyevent 3; sleep 3
-    adb shell am start-foreground-service -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 27
+    if [ "$API" -ge 26 ]; then SV=start-foreground-service; else SV=startservice; fi
+    adb shell am $SV -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 27
     shot 99-auto-telefono-mientras    # el teléfono debe seguir como estaba (EvOS va en la pantalla del carro)
-    sleep 16
+    sleep 28
     adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_app.png >/dev/null; sleep 5
     shot 99-auto-evos-completo
     adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_chart.png >/dev/null; sleep 5
     shot 99-auto-evos-graficos
+    adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_showroom.png >/dev/null; sleep 5
+    shot 99-auto-evos-showroom
     adb shell am force-stop com.evos.auto.debug
   fi
   adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPhone >/dev/null; sleep 12

@@ -74,7 +74,13 @@ public final class AutoPreviewService extends Service {
                 log.append("Toques: OK ").append(surf.status).append('\n');
             } catch (Throwable e) { log.append("FALLO toques: ").append(e).append('\n'); }
         }});
-        at(37000, new Runnable() { public void run() {
+        // tema Showroom (el de la foto del usuario): sin consola abajo ni Música/Apps en el menú lateral
+        at(37000, new Runnable() { public void run() { if (AutoMain.current != null) AutoMain.current.hook("tema-ev:showroom"); }});
+        at(47000, new Runnable() { public void run() {
+            save("aa_showroom.png");
+            log.append(surf.appOpen() ? "Showroom: abierto\n" : "FALLO Showroom: no se abrió\n");
+        }});
+        at(49000, new Runnable() { public void run() {
             android.util.Log.i("EvOSAuto", "app: " + log);
             surf.release();
             h.postDelayed(new Runnable() { public void run() { stopSelf(); } }, 2000);

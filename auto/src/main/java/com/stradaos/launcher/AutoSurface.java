@@ -88,8 +88,8 @@ final class AutoSurface {
         h.postDelayed(launch, 500);
     }
 
-    /** ¿Se puede abrir EvOS completo? (Android 8+: abrir una actividad en una pantalla virtual propia). */
-    static boolean appSupported() { return Build.VERSION.SDK_INT >= 26; }
+    /** ¿Se puede abrir EvOS completo en la pantalla del carro? */
+    static boolean appSupported() { return true; }        // se arma directo (sin sistema): Android 6+
 
     /**
      * EvOS completo en la superficie: primero una ventana propia en la pantalla virtual (así Android deja abrir la
