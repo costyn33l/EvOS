@@ -62,7 +62,7 @@ final class AutoSurface {
     /** Otra pantalla de EvOS (los gráficos del escáner) encima, en la pantalla del carro; al cerrarla, onClose. */
     Presentation openLayer(View v, final Runnable onClose) {
         if (vd == null) return null;
-        Presentation p = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        Presentation p = newPres();
         FrameLayout f = new FrameLayout(p.getContext());
         f.setBackgroundColor(Main.BG);
         f.setPadding(AutoMain.inset.left, AutoMain.inset.top, AutoMain.inset.right, AutoMain.inset.bottom);
@@ -96,6 +96,14 @@ final class AutoSurface {
      * actividad aunque EvOS Auto esté en segundo plano en el teléfono) y después AutoMain en esa pantalla.
      * Si no se abre en unos segundos, queda el mapa solo.
      */
+    /** Ventana en la pantalla del carro. Android 6 y 7 no le dan el tipo de ventana privada solos (sin él, desde
+     *  el servicio de Android Auto, falla con «token null is not for an application»). */
+    private Presentation newPres() {
+        Presentation p = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        if (Build.VERSION.SDK_INT < 26) p.getWindow().setType(android.view.WindowManager.LayoutParams.TYPE_PRIVATE_PRESENTATION);
+        return p;
+    }
+
     void attachApp(Surface surf, int w, int hh, int dpi) {
         release();
         sw = w; sh = hh;
@@ -103,7 +111,7 @@ final class AutoSurface {
         DisplayManager dm = (DisplayManager) ctx.getSystemService(Context.DISPLAY_SERVICE);
         vd = dm.createVirtualDisplay("EvOS Android Auto", sw, sh, dpi, surf, 0);
         displayId = vd.getDisplay().getDisplayId();
-        pres = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        pres = newPres();
         TextView t = new TextView(pres.getContext());
         t.setText("EvOS");
         t.setTextColor(0xFFFFFFFF);
@@ -286,7 +294,7 @@ final class AutoSurface {
         if (visible.isEmpty()) visible.set(0, 0, sw, sh);
         DisplayManager dm = (DisplayManager) ctx.getSystemService(Context.DISPLAY_SERVICE);
         vd = dm.createVirtualDisplay("EvOS Android Auto", sw, sh, dpi, surf, 0);
-        pres = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        pres = newPres();
         FrameLayout root = new FrameLayout(pres.getContext());
         root.setBackgroundColor(0xFF15171C);
         map = new LiveMapView(pres.getContext(), s, 0);
