@@ -21,6 +21,8 @@ Limba implicită este **româna**; din Setări → Aspect → Limbă poți alege
 - 🎵 **Muzica ta:** titlu, artist și timp pentru ce se redă prin Bluetooth, cu butoane mari.
 - ⏱️ **Vitezometru**, vreme, ceas și **memento pentru schimbul de ulei** și alte operațiuni de întreținere (RCA, ITP, filtre…).
 - 🔧 **Scaner OBD-II (opțional):** ELM327 prin Bluetooth, Wi-Fi sau USB; temperatură, baterie, turații, alerte vocale și coduri de eroare explicate fără internet. Doar citește, nu scrie nimic în mașină.
+- 🚘 **Pagina Vehicul în orice temă:** instrumente, parametri, diagnosticare (monitoare ITP, istoric coduri, sănătatea bateriei), întreținere și călătorii (istoric, export CSV, locul de parcare).
+- 🚦 **Limita de viteză a drumului** din OpenStreetMap, și fără navigație, cu un ton scurt la depășire (opțional).
 
 **Personalizare**
 - Teme cu variantă întunecată și luminoasă, culoare de accent, player în stânga sau în dreapta, bară de butoane normală, compactă sau laterală.
@@ -35,10 +37,10 @@ Limba implicită este **româna**; din Setări → Aspect → Limbă poți alege
 
 ## 🚗 EvOS Auto (Android Auto)
 
-O a doua aplicație, pentru **telefon**: același cod EvOS plus partea de Android Auto (Car App Library, categoria „navigație”, deci se poate folosi și în timpul mersului). Pe ecranul mașinii se deschide **EvOS complet** (aceleași ecrane ca pe ecranul din mașină: hartă, trafic, muzică, vehicul, setări), cu butoanele Android Auto „Înapoi”, „Acasă” și „Doar harta”. Atingerile și derulările de pe ecranul mașinii merg în EvOS. În mișcare, video-ul e mereu acoperit. Aplicațiile altor producători deschise din EvOS (radio, browser…) se deschid pe telefon.
+O a doua aplicație, pentru **telefon**: același cod EvOS plus partea de Android Auto (Car App Library, categoria „navigație”, deci se poate folosi și în timpul mersului). Pe ecranul mașinii se deschide **EvOS complet** (aceleași ecrane ca pe ecranul din mașină: hartă, trafic, vehicul, setări), cu un singur buton Android Auto (Setări EvOS; Android Auto cere cel puțin unul). Bara de jos devine **date live** de la scaner. Când Android Auto împarte ecranul (muzică, aplicații), EvOS se mută în cardul rămas. Câmpurile de text folosesc tastatura Android Auto (blocată în mers). Atingerile și derulările de pe ecranul mașinii merg în EvOS. În mișcare, video-ul e mereu acoperit. Aplicațiile altor producători deschise din EvOS (radio, browser…) se deschid pe telefon.
 
 1. Instalează `EvOS-Auto.apk` pe telefon cu un instalator care o marchează ca instalată din Google Play (de ex. KingInstaller). Android Auto arată aplicațiile făcute cu Car App Library doar dacă vin „din Play”.
-2. Deschide EvOS Auto o dată pe telefon: permite locația și, pe Android 10+, „Afișare peste alte aplicații” (fără ea, Android nu lasă EvOS să se deschidă în mașină cu telefonul blocat; pe telefon nu se afișează nimic). Setează sursele de trafic și cheile (Setări → Hartă); setările se pot copia din EvOS cu Copie de rezervă.
+2. Deschide EvOS Auto o dată pe telefon: permite locația și, pe Android 10+, „Afișare peste alte aplicații” (fără ea, Android nu lasă EvOS să se deschidă în mașină cu telefonul blocat; pe telefon nu se afișează nimic). Setează sursele de trafic și cheile (Setări → Hartă); setările se pot copia direct din EvOS (Setări → Sistem → Setări comune), dacă ambele aplicații sunt pe același telefon. Când Android Auto e conectat, scanerul OBD e folosit de EvOS Auto, iar EvOS de pe telefon îl lasă liber.
 3. În Android Auto: Setări → Personalizează lansatorul → bifează EvOS Auto, dacă nu apare.
 
 Dacă EvOS complet nu se poate deschide (Android 6–7), în Android Auto rămâne harta EvOS cu listele: evenimente, benzinării, vehicul, straturi.
