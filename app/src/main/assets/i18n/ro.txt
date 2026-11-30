@@ -1918,10 +1918,8 @@ Datos en la tarjeta del vehículo	Valori pe cardul vehiculului
 Temas EvOS	Teme EvOS
 El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	Ecranul principal obișnuit, cu culoarea de accent aleasă de tine. Are și variantă luminoasă.
 Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Carduri din sticlă mată pe fundal întunecat, accente verde-mentă și viteza mare, cu o bară de energie. Are și variantă luminoasă.
-Instrumento de precisión: negro mate, líneas finas en lugar de tarjetas, la velocidad enorme y una regla con aguja. Tiene versión clara.	Instrument de precizie: negru mat, linii fine în loc de carduri, viteza uriașă și o riglă cu ac. Are și variantă luminoasă.
 Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Cadran de mașină electrică cu trei arce: viteză, turații și antigel, în roz, violet și cyan. Are și variantă luminoasă.
 Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Margini neon în culoarea de accent aleasă, bară de aplicații laterală și mașina cu farurile aprinse pe o grilă de lumină. Mereu întunecată.
-Rojo y negro: llamas en el borde de abajo, fibra de carbono, luces de cambio de marcha y un tacómetro de carreras con zona roja. Siempre oscuro.	Roșu și negru: flăcări pe marginea de jos, fibră de carbon, lumini de schimbare a treptei și un turometru de curse cu zonă roșie. Mereu întunecată.
 Opciones del tema	Opțiunile temei
 Música Bluetooth en la pantalla	Muzică Bluetooth pe ecran
 Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	Dacă o oprești, harta, Android Auto și CarPlay ocupă tot spațiul
@@ -2314,3 +2312,114 @@ Permitir	Permite
 En uso por {}	Folosit de {}
 Elige tu escáner en Ajustes	Alege scanerul în Setări
 Datos en vivo del escáner OBD	Date live de la scanerul OBD
+Permítelo en EvOS Auto en el teléfono	Permite-o în EvOS Auto, pe telefon
+Esto se hace en EvOS Auto en el teléfono	Asta se face în EvOS Auto, pe telefon
+Escribe el número	Scrie numărul
+Escribe aquí	Scrie aici
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	Poți scrie când stai pe loc; în mers, Android Auto blochează tastatura
+Últimos viajes	Ultimele călătorii
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	Încă niciuna: o călătorie se încheie după 30 min de staționare sau când începi una nouă.
+Nuevo viaje	Călătorie nouă
+Exportar	Exportă
+Estacionado	Parcat
+Toca para verlo en el mapa	Atinge ca să-l vezi pe hartă
+hace %d min	acum %d min
+hace %d h	acum %d h
+Guardado en el teléfono:	Salvat pe telefon:
+Exportar viajes	Exportă călătoriile
+No se pudo exportar	Nu s-a putut exporta
+Límite de velocidad de la calle	Limita de viteză a drumului
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	Din OpenStreetMap, și fără navigație. Dacă drumul nu o are, nu se afișează
+Tono al pasar el límite	Ton la depășirea limitei
+Uno corto, al pasarlo por más de 5 km/h	Unul scurt, când o depășești cu peste 5 km/h
+Historial de códigos	Istoric coduri
+Batería: bien	Baterie: bună
+Batería: revisar	Baterie: de verificat
+Batería: débil	Baterie: slabă
+reposo	în repaus
+arranque	la pornire
+carga	încărcare
+Ajustes comunes	Setări comune
+Copiar los ajustes de %s	Copiază setările din %s
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Scaner, temă, întreținere, kilometraj și chei: ce ai configurat în cealaltă aplicație de pe acest telefon
+Copiar de %s al conectar	Copiază din %s la conectare
+Cada vez que empieza Android Auto, sin preguntar	De fiecare dată când pornește Android Auto, fără să întrebe
+No se pudo leer la configuración de %s	Nu s-au putut citi setările din %s
+Enviar	Trimite
+Enviar diagnóstico	Trimite diagnosticul
+Viñeta de autopista	Rovinietă
+Botiquín y extintor	Trusă medicală și extinctor
+Acelerador comandado (%)	Clapetă comandată (%)
+Arranques desde que se borraron los códigos	Porniri de la ștergerea codurilor
+Avance de inyección (°)	Avans la injecție (°)
+Avance del encendido (°)	Avans la aprindere (°)
+Batería híbrida (%)	Baterie hibridă (%)
+Carga absoluta (%)	Sarcină absolută (%)
+Carga del motor (%)	Sarcina motorului (%)
+Consumo de combustible (L/h)	Consum de combustibil (L/h)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Corecție scurtă sondă O2 secundară, banc 1 (%)
+Corrección corta de mezcla, banco 1 (%)	Corecție scurtă amestec, banc 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Corecție scurtă amestec, banc 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Corecție lungă sondă O2 secundară, banc 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Corecție lungă amestec, banc 1 (%)
+Corrección larga de mezcla, banco 2 (%)	Corecție lungă amestec, banc 2 (%)
+Distancia con la luz del motor encendida (km)	Distanță cu martorul motor aprins (km)
+Distancia desde que se borraron los códigos (km)	Distanță de la ștergerea codurilor (km)
+EGR comandada (%)	EGR comandat (%)
+Estado de la luz del motor y monitores	Starea martorului motor și a monitoarelor
+Estado de los monitores en este ciclo	Starea monitoarelor în acest ciclu
+Estado del sistema de combustible	Starea sistemului de combustibil
+Flujo de aire MAF (g/s)	Debit de aer MAF (g/s)
+JOBD (Japón)	JOBD (Japonia)
+Nivel de combustible (%)	Nivel combustibil (%)
+Norma OBD del vehículo	Standardul OBD al vehiculului
+OBD-II (California)	OBD-II (California)
+Odómetro (km)	Kilometraj (km)
+Porcentaje de etanol (%)	Procent de etanol (%)
+Posición absoluta del acelerador B (%)	Poziția absolută a clapetei B (%)
+Posición del acelerador (%)	Poziția clapetei (%)
+Posición del pedal D (%)	Poziția pedalei D (%)
+Posición del pedal E (%)	Poziția pedalei E (%)
+Posición relativa del acelerador (%)	Poziția relativă a clapetei (%)
+Posición relativa del pedal (%)	Poziția relativă a pedalei (%)
+Presión barométrica (kPa)	Presiune barometrică (kPa)
+Presión de combustible (kPa)	Presiune combustibil (kPa)
+Presión de vapor EVAP (Pa)	Presiune vapori EVAP (Pa)
+Presión del múltiple de admisión MAP (kPa)	Presiune în galeria de admisie MAP (kPa)
+Presión del riel de combustible (kPa)	Presiune în rampa de combustibil (kPa)
+Purga EVAP comandada (%)	Purjare EVAP comandată (%)
+Relación aire/combustible comandada	Raport aer/combustibil comandat
+Sensor de oxígeno 1 (banco 1)	Sondă lambda 1 (banc 1)
+Sensor de oxígeno 2 (banco 1)	Sondă lambda 2 (banc 1)
+Sensor de oxígeno 3	Sondă lambda 3
+Sensor de oxígeno 4	Sondă lambda 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Sondă lambda de bandă largă 1 (curent)
+Sensor de oxígeno de banda ancha 1	Sondă lambda de bandă largă 1
+Sensores de oxígeno presentes	Sonde lambda prezente
+Temperatura del aceite del motor (°C)	Temperatura uleiului de motor (°C)
+Temperatura del aire de admisión (°C)	Temperatura aerului admis (°C)
+Temperatura del catalizador, banco 1 (°C)	Temperatura catalizatorului, banc 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Temperatura catalizatorului, banc 1 senzor 2 (°C)
+Temperatura del refrigerante (°C)	Temperatura lichidului de răcire (°C)
+Temperatura exterior (°C)	Temperatura exterioară (°C)
+Tiempo con la luz del motor encendida (min)	Timp cu martorul motor aprins (min)
+Tiempo desde el arranque (s)	Timp de la pornire (s)
+Tiempo desde que se borraron los códigos (min)	Timp de la ștergerea codurilor (min)
+Tipo de combustible	Tip de combustibil
+Torque de referencia (Nm)	Cuplu de referință (Nm)
+Torque pedido (%)	Cuplu cerut (%)
+Torque real (%)	Cuplu real (%)
+Velocidad (km/h)	Viteză (km/h)
+Voltaje del computador (V)	Tensiunea calculatorului (V)
+lazo abierto (carga o freno motor)	buclă deschisă (sarcină sau frână de motor)
+lazo abierto (motor frío)	buclă deschisă (motor rece)
+lazo abierto por falla	buclă deschisă din cauza unei defecțiuni
+lazo cerrado (normal)	buclă închisă (normal)
+lazo cerrado con falla de sensor	buclă închisă cu defecțiune la senzor
+luz apagada	martor stins
+luz encendida	martor aprins
+EOBD (Europa)	EOBD (Europa)
+EOBD y OBD-II	EOBD și OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD și OBD-II
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Piatră mată de arhitect: granulație fină, grilă și repere în colțuri, cifre subțiri uriașe și o riglă cu ac. Are și variantă deschisă.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidian și lavă: sticlă întunecată cu margini de jar, strălucire de lavă jos și scântei care urcă, lumini de schimbare a treptei și un turometru de curse. Mereu întunecată.

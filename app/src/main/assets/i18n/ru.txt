@@ -1909,3 +1909,518 @@ Posición del carro	Положение машины
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Внизу: при навигации видно больше дороги впереди (когда карта повёрнута по направлению движения)
 Centro	По центру
 Abajo	Внизу
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Матовый камень архитектора: мелкое зерно, сетка и метки по углам, огромные тонкие цифры и линейка со стрелкой. Есть светлая версия.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Обсидиан и лава: тёмное стекло с тлеющими краями, свечение лавы внизу и поднимающиеся искры, индикаторы переключения и гоночный тахометр. Всегда тёмная.
+Parámetros del motor	Параметры двигателя
+Mantén presionado para ponerlo en la pantalla de inicio	Нажмите и удерживайте, чтобы добавить на главный экран
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	Нажмите и удерживайте значение, чтобы добавить его на главный экран · проведите вправо, чтобы вернуться
+Ya está en la pantalla de inicio	Уже на главном экране
+¿En lugar de cuál?	Вместо какого?
+En la pantalla de inicio:	На главном экране:
+Datos en la tarjeta del vehículo	Значения на карточке автомобиля
+Temas EvOS	Темы EvOS
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	Привычный главный экран с выбранным вами цветом акцента. Есть светлая версия.
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Карточки из матового стекла на тёмном фоне, мятные акценты и крупная скорость с полосой энергии. Есть светлая версия.
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Шкала электромобиля с тремя дугами: скорость, обороты и охлаждающая жидкость, в розовом, фиолетовом и голубом. Есть светлая версия.
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Неоновые края в выбранном цвете акцента, боковая панель приложений и автомобиль с включёнными фарами над световой сеткой. Всегда тёмная.
+Opciones del tema	Настройки темы
+Música Bluetooth en la pantalla	Музыка Bluetooth на экране
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	Если отключить, карта, Android Auto и CarPlay займут всё место
+Datos del escáner en la tarjeta del vehículo	Значения сканера на карточке автомобиля
+Los demás se ven al tocar o deslizar la tarjeta	Остальные появляются при нажатии или пролистывании карточки
+Elegir los datos	Выбрать значения
+Todos los datos del escáner en vivo	Все значения сканера в реальном времени
+Showroom	Шоурум
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	Как автосалон: боковое меню с Картой, Музыкой, Автомобилем, Приложениями и Настройками, машина на полу с сеткой и консоль кнопок внизу. Выберите модель и цвет машины. Всегда тёмная.
+Inicio	Главная
+Presentación	Обзор
+Instrumentos	Приборы
+Parámetros	Параметры
+Viaje	Поездка
+Modelo del carro	Модель автомобиля
+Modelo mostrado	Показанная модель
+Tu foto	Ваше фото
+Hatchback	Хэтчбек
+Sedán	Седан
+Familiar	Универсал
+Coupé	Купе
+Monovolumen	Минивэн
+Violeta	Фиолетовый
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	Нарисованы EvOS, это не фото какой-либо марки. Машина меняется на Главной и в разделе Автомобиль.
+Velocidad · GPS	Скорость · GPS
+Velocidad · OBD	Скорость · OBD
+Anterior	Назад
+Temperaturas	Температуры
+Aire y electricidad	Воздух и электрика
+Esperando datos del escáner…	Ожидание данных сканера…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	Нажмите и удерживайте значение, чтобы добавить его на Главную (★). Нажмите, чтобы увидеть график.
+Conecta el escáner OBD-II	Подключите сканер OBD-II
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	Подключите сканер OBD-II, чтобы видеть обороты и данные двигателя.
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	Только чтение: EvOS читает данные двигателя и никогда не записывает в блок управления.
+Escáner sin conexión	Сканер не подключён
+Luz del motor apagada	Лампа двигателя не горит
+1 código de falla	1 код неисправности
+{} códigos de falla	Кодов неисправности: {}
+El auto no los informa	Автомобиль их не сообщает
+Se leen al conectar	Считываются при подключении
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	Нажмите на код, чтобы узнать его значение, спросить ИИ и увидеть данные на момент неисправности.
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	Обслуживания пока нет. Добавьте замену масла, фильтры, тормоза, страховку, техосмотр…
+Agregar	Добавить
+Distancia	Расстояние
+Tiempo en marcha	Время в пути
+Velocidad media	Средняя скорость
+Consumo medio	Средний расход
+Combustible usado	Израсходовано топлива
+Altitud	Высота
+Velocidad en el viaje	Скорость в поездке
+Reiniciar	Сбросить
+Desde	С
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	Измеряется, пока EvOS на экране, по GPS или сканеру. Расход берётся со сканера.
+del tablero (OBD)	с приборной панели (OBD)
+estimado con GPS	оценка по GPS
+Telemetría	Телеметрия
+Del tema	Собственный темы
+Cuadro en el inicio	Прибор на главном экране
+Cuadro en Instrumentos	Прибор на странице Приборы
+Capacidad del tanque	Объём бака
+Capacidad del tanque (litros)	Объём бака (литры)
+Sin indicar: el cuadro muestra el % y no la autonomía	Не задан: прибор показывает % без запаса хода
+Revoluciones	Обороты
+Carga	Нагрузка
+Admisión	Впуск
+Autonomía	Запас хода
+Hora	Время
+afuera	снаружи
+últimos 60 s	последние 60 с
+Tanque	Бак
+medio	среднее
+autonomía	запас хода
+archivo	файл
+Presión diferencial del DPF	Перепад давления DPF
+Temperatura antes del DPF	Температура на входе DPF
+Temperatura después del DPF	Температура на выходе DPF
+Necesidad de regenerar el DPF	Запрос регенерации DPF
+Hollín calculado	Сажа (расчётная)
+Hollín medido	Сажа (измеренная)
+Ceniza en el DPF	Зола DPF
+Desde la última regeneración	С последней регенерации
+Tiempo desde la regeneración	Время с регенерации
+Temperatura del turbo	Температура турбины
+Filtro de partículas	Сажевый фильтр
+Filtro de partículas (DPF)	Сажевый фильтр (DPF)
+Regeneración en curso	Идёт регенерация
+El auto no entrega el VIN	Автомобиль не сообщает VIN
+DPF: sí (datos del motor VAG)	DPF: есть (данные двигателя VAG)
+DPF: sí	DPF: есть
+DPF: el auto no lo informa	DPF: автомобиль не сообщает
+Metanol	Метанол
+Etanol	Этанол
+Diésel	Дизель
+GLP	Пропан (LPG)
+GNC	Метан (CNG)
+Eléctrico	Электро
+Bicombustible (gasolina)	Двухтопливный (бензин)
+Híbrido (gasolina)	Гибрид (бензин)
+Híbrido (etanol)	Гибрид (этанол)
+Híbrido (diésel)	Гибрид (дизель)
+Híbrido eléctrico	Электрогибрид
+Presión de combustible	Давление топлива
+Presión del riel de inyección	Давление в рампе
+Presión absoluta del riel	Абсолютное давление в рампе
+Etanol en el combustible	Этанол в топливе
+Pedal del acelerador	Педаль газа
+Batería del híbrido	Гибридная батарея
+Avance de la inyección	Угол впрыска
+Par pedido	Запрошенный момент
+Par real	Фактический момент
+Par del motor	Крутящий момент двигателя
+Potencia	Мощность
+Presión del turbo	Давление наддува
+Aviso de tráfico	Дорожное предупреждение
+Salida o entrada cerrada	Съезд или въезд закрыт
+Obras	Дорожные работы
+Cargador eléctrico	Зарядная станция
+Área de descanso	Зона отдыха
+Gasolinera	АЗС
+Estacionamiento	Парковка
+Conductor en sentido contrario	Встречный водитель
+Tráfico lento	Медленное движение
+Atasco	Пробка
+Vehículo averiado	Сломанный автомобиль
+Objetos en la vía	Предметы на дороге
+Personas en la vía	Люди на дороге
+Animales en la vía	Животные на дороге
+Vía resbaladiza	Скользкая дорога
+Visibilidad reducida	Плохая видимость
+Daños en un puente	Повреждение моста
+Daños en la calzada	Повреждение покрытия
+Peligro	Опасность
+%s en %s km	%s через %s км
+Sentido	Направление
+Velocidad media: %d km/h	Средняя скорость: %d км/ч
+Retraso: %d min	Задержка: %d мин
+La vía está cerrada	Дорога закрыта
+Hasta	До
+Largo	Длина
+Ancho máximo	Максимальная ширина
+Puntos de carga: %s	Точек зарядки: %s
+Operador	Оператор
+Lugares para autos: %s	Мест для легковых: %s
+Lugares para camiones: %s	Мест для грузовиков: %s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	Цены: Tankerkönig (MTS-K), CC BY 4.0
+Libres: %d de %d	Свободно: %d из %d
+A %s km de ti	В %s км
+Texto original (alemán), Autobahn GmbH:	Оригинальный текст (немецкий), Autobahn GmbH:
+Gasolina E10	Бензин E10
+Gasolina E5	Бензин E5
+Lluvia helada	Ледяной дождь
+Helada fuerte	Сильный мороз
+Helada	Мороз
+Nieve con viento	Метель
+Nevada	Снегопад
+Vientos huracanados	Ураганный ветер
+Tormenta de viento	Шторм
+Ráfagas de viento	Порывы ветра
+Tormenta eléctrica	Гроза
+Granizo	Град
+Lluvia intensa	Ливень
+Deshielo	Оттепель
+Calor	Жара
+nivel %d	уровень %d
+Tráfico de Alemania	Трафик Германия
+En Alemania	В Германии
+Fuera de Alemania	Вне Германии
+Autopistas	Автобаны
+Marcas en el mapa	Отметки на карте
+Actualizado	Обновлено
+Tráfico en Alemania	Трафик в Германии
+Información de tráfico en Alemania	Дорожная информация в Германии
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	Открытые данные Autobahn GmbH и InfraNode, ключ не нужен. Запрашиваются только когда вы в Германии
+Avisos: atascos, accidentes, peligros	Предупреждения: пробки, аварии, опасности
+En las autopistas cercanas y en las de tu ruta	На ближайших автобанах и на вашем маршруте
+Cierres de vías y de salidas	Перекрытия дорог и съездов
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	Закрытые участки красным; закрытые съезды и въезды при приближении
+Obras en autopistas	Работы на автобане
+Con el tramo afectado, las fechas y el ancho máximo	С участком, датами и максимальной шириной
+Cargadores en autopistas	Зарядные станции на автобанах
+Puntos de carga, potencia y operador	Точки зарядки, мощность и оператор
+Áreas de descanso	Зоны отдыха
+Lugares para autos y camiones, servicios	Места для легковых и грузовиков
+Precios de combustible	Цены на топливо
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	Открытые АЗС в ближайшем городе (Tankerkönig): самая дешёвая зелёным
+Estacionamientos con lugares libres	Парковки со свободными местами
+Ocupación en vivo en las ciudades que la publican	Занятость в реальном времени в городах, которые её публикуют
+Avisos meteorológicos (DWD)	Погодные предупреждения (DWD)
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	Мороз, туман, шторм… для ближайшего города, внизу слева на карте
+Avisar de lo que viene por delante	Предупреждать о том, что впереди
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	Уведомление на карте при приближении к пробке, аварии или перекрытию
+Combustible de los precios	Топливо для цен
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	Автоматически: то, что сообщает автомобиль по OBD (дизель или бензин E5)
+E5	E5
+E10	E10
+Distancia del aviso	Расстояние предупреждения
+Se avisa una sola vez por cada suceso	Каждое событие объявляется только один раз
+2 km	2 км
+3 km	3 км
+5 km	5 км
+Aviso hablado	Голосовое предупреждение
+Lo dice con la voz de navegación	Использует голос навигации
+Actualizar los avisos cada	Обновлять предупреждения каждые
+Las obras cada 30 min; cargadores y descansos cada 6 h	Работы каждые 30 мин; зарядки и зоны отдыха каждые 6 ч
+5 min	5 мин
+10 min	10 мин
+15 min	15 мин
+Autopistas y ciudad que se están mirando	Проверяемые автобаны и город
+Cerrado para camiones	Закрыто для грузовиков
+Hacia	В направлении
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41,6 кбод (Ford)
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10,4 кбод (GM)
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · K-линия, 5 бод
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · медленная инициализация
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · быстрая инициализация
+Buscar escáneres Bluetooth LE (BLE)	Искать сканеры Bluetooth LE (BLE)
+Buscando escáneres Bluetooth LE…	Поиск сканеров Bluetooth LE…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	Сканеры BLE не сопрягаются в настройках устройства: они появляются здесь при включённом зажигании.
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	Сканерам Bluetooth LE нужен Android 4.3 или новее
+No se pudo buscar equipos Bluetooth LE	Не удалось найти устройства Bluetooth LE
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	Напряжение в разъёме слишком низкое: проверьте аккумулятор или зажигание
+El escáner Bluetooth LE se desconectó	Сканер Bluetooth LE отключился
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	Это устройство Bluetooth LE не похоже на сканер OBD (нет последовательного порта)
+No se pudo escuchar al escáner Bluetooth LE	Не удалось слушать сканер Bluetooth LE
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	Сканер Bluetooth LE не отвечает: он подключён и рядом?
+No se pudo conectar con el escáner Bluetooth LE	Не удалось подключиться к сканеру Bluetooth LE
+No se pudo escribir al escáner Bluetooth LE	Не удалось записать в сканер Bluetooth LE
+Otras señales estándar (SAE J1979)	Другие стандартные сигналы (SAE J1979)
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	Формулы: OBDb (github.com/OBDb), CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	Введите ключ Tankerkönig в Настройки › Карта
+Tankerkönig rechazó la clave	Tankerkönig отклонил ключ
+Tankerkönig permite una consulta por minuto: espera un momento	Tankerkönig разрешает один запрос в минуту: подождите немного
+No hay gasolineras a %d km	Нет АЗС в радиусе %d км
+No se pudieron traer los precios	Не удалось получить цены
+Tráfico: Die Autobahn GmbH des Bundes	Трафик: Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	Цены: Tankerkönig.de, CC BY 4.0, MTS-K
+no lo vende o sin precio	не продаётся или нет цены
+Cerrada ahora	Сейчас закрыто
+Precios de las	Цены на
+Fuente	Источник
+En tu ruta, a %s km	На вашем маршруте, через %s км
+Texto original (alemán), Die Autobahn GmbH des Bundes:	Оригинальный текст (немецкий), Die Autobahn GmbH des Bundes:
+cerrada	закрыто
+En tu ruta	На вашем маршруте
+Buscando precios…	Поиск цен…
+%d gasolineras · %s	АЗС: %d · %s
+Esperando el GPS…	Ожидание GPS…
+Precios de combustible (Tankerkönig)	Цены на топливо (Tankerkönig)
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	С вашим бесплатным ключом: кнопка на карте находит ближайшие АЗС; самая дешёвая зелёным
+Clave de Tankerkönig	Ключ Tankerkönig
+Personal y gratuita: no la compartas. Toca para escribirla	Личный и бесплатный: не делитесь им. Нажмите, чтобы ввести
+Sin clave	Нет ключа
+No es válida	Недействителен
+Clave de Tankerkönig (API key)	Ключ Tankerkönig (API-ключ)
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	Ключ выглядит так: 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	Как получить ключ
+Reglas de uso de Tankerkönig	Правила использования Tankerkönig
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	Зарегистрируйтесь бесплатно на onboarding.tankerkoenig.de по e-mail и получите личный ключ. Введите его здесь; не публикуйте и не передавайте его.\n\nEvOS использует его так, как требуют правила Tankerkönig: цены запрашиваются только при нажатии кнопки с колонкой на карте, не чаще раза в минуту, все АЗС в радиусе показываются без фильтров, с видимым источником (Tankerkönig.de, CC BY 4.0, данные MTS-K). Цены не сохраняются и никому не отправляются. Tankerkönig не гарантирует актуальность цен.
+Radio de búsqueda	Радиус поиска
+Tankerkönig permite hasta 25 km	Tankerkönig разрешает до 25 км
+10 km	10 км
+15 km	15 км
+25 km	25 км
+En las autopistas cercanas y, navegando, en toda la ruta	На ближайших автобанах и, при навигации, по всему маршруту
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	Уведомление на карте при приближении к пробке, аварии или перекрытию; при навигации также то, что на маршруте
+Fuentes y licencias	Источники и лицензии
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH, Tankerkönig, InfraNode, DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	Движение на автобанах: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, открытые данные приложения «Autobahn»). Запрашиваются только ближайшие автобаны и те, что на вашем маршруте, раз в несколько минут.\n\nЦены на топливо: Tankerkönig.de, CC BY 4.0, данные Markttransparenzstelle für Kraftstoffe (MTS-K), с вашим личным ключом.\n\nПарковки и погодные предупреждения: InfraNode (infranode.dev), с источником каждого элемента (например «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nДанные показываются только на этом экране: они не сохраняются и не передаются. Ни один источник не гарантирует их полноту и актуальность: дорожные знаки важнее.
+Encendido	Вкл.
+Datos de tu modelo	Данные вашей модели
+Cambiar	Изменить
+Elegir modelo	Выбрать модель
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	Данные: OBDb (github.com/OBDb), CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	По VIN это %s: выберите, чтобы читать собственные данные модели (коробка, батарея, климат…)
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	Выберите марку и модель, чтобы читать собственные данные автомобиля (коробка, батарея, климат…), из OBDb
+Se leen con el auto conectado	Считывается, пока автомобиль подключён
+Responden %d · no los tiene %d · por probar %d	Отвечают %d · недоступно %d · проверить %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	%d команд не используются (не подтверждены в OBDb, для других лет или требуют смены диагностической сессии): EvOS только читает
+según el VIN	по VIN
+Escribir el nombre de OBDb (Marca-Modelo)	Введите имя OBDb (Марка-Модель)
+Nombre en OBDb, por ejemplo Volkswagen-Passat	Имя OBDb, например Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	Введите Марка-Модель, как на github.com/OBDb
+No leer datos del modelo	Не читать данные модели
+Marca del auto (OBDb)	Марка автомобиля (OBDb)
+Bajando los datos del modelo…	Загрузка данных модели…
+Listo: %s. Abre «Todos los datos» con el auto conectado	Готово: %s. Откройте «Все данные» с подключённым автомобилем
+Modelo para los datos propios (OBDb)	Модель для собственных данных (OBDb)
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	Коробка, батарея, климат… из открытой базы OBDb (только чтение)
+No se pudo bajar el archivo del modelo	Не удалось загрузить файл модели
+El archivo del modelo no es válido	Файл модели недействителен
+Falta bajar el archivo del modelo	Файл модели ещё нужно загрузить
+Otros	Другое
+Climatizador	Климат
+Puertas	Двери
+Neumáticos	Шины
+Viajes	Поездки
+Movimiento	Движение
+Luces	Освещение
+Mandos	Органы управления
+Cinturones	Ремни
+Frenos	Тормоза
+Escape	Выхлоп
+Emisiones	Выбросы
+Dirección	Рулевое управление
+Suspensión	Подвеска
+Electricidad	Электрика
+Carrocería	Кузов
+Asistencias	Помощь водителю
+Airbags	Подушки безопасности
+Refrigeración	Охлаждение
+Ventanillas	Окна
+Multimedia	Мультимедиа
+Mapa: tráfico y gasolineras	Карта: трафик и АЗС
+Todos los ajustes del mapa	Все настройки карты
+Buscar precios de combustible	Узнать цены на топливо
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	Ночной шоурум в ледяном синем: машина на поворотном круге с кольцами света, стеклянное меню и скорость внутри дуги. Всегда тёмная.
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Шоурум в стиле киберпанк: ночной город с неоновым мостом и мокрым асфальтом, стеклянные панели с синими и фиолетовыми краями. Всегда тёмная.
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Гоночный шоурум: карбон, поребрик трассы под машиной, индикаторы переключения и сигнальный жёлтый. Всегда тёмная.
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	Если вам нравится EvOS, поставьте ему звезду на GitHub. Так его найдёт больше людей.
+Tráfico de HERE y TomTom	Трафик HERE и TomTom
+Tráfico de HERE	Трафик HERE
+Tráfico de TomTom	Трафик TomTom
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	С вашим ключом HERE: пробки, аварии, работы и перекрытия в любой стране
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	С вашим ключом TomTom: пробки, аварии, работы и перекрытия в любой стране
+Clave de HERE	Ключ HERE
+Clave de TomTom	Ключ TomTom
+Clave de HERE (API key)	Ключ HERE (API-ключ)
+Clave de TomTom (API key)	Ключ TomTom (API-ключ)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Вы используете свою учётную запись и ключ. Условия HERE и TomTom не разрешают их данные на экранах, установленных в автомобиле, без договора с ними: изучите их и решите.\n\nEvOS запрашивает события вокруг вас (около 50 км) раз в несколько минут, только пока карта получает ваше местоположение; каждый запрос учитывается в вашей учётной записи. Данные остаются только в памяти устройства и показываются с источником.
+Encender	Включить
+Toca para escribirla. No la compartas	Нажмите, чтобы ввести. Не делитесь им
+La clave no parece válida: solo letras, números, «-» y «_»	Ключ выглядит недействительным: только буквы, цифры, "-" и "_"
+Cómo conseguir las claves	Как получить ключи
+HERE y TomTom	HERE и TomTom
+Claves de HERE y TomTom	Ключи HERE и TomTom
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: на platform.here.com создайте приложение и сгенерируйте API-ключ с доступом к "Traffic API v7".\n\nTomTom: на developer.tomtom.com в вашей панели "My first API key" уже работает для "Traffic API".\n\nВведите каждый ключ здесь. Он хранится только на этом устройстве, никогда не показывается полностью и отправляется только своему сервису. Данные показываются с "© HERE" или "© TomTom".
+%d avisos	Предупреждений: %d
+Clave no válida o sin permiso para el tráfico	Неверный ключ или нет доступа к трафику
+Límite de consultas alcanzado	Достигнут лимит запросов
+Tramo	Участок
+Hielo	Гололёд
+Viento fuerte	Сильный ветер
+Inundación	Наводнение
+Mal tiempo	Непогода
+Evento	Мероприятие
+Transporte público	Общественный транспорт
+Tráfico	Трафик
+Francia	Франция
+España	Испания
+Países Bajos	Нидерланды
+Finlandia	Финляндия
+Bélgica (Flandes)	Бельгия (Фландрия)
+Tráfico de fuentes públicas (datos abiertos)	Трафик из открытых источников (открытые данные)
+Accidentes, atascos, obras y cierres	Аварии, пробки, работы и перекрытия
+Se descarga solo estando en ese país	Загружается только когда вы в этой стране
+Sobre estas fuentes	Об этих источниках
+Licencias y qué se envía	Лицензии и что отправляется
+Tráfico de fuentes públicas	Трафик из открытых источников
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Открытые данные, публикуемые каждой страной, без ключа и учётной записи:\n\n• Нидерланды: NDW (CC0)\n• Бельгия (Фландрия): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Франция: Bison Futé, национальная сеть без концессий (Licence Ouverte)\n• Испания: DGT (CC BY)\n• Финляндия: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nЗагружается только источник страны, где вы находитесь, не чаще раза в 10 минут; ваше местоположение не отправляется. Тексты на языке страны. Данные остаются только в памяти устройства и показываются с источником.
+Texto original (francés):	Оригинальный текст (французский):
+Texto original (español):	Оригинальный текст (испанский):
+Texto original (finés):	Оригинальный текст (финский):
+Texto original (neerlandés):	Оригинальный текст (нидерландский):
+Permitir ubicación	Разрешить геолокацию
+Gasolineras	АЗС
+Capas	Слои
+EvOS necesita la ubicación	EvOS нужно ваше местоположение
+Toca «Permitir ubicación» y acepta en el teléfono.	Нажмите "Разрешить геолокацию" и подтвердите на телефоне.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Откройте EvOS Auto на телефоне и разрешите геолокацию.
+Mapa y tráfico en la pantalla del carro	Карта и трафик на экране автомобиля
+No hay una app de navegación para abrir el destino	Нет навигационного приложения, чтобы открыть пункт назначения
+Avisos de tráfico	Дорожные предупреждения
+No hay avisos cerca	Рядом нет предупреждений
+Enciende una fuente de tráfico en «Capas»	Включите источник трафика в "Слоях"
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	Чтобы видеть цены, введите ключ Tankerkönig в EvOS Auto на телефоне (Настройки → Карта). У Tankerkönig есть цены по Германии.
+La más barata	Самая дешёвая
+El escáner no está conectado.	Сканер не подключён.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Выберите и подключите сканер в EvOS Auto на телефоне.
+Códigos de error	Коды неисправностей
+Testigo de avería encendido	Горит лампа двигателя
+Leyendo los datos del carro…	Чтение данных автомобиля…
+Capas de tráfico	Слои трафика
+No se pudo abrir EvOS completo: se muestra el mapa	Не удалось открыть полный EvOS: показана карта
+Atrás	Назад
+Solo el mapa	Только карта
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	Для полного EvOS разрешите EvOS Auto "Показ поверх других приложений" на телефоне
+EvOS completo en Android Auto	Полный EvOS в Android Auto
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	Чтобы открыть полный EvOS на экране автомобиля, когда телефон заблокирован или в кармане, Android требует, чтобы EvOS Auto мог "Показывать поверх других приложений". На телефоне ничего не показывается: это нужно только чтобы открыть EvOS в машине. Без этого Android Auto показывает карту со списками.
+Permitir	Разрешить
+En uso por {}	Используется: {}
+Elige tu escáner en Ajustes	Выберите сканер в Настройках
+Datos en vivo del escáner OBD	Данные сканера OBD в реальном времени
+Permítelo en EvOS Auto en el teléfono	Разрешите это в EvOS Auto на телефоне
+Esto se hace en EvOS Auto en el teléfono	Это делается в EvOS Auto на телефоне
+Escribe el número	Введите число
+Escribe aquí	Пишите здесь
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	На стоянке можно печатать; в движении Android Auto блокирует клавиатуру
+Últimos viajes	Последние поездки
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	Пока нет: поездка завершается после 30 мин стоянки или когда вы начинаете новую.
+Nuevo viaje	Новая поездка
+Exportar	Экспорт
+Estacionado	Припаркован
+Toca para verlo en el mapa	Нажмите, чтобы увидеть на карте
+hace %d min	%d мин назад
+hace %d h	%d ч назад
+Guardado en el teléfono:	Сохранено на телефоне:
+Exportar viajes	Экспортировать поездки
+No se pudo exportar	Не удалось экспортировать
+Límite de velocidad de la calle	Ограничение скорости на дороге
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	Из OpenStreetMap, также без навигации. Если у дороги его нет, ничего не показывается
+Tono al pasar el límite	Сигнал при превышении
+Uno corto, al pasarlo por más de 5 km/h	Короткий, при превышении более чем на 5 км/ч
+Historial de códigos	История кодов
+Batería: bien	Аккумулятор: хороший
+Batería: revisar	Аккумулятор: проверить
+Batería: débil	Аккумулятор: слабый
+reposo	в покое
+arranque	при пуске
+carga	зарядка
+Ajustes comunes	Общие настройки
+Copiar los ajustes de %s	Скопировать настройки из %s
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Сканер, тема, обслуживание, пробег и ключи: то, что вы настроили в другом приложении на этом телефоне
+Copiar de %s al conectar	Копировать из %s при подключении
+Cada vez que empieza Android Auto, sin preguntar	Каждый раз при запуске Android Auto, без вопросов
+No se pudo leer la configuración de %s	Не удалось прочитать настройки %s
+Enviar	Отправить
+Enviar diagnóstico	Отправить диагностику
+Viñeta de autopista	Дорожная виньетка
+Botiquín y extintor	Аптечка и огнетушитель
+Acelerador comandado (%)	Заданная дроссельная заслонка (%)
+Arranques desde que se borraron los códigos	Прогревов после стирания кодов
+Avance de inyección (°)	Угол впрыска (°)
+Avance del encendido (°)	Угол зажигания (°)
+Batería híbrida (%)	Гибридная батарея (%)
+Carga absoluta (%)	Абсолютная нагрузка (%)
+Carga del motor (%)	Нагрузка двигателя (%)
+Consumo de combustible (L/h)	Расход топлива (л/ч)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Краткосрочная коррекция вторичного датчика O2, банк 1 (%)
+Corrección corta de mezcla, banco 1 (%)	Краткосрочная коррекция смеси, банк 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Краткосрочная коррекция смеси, банк 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Долгосрочная коррекция вторичного датчика O2, банк 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Долгосрочная коррекция смеси, банк 1 (%)
+Corrección larga de mezcla, banco 2 (%)	Долгосрочная коррекция смеси, банк 2 (%)
+Distancia con la luz del motor encendida (km)	Пробег с горящей лампой двигателя (км)
+Distancia desde que se borraron los códigos (km)	Пробег после стирания кодов (км)
+EGR comandada (%)	Заданная EGR (%)
+Estado de la luz del motor y monitores	Состояние лампы двигателя и мониторов
+Estado de los monitores en este ciclo	Состояние мониторов в этом цикле
+Estado del sistema de combustible	Состояние топливной системы
+Flujo de aire MAF (g/s)	Расход воздуха MAF (г/с)
+JOBD (Japón)	JOBD (Япония)
+Nivel de combustible (%)	Уровень топлива (%)
+Norma OBD del vehículo	Стандарт OBD автомобиля
+OBD-II (California)	OBD-II (Калифорния)
+Odómetro (km)	Одометр (км)
+Porcentaje de etanol (%)	Доля этанола (%)
+Posición absoluta del acelerador B (%)	Абсолютное положение дросселя B (%)
+Posición del acelerador (%)	Положение дросселя (%)
+Posición del pedal D (%)	Педаль газа D (%)
+Posición del pedal E (%)	Педаль газа E (%)
+Posición relativa del acelerador (%)	Относительное положение дросселя (%)
+Posición relativa del pedal (%)	Относительное положение педали (%)
+Presión barométrica (kPa)	Барометрическое давление (кПа)
+Presión de combustible (kPa)	Давление топлива (кПа)
+Presión de vapor EVAP (Pa)	Давление паров EVAP (Па)
+Presión del múltiple de admisión MAP (kPa)	Давление во впускном коллекторе MAP (кПа)
+Presión del riel de combustible (kPa)	Давление в рампе (кПа)
+Purga EVAP comandada (%)	Заданная продувка EVAP (%)
+Relación aire/combustible comandada	Заданное соотношение воздух/топливо
+Sensor de oxígeno 1 (banco 1)	Датчик кислорода 1 (банк 1)
+Sensor de oxígeno 2 (banco 1)	Датчик кислорода 2 (банк 1)
+Sensor de oxígeno 3	Датчик кислорода 3
+Sensor de oxígeno 4	Датчик кислорода 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Широкополосный датчик кислорода 1 (ток)
+Sensor de oxígeno de banda ancha 1	Широкополосный датчик кислорода 1
+Sensores de oxígeno presentes	Имеющиеся датчики кислорода
+Temperatura del aceite del motor (°C)	Температура моторного масла (°C)
+Temperatura del aire de admisión (°C)	Температура впускного воздуха (°C)
+Temperatura del catalizador, banco 1 (°C)	Температура катализатора, банк 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Температура катализатора, банк 1 датчик 2 (°C)
+Temperatura del refrigerante (°C)	Температура охлаждающей жидкости (°C)
+Temperatura exterior (°C)	Температура снаружи (°C)
+Tiempo con la luz del motor encendida (min)	Время с горящей лампой двигателя (мин)
+Tiempo desde el arranque (s)	Время с пуска двигателя (с)
+Tiempo desde que se borraron los códigos (min)	Время после стирания кодов (мин)
+Tipo de combustible	Тип топлива
+Torque de referencia (Nm)	Эталонный момент (Нм)
+Torque pedido (%)	Запрошенный момент (%)
+Torque real (%)	Фактический момент (%)
+Velocidad (km/h)	Скорость (км/ч)
+Voltaje del computador (V)	Напряжение блока управления (В)
+lazo abierto (carga o freno motor)	разомкнутый контур (нагрузка или торможение двигателем)
+lazo abierto (motor frío)	разомкнутый контур (холодный двигатель)
+lazo abierto por falla	разомкнутый контур из-за неисправности
+lazo cerrado (normal)	замкнутый контур (норма)
+lazo cerrado con falla de sensor	замкнутый контур с неисправностью датчика
+luz apagada	лампа не горит
+luz encendida	лампа горит
+EOBD (Europa)	EOBD (Европа)
+EOBD y OBD-II	EOBD и OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD и OBD-II

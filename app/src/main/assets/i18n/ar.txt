@@ -1934,3 +1934,518 @@ Posición del carro	موضع السيارة
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	أسفل: أثناء التنقل ترى جزءًا أكبر من الطريق أمامك (مع الخريطة حسب اتجاهك)
 Centro	الوسط
 Abajo	أسفل
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	حجر معماري مطفأ: حبيبات ناعمة وشبكة وعلامات محاذاة في الزوايا وأرقام رفيعة ضخمة ومسطرة بمؤشر. له نسخة فاتحة.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	سبج وحمم: زجاج داكن بحواف متوهجة ووهج حمم في الأسفل وشرر يتصاعد وأضواء تبديل السرعة وعداد دوران للسباق. داكن دائمًا.
+Parámetros del motor	معلمات المحرك
+Mantén presionado para ponerlo en la pantalla de inicio	اضغط مطولًا لوضعه على الشاشة الرئيسية
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	اضغط مطولًا على قيمة لوضعها على الشاشة الرئيسية · اسحب لليمين للرجوع
+Ya está en la pantalla de inicio	موجود بالفعل على الشاشة الرئيسية
+¿En lugar de cuál?	بدلًا من أيّها؟
+En la pantalla de inicio:	على الشاشة الرئيسية:
+Datos en la tarjeta del vehículo	القيم على بطاقة المركبة
+Temas EvOS	سمات EvOS
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	الشاشة الرئيسية المعتادة، بلون التمييز الذي تختاره. لها نسخة فاتحة.
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	بطاقات من زجاج مصنفر على خلفية داكنة، لمسات بلون النعناع وعرض كبير للسرعة مع شريط طاقة. لها نسخة فاتحة.
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	عداد سيارة كهربائية بثلاثة أقواس: السرعة والدوران وسائل التبريد، بالوردي والبنفسجي والسماوي. لها نسخة فاتحة.
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	حواف نيون بلون التمييز الذي تختاره، وشريط تطبيقات جانبي، والسيارة بمصابيح مضاءة فوق شبكة ضوئية. داكنة دائمًا.
+Opciones del tema	خيارات السمة
+Música Bluetooth en la pantalla	موسيقى البلوتوث على الشاشة
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	إذا أوقفتها، تشغل الخريطة وAndroid Auto وCarPlay كل المساحة
+Datos del escáner en la tarjeta del vehículo	قيم الماسح على بطاقة المركبة
+Los demás se ven al tocar o deslizar la tarjeta	تظهر البقية عند لمس البطاقة أو سحبها
+Elegir los datos	اختر القيم
+Todos los datos del escáner en vivo	كل قيم الماسح، مباشرة
+Showroom	صالة العرض
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	مثل صالة عرض سيارات: قائمة جانبية بالخريطة والموسيقى والمركبة والتطبيقات والإعدادات، والسيارة على أرضية بشبكة ولوحة الأزرار أسفلها. اختر طراز السيارة ولونها. داكنة دائمًا.
+Inicio	الرئيسية
+Presentación	نظرة عامة
+Instrumentos	العدادات
+Parámetros	المعلمات
+Viaje	الرحلة
+Modelo del carro	طراز السيارة
+Modelo mostrado	الطراز المعروض
+Tu foto	صورتك
+Hatchback	هاتشباك
+Sedán	سيدان
+Familiar	ستيشن واجن
+Coupé	كوبيه
+Monovolumen	ميني فان
+Violeta	بنفسجي
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	رسمها EvOS، وليست صورًا لأي علامة تجارية. تتغير السيارة في الرئيسية وفي المركبة.
+Velocidad · GPS	السرعة · GPS
+Velocidad · OBD	السرعة · OBD
+Anterior	السابق
+Temperaturas	درجات الحرارة
+Aire y electricidad	الهواء والكهرباء
+Esperando datos del escáner…	في انتظار بيانات الماسح…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	اضغط مطولًا على قيمة لوضعها في الرئيسية (★). المس لرؤية الرسم البياني.
+Conecta el escáner OBD-II	وصّل ماسح OBD-II
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	وصّل ماسح OBD-II لرؤية الدوران وبيانات المحرك.
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	قراءة فقط: يقرأ EvOS بيانات المحرك ولا يكتب أبدًا في كمبيوتر السيارة.
+Escáner sin conexión	الماسح غير متصل
+Luz del motor apagada	ضوء المحرك مطفأ
+1 código de falla	رمز عطل واحد
+{} códigos de falla	رموز الأعطال: {}
+El auto no los informa	السيارة لا تبلّغ عنها
+Se leen al conectar	تُقرأ عند الاتصال
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	المس رمزًا لترى معناه وتسأل الذكاء الاصطناعي وترى البيانات لحظة حدوثه.
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	لا صيانة بعد. أضف تغيير الزيت والفلاتر والمكابح والتأمين والفحص…
+Agregar	إضافة
+Distancia	المسافة
+Tiempo en marcha	وقت القيادة
+Velocidad media	متوسط السرعة
+Consumo medio	متوسط الاستهلاك
+Combustible usado	الوقود المستهلك
+Altitud	الارتفاع
+Velocidad en el viaje	السرعة أثناء الرحلة
+Reiniciar	إعادة ضبط
+Desde	منذ
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	يُقاس أثناء ظهور EvOS على الشاشة، بالـ GPS أو الماسح. يأتي الاستهلاك من الماسح.
+del tablero (OBD)	من لوحة العدادات (OBD)
+estimado con GPS	تقدير بالـ GPS
+Telemetría	القياس عن بُعد
+Del tema	الخاص بالسمة
+Cuadro en el inicio	العداد على الشاشة الرئيسية
+Cuadro en Instrumentos	العداد في صفحة العدادات
+Capacidad del tanque	سعة الخزان
+Capacidad del tanque (litros)	سعة الخزان (لتر)
+Sin indicar: el cuadro muestra el % y no la autonomía	غير محددة: يعرض العداد النسبة المئوية دون مدى السير
+Revoluciones	الدوران
+Carga	الحمل
+Admisión	السحب
+Autonomía	مدى السير
+Hora	الوقت
+afuera	الخارج
+últimos 60 s	آخر 60 ث
+Tanque	الخزان
+medio	المتوسط
+autonomía	مدى السير
+archivo	ملف
+Presión diferencial del DPF	فرق ضغط DPF
+Temperatura antes del DPF	درجة حرارة مدخل DPF
+Temperatura después del DPF	درجة حرارة مخرج DPF
+Necesidad de regenerar el DPF	طلب تجديد DPF
+Hollín calculado	السخام (محسوب)
+Hollín medido	السخام (مقاس)
+Ceniza en el DPF	رماد DPF
+Desde la última regeneración	منذ آخر تجديد
+Tiempo desde la regeneración	الوقت منذ التجديد
+Temperatura del turbo	حرارة التوربو
+Filtro de partículas	مرشح الجسيمات
+Filtro de partículas (DPF)	مرشح الجسيمات (DPF)
+Regeneración en curso	التجديد جارٍ
+El auto no entrega el VIN	السيارة لا تبلّغ عن رقم VIN
+DPF: sí (datos del motor VAG)	DPF: نعم (بيانات محرك VAG)
+DPF: sí	DPF: نعم
+DPF: el auto no lo informa	DPF: لا تبلّغ عنه السيارة
+Metanol	ميثانول
+Etanol	إيثانول
+Diésel	ديزل
+GLP	غاز البترول المسال
+GNC	غاز طبيعي مضغوط
+Eléctrico	كهربائية
+Bicombustible (gasolina)	وقود مزدوج (بنزين)
+Híbrido (gasolina)	هجينة (بنزين)
+Híbrido (etanol)	هجينة (إيثانول)
+Híbrido (diésel)	هجينة (ديزل)
+Híbrido eléctrico	هجينة كهربائية
+Presión de combustible	ضغط الوقود
+Presión del riel de inyección	ضغط سكة الوقود
+Presión absoluta del riel	الضغط المطلق لسكة الوقود
+Etanol en el combustible	الإيثانول في الوقود
+Pedal del acelerador	دواسة الوقود
+Batería del híbrido	البطارية الهجينة
+Avance de la inyección	توقيت الحقن
+Par pedido	العزم المطلوب
+Par real	العزم الفعلي
+Par del motor	عزم المحرك
+Potencia	القدرة
+Presión del turbo	ضغط الشحن
+Aviso de tráfico	تحذير مروري
+Salida o entrada cerrada	مخرج أو مدخل مغلق
+Obras	أعمال طرق
+Cargador eléctrico	شاحن سيارات كهربائية
+Área de descanso	استراحة
+Gasolinera	محطة وقود
+Estacionamiento	موقف سيارات
+Conductor en sentido contrario	سائق يسير عكس الاتجاه
+Tráfico lento	حركة بطيئة
+Atasco	ازدحام
+Vehículo averiado	مركبة معطلة
+Objetos en la vía	أجسام على الطريق
+Personas en la vía	أشخاص على الطريق
+Animales en la vía	حيوانات على الطريق
+Vía resbaladiza	طريق زلق
+Visibilidad reducida	رؤية محدودة
+Daños en un puente	ضرر في جسر
+Daños en la calzada	ضرر في سطح الطريق
+Peligro	خطر
+%s en %s km	%s بعد %s كم
+Sentido	الاتجاه
+Velocidad media: %d km/h	متوسط السرعة: %d كم/س
+Retraso: %d min	التأخير: %d دقيقة
+La vía está cerrada	الطريق مغلق
+Hasta	حتى
+Largo	الطول
+Ancho máximo	أقصى عرض
+Puntos de carga: %s	نقاط الشحن: %s
+Operador	المشغّل
+Lugares para autos: %s	مواقف السيارات: %s
+Lugares para camiones: %s	مواقف الشاحنات: %s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	الأسعار: Tankerkönig (MTS-K)، CC BY 4.0
+Libres: %d de %d	شاغرة: %d من %d
+A %s km de ti	على بعد %s كم
+Texto original (alemán), Autobahn GmbH:	النص الأصلي (ألماني)، Autobahn GmbH:
+Gasolina E10	بنزين E10
+Gasolina E5	بنزين E5
+Lluvia helada	مطر متجمد
+Helada fuerte	صقيع شديد
+Helada	صقيع
+Nieve con viento	ثلوج متطايرة
+Nevada	تساقط ثلوج
+Vientos huracanados	رياح بقوة إعصار
+Tormenta de viento	عاصفة
+Ráfagas de viento	هبّات رياح
+Tormenta eléctrica	عاصفة رعدية
+Granizo	بَرَد
+Lluvia intensa	أمطار غزيرة
+Deshielo	ذوبان
+Calor	حرارة
+nivel %d	المستوى %d
+Tráfico de Alemania	حركة المرور في ألمانيا
+En Alemania	في ألمانيا
+Fuera de Alemania	خارج ألمانيا
+Autopistas	الطرق السريعة
+Marcas en el mapa	العلامات على الخريطة
+Actualizado	تم التحديث
+Tráfico en Alemania	حركة المرور في ألمانيا
+Información de tráfico en Alemania	معلومات المرور في ألمانيا
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	بيانات عامة من Autobahn GmbH وInfraNode، دون مفتاح. تُطلب فقط أثناء وجودك في ألمانيا
+Avisos: atascos, accidentes, peligros	تحذيرات: ازدحامات، حوادث، مخاطر
+En las autopistas cercanas y en las de tu ruta	على الطرق السريعة القريبة وعلى مسارك
+Cierres de vías y de salidas	إغلاق الطرق والمخارج
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	المقاطع المغلقة بالأحمر؛ المخارج والمداخل المغلقة عند الاقتراب
+Obras en autopistas	أعمال الطرق السريعة
+Con el tramo afectado, las fechas y el ancho máximo	مع المقطع المتأثر والتواريخ وأقصى عرض
+Cargadores en autopistas	شواحن الطرق السريعة
+Puntos de carga, potencia y operador	نقاط الشحن والقدرة والمشغّل
+Áreas de descanso	الاستراحات
+Lugares para autos y camiones, servicios	مواقف السيارات والشاحنات
+Precios de combustible	أسعار الوقود
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	المحطات المفتوحة في المدينة القريبة (Tankerkönig): الأرخص بالأخضر
+Estacionamientos con lugares libres	مواقف بأماكن شاغرة
+Ocupación en vivo en las ciudades que la publican	الإشغال المباشر في المدن التي تنشره
+Avisos meteorológicos (DWD)	تحذيرات الطقس (DWD)
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	صقيع، ضباب، عواصف… للمدينة القريبة، أسفل يسار الخريطة
+Avisar de lo que viene por delante	التحذير مما هو أمامك
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	إشعار على الخريطة عند الاقتراب من ازدحام أو حادث أو إغلاق
+Combustible de los precios	الوقود للأسعار
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	تلقائي: الذي تبلّغ عنه السيارة عبر OBD (ديزل أو بنزين E5)
+E5	E5
+E10	E10
+Distancia del aviso	مسافة التحذير
+Se avisa una sola vez por cada suceso	يُعلن كل حدث مرة واحدة فقط
+2 km	2 كم
+3 km	3 كم
+5 km	5 كم
+Aviso hablado	تحذير صوتي
+Lo dice con la voz de navegación	يستخدم صوت الملاحة
+Actualizar los avisos cada	تحديث التحذيرات كل
+Las obras cada 30 min; cargadores y descansos cada 6 h	الأعمال كل 30 دقيقة؛ الشواحن والاستراحات كل 6 ساعات
+5 min	5 دقائق
+10 min	10 دقائق
+15 min	15 دقيقة
+Autopistas y ciudad que se están mirando	الطرق السريعة والمدينة قيد الفحص
+Cerrado para camiones	مغلق أمام الشاحنات
+Hacia	باتجاه
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41.6 كيلوباود (Ford)
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10.4 كيلوباود (GM)
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · خط K، 5 باود
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · تهيئة بطيئة
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · تهيئة سريعة
+Buscar escáneres Bluetooth LE (BLE)	البحث عن ماسحات Bluetooth LE (BLE)
+Buscando escáneres Bluetooth LE…	جارٍ البحث عن ماسحات Bluetooth LE…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	لا تُقرن ماسحات BLE في إعدادات الجهاز: تظهر هنا مع تشغيل الإشعال.
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	تحتاج ماسحات Bluetooth LE إلى Android 4.3 أو أحدث
+No se pudo buscar equipos Bluetooth LE	تعذّر البحث عن أجهزة Bluetooth LE
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	الجهد في المقبس منخفض جدًا: افحص البطارية أو الإشعال
+El escáner Bluetooth LE se desconectó	انقطع اتصال ماسح Bluetooth LE
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	لا يبدو جهاز Bluetooth LE هذا ماسح OBD (لا يوجد منفذ تسلسلي)
+No se pudo escuchar al escáner Bluetooth LE	تعذّر الاستماع إلى ماسح Bluetooth LE
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	ماسح Bluetooth LE لا يستجيب: هل هو موصول وقريب؟
+No se pudo conectar con el escáner Bluetooth LE	تعذّر الاتصال بماسح Bluetooth LE
+No se pudo escribir al escáner Bluetooth LE	تعذّرت الكتابة إلى ماسح Bluetooth LE
+Otras señales estándar (SAE J1979)	إشارات قياسية أخرى (SAE J1979)
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	المعادلات: OBDb (github.com/OBDb)، CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	أدخل مفتاح Tankerkönig في الإعدادات › الخريطة
+Tankerkönig rechazó la clave	رفض Tankerkönig المفتاح
+Tankerkönig permite una consulta por minuto: espera un momento	يسمح Tankerkönig بطلب واحد في الدقيقة: انتظر قليلًا
+No hay gasolineras a %d km	لا محطات وقود ضمن %d كم
+No se pudieron traer los precios	تعذّر جلب الأسعار
+Tráfico: Die Autobahn GmbH des Bundes	حركة المرور: Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	الأسعار: Tankerkönig.de، CC BY 4.0، MTS-K
+no lo vende o sin precio	غير مُباع أو بلا سعر
+Cerrada ahora	مغلق الآن
+Precios de las	الأسعار من
+Fuente	المصدر
+En tu ruta, a %s km	على مسارك، بعد %s كم
+Texto original (alemán), Die Autobahn GmbH des Bundes:	النص الأصلي (ألماني)، Die Autobahn GmbH des Bundes:
+cerrada	مغلق
+En tu ruta	على مسارك
+Buscando precios…	جارٍ البحث عن الأسعار…
+%d gasolineras · %s	%d محطات · %s
+Esperando el GPS…	في انتظار GPS…
+Precios de combustible (Tankerkönig)	أسعار الوقود (Tankerkönig)
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	بمفتاحك المجاني: زر على الخريطة يجد المحطات القريبة؛ الأرخص بالأخضر
+Clave de Tankerkönig	مفتاح Tankerkönig
+Personal y gratuita: no la compartas. Toca para escribirla	شخصي ومجاني: لا تشاركه. المس لإدخاله
+Sin clave	لا مفتاح
+No es válida	غير صالح
+Clave de Tankerkönig (API key)	مفتاح Tankerkönig (مفتاح API)
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	يبدو المفتاح هكذا: 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	كيف تحصل على المفتاح
+Reglas de uso de Tankerkönig	قواعد استخدام Tankerkönig
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	سجّل مجانًا في onboarding.tankerkoenig.de ببريدك الإلكتروني وستحصل على مفتاح شخصي. أدخله هنا؛ لا تنشره ولا تشاركه.\n\nيستخدمه EvOS كما تتطلب قواعد Tankerkönig: تُطلب الأسعار فقط عند لمس زر المضخة على الخريطة، مرة واحدة في الدقيقة كحد أقصى، وتُعرض كل المحطات ضمن النطاق دون تصفية، مع ظهور المصدر (Tankerkönig.de، CC BY 4.0، بيانات MTS-K). لا تُحفظ الأسعار ولا تُرسل لأحد. لا يضمن Tankerkönig أن الأسعار محدّثة.
+Radio de búsqueda	نطاق البحث
+Tankerkönig permite hasta 25 km	يسمح Tankerkönig حتى 25 كم
+10 km	10 كم
+15 km	15 كم
+25 km	25 كم
+En las autopistas cercanas y, navegando, en toda la ruta	على الطرق السريعة القريبة، وأثناء الملاحة على طول المسار كله
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	إشعار على الخريطة عند الاقتراب من ازدحام أو حادث أو إغلاق؛ وأثناء الملاحة أيضًا ما على المسار
+Fuentes y licencias	المصادر والتراخيص
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH، Tankerkönig، InfraNode، DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	حركة الطرق السريعة: Die Autobahn GmbH des Bundes (verkehr.autobahn.de، البيانات العامة لتطبيق «Autobahn»). تُطلب فقط الطرق السريعة القريبة والتي على مسارك، كل بضع دقائق.\n\nأسعار الوقود: Tankerkönig.de، CC BY 4.0، بيانات Markttransparenzstelle für Kraftstoffe (MTS-K)، بمفتاحك الشخصي.\n\nالمواقف وتحذيرات الطقس: InfraNode (infranode.dev)، مع مصدر كل عنصر (مثل «Datenbasis: Deutscher Wetterdienst»، «Stadt Köln»).\n\nتُعرض البيانات على هذه الشاشة فقط: لا تُحفظ ولا تُنقل. لا يضمن أي مصدر اكتمالها أو حداثتها: الأولوية لإشارات الطريق.
+Encendido	مُفعّل
+Datos de tu modelo	بيانات طرازك
+Cambiar	تغيير
+Elegir modelo	اختر الطراز
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	البيانات: OBDb (github.com/OBDb)، CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	وفق رقم VIN هي %s: اخترها لقراءة بيانات الطراز الخاصة (ناقل الحركة، البطارية، التكييف…)
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	اختر العلامة والطراز لقراءة بيانات السيارة الخاصة (ناقل الحركة، البطارية، التكييف…)، من OBDb
+Se leen con el auto conectado	تُقرأ أثناء اتصال السيارة
+Responden %d · no los tiene %d · por probar %d	تستجيب %d · غير متاحة %d · للفحص %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	لا تُستخدم %d أوامر (غير مؤكدة في OBDb، أو لسنوات أخرى، أو تتطلب تغيير جلسة التشخيص): EvOS يقرأ فقط
+según el VIN	من رقم VIN
+Escribir el nombre de OBDb (Marca-Modelo)	اكتب اسم OBDb (العلامة-الطراز)
+Nombre en OBDb, por ejemplo Volkswagen-Passat	اسم OBDb، مثل Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	اكتب العلامة-الطراز كما في github.com/OBDb
+No leer datos del modelo	لا تقرأ بيانات الطراز
+Marca del auto (OBDb)	علامة السيارة (OBDb)
+Bajando los datos del modelo…	جارٍ تنزيل بيانات الطراز…
+Listo: %s. Abre «Todos los datos» con el auto conectado	تم: %s. افتح «كل البيانات» والسيارة متصلة
+Modelo para los datos propios (OBDb)	الطراز لبياناته الخاصة (OBDb)
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	ناقل الحركة، البطارية، التكييف… من قاعدة بيانات OBDb المفتوحة (قراءة فقط)
+No se pudo bajar el archivo del modelo	تعذّر تنزيل ملف الطراز
+El archivo del modelo no es válido	ملف الطراز غير صالح
+Falta bajar el archivo del modelo	ما زال ملف الطراز بحاجة إلى تنزيل
+Otros	أخرى
+Climatizador	التكييف
+Puertas	الأبواب
+Neumáticos	الإطارات
+Viajes	الرحلات
+Movimiento	الحركة
+Luces	الأضواء
+Mandos	أدوات التحكم
+Cinturones	أحزمة الأمان
+Frenos	المكابح
+Escape	العادم
+Emisiones	الانبعاثات
+Dirección	التوجيه
+Suspensión	التعليق
+Electricidad	الكهرباء
+Carrocería	الهيكل
+Asistencias	مساعدة السائق
+Airbags	الوسائد الهوائية
+Refrigeración	التبريد
+Ventanillas	النوافذ
+Multimedia	المعلومات والترفيه
+Mapa: tráfico y gasolineras	الخريطة: حركة المرور ومحطات الوقود
+Todos los ajustes del mapa	كل إعدادات الخريطة
+Buscar precios de combustible	الاطلاع على أسعار الوقود
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	صالة عرض ليلية بالأزرق الجليدي: السيارة على منصة دوّارة بحلقات ضوء، وقائمة زجاجية، والسرعة داخل قوس. داكنة دائمًا.
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	صالة عرض سايبربانك: مدينة ليلًا بجسر نيون وأسفلت مبلل، وألواح زجاجية بحواف زرقاء وبنفسجية. داكنة دائمًا.
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	صالة عرض سباق: ألياف كربون، وحافة الحلبة تحت السيارة، وأضواء تبديل السرعة، والأصفر الإشاري. داكنة دائمًا.
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	إن أعجبك EvOS، امنحه نجمة على GitHub. هكذا يجده المزيد من الناس.
+Tráfico de HERE y TomTom	حركة المرور من HERE وTomTom
+Tráfico de HERE	حركة مرور HERE
+Tráfico de TomTom	حركة مرور TomTom
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	بمفتاح HERE الخاص بك: ازدحامات وحوادث وأعمال طرق وإغلاقات في أي بلد
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	بمفتاح TomTom الخاص بك: ازدحامات وحوادث وأعمال طرق وإغلاقات في أي بلد
+Clave de HERE	مفتاح HERE
+Clave de TomTom	مفتاح TomTom
+Clave de HERE (API key)	مفتاح HERE (مفتاح API)
+Clave de TomTom (API key)	مفتاح TomTom (مفتاح API)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	تستخدم حسابك ومفتاحك. لا تسمح شروط HERE وTomTom ببياناتهما على شاشات مثبتة في مركبة دون عقد معهما: راجعها وقرّر.\n\nيطلب EvOS الأحداث من حولك (نحو 50 كم) كل بضع دقائق، فقط أثناء تلقي الخريطة موقعك؛ كل طلب يُحسب على حسابك. تبقى البيانات في ذاكرة الجهاز فقط وتُعرض مع مصدرها.
+Encender	تفعيل
+Toca para escribirla. No la compartas	المس لإدخاله. لا تشاركه
+La clave no parece válida: solo letras, números, «-» y «_»	لا يبدو المفتاح صالحًا: حروف وأرقام و"-" و"_" فقط
+Cómo conseguir las claves	كيف تحصل على المفاتيح
+HERE y TomTom	HERE وTomTom
+Claves de HERE y TomTom	مفاتيح HERE وTomTom
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: في platform.here.com أنشئ تطبيقًا وولّد مفتاح API بصلاحية "Traffic API v7".\n\nTomTom: في developer.tomtom.com، في لوحة التحكم، يعمل "My first API key" مع "Traffic API" مباشرة.\n\nأدخل كل مفتاح هنا. يُحفظ على هذا الجهاز فقط، ولا يُعرض كاملًا أبدًا، ويُرسل فقط إلى خدمته. تُعرض البيانات مع "© HERE" أو "© TomTom".
+%d avisos	التنبيهات: %d
+Clave no válida o sin permiso para el tráfico	مفتاح غير صالح أو بلا صلاحية للمرور
+Límite de consultas alcanzado	تم بلوغ حد الطلبات
+Tramo	المقطع
+Hielo	جليد
+Viento fuerte	رياح قوية
+Inundación	فيضان
+Mal tiempo	طقس سيئ
+Evento	فعالية
+Transporte público	النقل العام
+Tráfico	حركة المرور
+Francia	فرنسا
+España	إسبانيا
+Países Bajos	هولندا
+Finlandia	فنلندا
+Bélgica (Flandes)	بلجيكا (الفلاندر)
+Tráfico de fuentes públicas (datos abiertos)	حركة المرور من مصادر عامة (بيانات مفتوحة)
+Accidentes, atascos, obras y cierres	حوادث وازدحامات وأعمال طرق وإغلاقات
+Se descarga solo estando en ese país	تُنزّل فقط أثناء وجودك في ذلك البلد
+Sobre estas fuentes	عن هذه المصادر
+Licencias y qué se envía	التراخيص وما يُرسل
+Tráfico de fuentes públicas	حركة المرور من مصادر عامة
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	بيانات مفتوحة تنشرها كل دولة، دون مفتاح أو حساب:\n\n• هولندا: NDW (CC0)\n• بلجيكا (الفلاندر): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• فرنسا: Bison Futé، الشبكة الوطنية غير الممنوحة بامتياز (Licence Ouverte)\n• إسبانيا: DGT (CC BY)\n• فنلندا: Fintraffic / Digitraffic (CC 4.0 BY، creativecommons.org/licenses/by/4.0)\n\nيُنزّل فقط مصدر البلد الذي أنت فيه، كل 10 دقائق كحد أقصى؛ ولا يُرسل موقعك. النصوص بلغة البلد. تبقى البيانات في ذاكرة الجهاز فقط وتُعرض مع مصدرها.
+Texto original (francés):	النص الأصلي (فرنسي):
+Texto original (español):	النص الأصلي (إسباني):
+Texto original (finés):	النص الأصلي (فنلندي):
+Texto original (neerlandés):	النص الأصلي (هولندي):
+Permitir ubicación	السماح بالموقع
+Gasolineras	محطات الوقود
+Capas	الطبقات
+EvOS necesita la ubicación	يحتاج EvOS إلى موقعك
+Toca «Permitir ubicación» y acepta en el teléfono.	المس "السماح بالموقع" ووافق على الهاتف.
+Abre EvOS Auto en el teléfono y permite la ubicación.	افتح EvOS Auto على الهاتف واسمح بالموقع.
+Mapa y tráfico en la pantalla del carro	الخريطة وحركة المرور على شاشة السيارة
+No hay una app de navegación para abrir el destino	لا يوجد تطبيق ملاحة لفتح الوجهة
+Avisos de tráfico	تنبيهات المرور
+No hay avisos cerca	لا تنبيهات قريبة
+Enciende una fuente de tráfico en «Capas»	فعّل مصدر مرور في "الطبقات"
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	لرؤية الأسعار، أدخل مفتاح Tankerkönig في EvOS Auto على الهاتف (الإعدادات → الخريطة). لدى Tankerkönig أسعار ألمانيا.
+La más barata	الأرخص
+El escáner no está conectado.	الماسح غير متصل.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	اختر الماسح ووصّله في EvOS Auto على الهاتف.
+Códigos de error	رموز الأعطال
+Testigo de avería encendido	ضوء المحرك مضاء
+Leyendo los datos del carro…	جارٍ قراءة بيانات السيارة…
+Capas de tráfico	طبقات المرور
+No se pudo abrir EvOS completo: se muestra el mapa	تعذّر فتح EvOS الكامل: تُعرض الخريطة
+Atrás	رجوع
+Solo el mapa	الخريطة فقط
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	لـ EvOS الكامل، اسمح لـ EvOS Auto بـ "العرض فوق التطبيقات الأخرى" على الهاتف
+EvOS completo en Android Auto	EvOS الكامل في Android Auto
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	لفتح EvOS الكامل على شاشة السيارة والهاتف مقفل أو في جيبك، يتطلب Android أن يُسمح لـ EvOS Auto بـ "العرض فوق التطبيقات الأخرى". لا يظهر شيء على الهاتف: يُستخدم فقط لفتح EvOS في السيارة. دون ذلك، يعرض Android Auto الخريطة مع القوائم.
+Permitir	سماح
+En uso por {}	قيد الاستخدام من {}
+Elige tu escáner en Ajustes	اختر الماسح في الإعدادات
+Datos en vivo del escáner OBD	بيانات مباشرة من ماسح OBD
+Permítelo en EvOS Auto en el teléfono	اسمح بذلك في EvOS Auto على الهاتف
+Esto se hace en EvOS Auto en el teléfono	يتم ذلك في EvOS Auto على الهاتف
+Escribe el número	اكتب الرقم
+Escribe aquí	اكتب هنا
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	يمكنك الكتابة وأنت متوقف؛ أثناء القيادة يقفل Android Auto لوحة المفاتيح
+Últimos viajes	آخر الرحلات
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	لا شيء بعد: تنتهي الرحلة بعد 30 دقيقة من التوقف أو عند بدء رحلة جديدة.
+Nuevo viaje	رحلة جديدة
+Exportar	تصدير
+Estacionado	مركونة
+Toca para verlo en el mapa	المس لرؤيتها على الخريطة
+hace %d min	منذ %d دقيقة
+hace %d h	منذ %d ساعة
+Guardado en el teléfono:	حُفظ على الهاتف:
+Exportar viajes	تصدير الرحلات
+No se pudo exportar	تعذّر التصدير
+Límite de velocidad de la calle	حد السرعة على الطريق
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	من OpenStreetMap، حتى دون ملاحة. إن لم يكن للطريق حد، لا يُعرض شيء
+Tono al pasar el límite	نغمة عند تجاوز الحد
+Uno corto, al pasarlo por más de 5 km/h	نغمة قصيرة، عند تجاوزه بأكثر من 5 كم/س
+Historial de códigos	سجل الرموز
+Batería: bien	البطارية: جيدة
+Batería: revisar	البطارية: تحتاج فحصًا
+Batería: débil	البطارية: ضعيفة
+reposo	في السكون
+arranque	عند التشغيل
+carga	الشحن
+Ajustes comunes	إعدادات مشتركة
+Copiar los ajustes de %s	نسخ الإعدادات من %s
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	الماسح والسمة والصيانة والعداد والمفاتيح: ما أعددته في التطبيق الآخر على هذا الهاتف
+Copiar de %s al conectar	النسخ من %s عند الاتصال
+Cada vez que empieza Android Auto, sin preguntar	في كل مرة يبدأ فيها Android Auto، دون سؤال
+No se pudo leer la configuración de %s	تعذّرت قراءة إعدادات %s
+Enviar	إرسال
+Enviar diagnóstico	إرسال التشخيص
+Viñeta de autopista	ملصق الطريق السريع
+Botiquín y extintor	حقيبة إسعاف وطفاية حريق
+Acelerador comandado (%)	الخانق المطلوب (%)
+Arranques desde que se borraron los códigos	مرات الإحماء منذ مسح الرموز
+Avance de inyección (°)	توقيت الحقن (°)
+Avance del encendido (°)	توقيت الإشعال (°)
+Batería híbrida (%)	البطارية الهجينة (%)
+Carga absoluta (%)	الحمل المطلق (%)
+Carga del motor (%)	حمل المحرك (%)
+Consumo de combustible (L/h)	معدل استهلاك الوقود (لتر/س)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	تصحيح قصير لحساس O2 الثانوي، الصف 1 (%)
+Corrección corta de mezcla, banco 1 (%)	تصحيح الخليط القصير، الصف 1 (%)
+Corrección corta de mezcla, banco 2 (%)	تصحيح الخليط القصير، الصف 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	تصحيح طويل لحساس O2 الثانوي، الصف 1 (%)
+Corrección larga de mezcla, banco 1 (%)	تصحيح الخليط الطويل، الصف 1 (%)
+Corrección larga de mezcla, banco 2 (%)	تصحيح الخليط الطويل، الصف 2 (%)
+Distancia con la luz del motor encendida (km)	المسافة وضوء المحرك مضاء (كم)
+Distancia desde que se borraron los códigos (km)	المسافة منذ مسح الرموز (كم)
+EGR comandada (%)	EGR المطلوب (%)
+Estado de la luz del motor y monitores	حالة ضوء المحرك والمراقبات
+Estado de los monitores en este ciclo	حالة المراقبات في هذه الدورة
+Estado del sistema de combustible	حالة نظام الوقود
+Flujo de aire MAF (g/s)	تدفق الهواء MAF (غ/ث)
+JOBD (Japón)	JOBD (اليابان)
+Nivel de combustible (%)	مستوى الوقود (%)
+Norma OBD del vehículo	معيار OBD للمركبة
+OBD-II (California)	OBD-II (كاليفورنيا)
+Odómetro (km)	عداد المسافات (كم)
+Porcentaje de etanol (%)	نسبة الإيثانول (%)
+Posición absoluta del acelerador B (%)	الوضع المطلق للخانق B (%)
+Posición del acelerador (%)	وضع الخانق (%)
+Posición del pedal D (%)	دواسة الوقود D (%)
+Posición del pedal E (%)	دواسة الوقود E (%)
+Posición relativa del acelerador (%)	الوضع النسبي للخانق (%)
+Posición relativa del pedal (%)	الوضع النسبي للدواسة (%)
+Presión barométrica (kPa)	الضغط الجوي (كيلوباسكال)
+Presión de combustible (kPa)	ضغط الوقود (كيلوباسكال)
+Presión de vapor EVAP (Pa)	ضغط بخار EVAP (باسكال)
+Presión del múltiple de admisión MAP (kPa)	ضغط مشعب السحب MAP (كيلوباسكال)
+Presión del riel de combustible (kPa)	ضغط سكة الوقود (كيلوباسكال)
+Purga EVAP comandada (%)	تطهير EVAP المطلوب (%)
+Relación aire/combustible comandada	نسبة الهواء/الوقود المطلوبة
+Sensor de oxígeno 1 (banco 1)	حساس الأكسجين 1 (الصف 1)
+Sensor de oxígeno 2 (banco 1)	حساس الأكسجين 2 (الصف 1)
+Sensor de oxígeno 3	حساس الأكسجين 3
+Sensor de oxígeno 4	حساس الأكسجين 4
+Sensor de oxígeno de banda ancha 1 (corriente)	حساس أكسجين عريض النطاق 1 (التيار)
+Sensor de oxígeno de banda ancha 1	حساس أكسجين عريض النطاق 1
+Sensores de oxígeno presentes	حساسات الأكسجين الموجودة
+Temperatura del aceite del motor (°C)	حرارة زيت المحرك (°م)
+Temperatura del aire de admisión (°C)	حرارة هواء السحب (°م)
+Temperatura del catalizador, banco 1 (°C)	حرارة المحفّز، الصف 1 (°م)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	حرارة المحفّز، الصف 1 الحساس 2 (°م)
+Temperatura del refrigerante (°C)	حرارة سائل التبريد (°م)
+Temperatura exterior (°C)	الحرارة الخارجية (°م)
+Tiempo con la luz del motor encendida (min)	الوقت وضوء المحرك مضاء (دقيقة)
+Tiempo desde el arranque (s)	الوقت منذ تشغيل المحرك (ث)
+Tiempo desde que se borraron los códigos (min)	الوقت منذ مسح الرموز (دقيقة)
+Tipo de combustible	نوع الوقود
+Torque de referencia (Nm)	العزم المرجعي (نيوتن·م)
+Torque pedido (%)	العزم المطلوب (%)
+Torque real (%)	العزم الفعلي (%)
+Velocidad (km/h)	السرعة (كم/س)
+Voltaje del computador (V)	جهد وحدة التحكم (فولت)
+lazo abierto (carga o freno motor)	حلقة مفتوحة (حمل أو كبح بالمحرك)
+lazo abierto (motor frío)	حلقة مفتوحة (محرك بارد)
+lazo abierto por falla	حلقة مفتوحة بسبب عطل
+lazo cerrado (normal)	حلقة مغلقة (طبيعي)
+lazo cerrado con falla de sensor	حلقة مغلقة مع عطل في حساس
+luz apagada	الضوء مطفأ
+luz encendida	الضوء مضاء
+EOBD (Europa)	EOBD (أوروبا)
+EOBD y OBD-II	EOBD وOBD-II
+EOBD, OBD y OBD-II	EOBD وOBD وOBD-II

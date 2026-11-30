@@ -58,6 +58,9 @@
                 <category android:name="androidx.car.app.category.NAVIGATION"/>
             </intent-filter>
         </service>
+        <!-- ajustes comunes con la app compañera (EvOS / EvOS Auto), solo si está firmada igual: ver PrefSync -->
+        <provider android:name="com.stradaos.launcher.PrefSync" android:authorities="${applicationId}.prefsync"
+            android:exported="true"/>
         <provider android:name="com.stradaos.launcher.ApkProvider" android:authorities="${applicationId}.apk"
             android:exported="false" android:grantUriPermissions="true"/>
     </application>

@@ -1936,3 +1936,518 @@ Posición del carro	Arabanın konumu
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Aşağıda: navigasyon sırasında önünüzdeki yolu daha fazla görürsünüz (harita gidiş yönündeyken)
 Centro	Orta
 Abajo	Aşağıda
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Mat mimar taşı: ince doku, ızgara ve köşelerde hizalama işaretleri, dev ince rakamlar ve ibreli cetvel. Açık sürümü var.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidyen ve lav: kor kenarlı koyu cam, altta lav parıltısı ve yükselen kıvılcımlar, vites ışıkları ve yarış devir saati. Her zaman koyu.
+Parámetros del motor	Motor parametreleri
+Mantén presionado para ponerlo en la pantalla de inicio	Ana ekrana koymak için basılı tut
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	Ana ekrana koymak için bir değere basılı tut · geri dönmek için sağa kaydır
+Ya está en la pantalla de inicio	Zaten ana ekranda
+¿En lugar de cuál?	Hangisinin yerine?
+En la pantalla de inicio:	Ana ekranda:
+Datos en la tarjeta del vehículo	Araç kartındaki değerler
+Temas EvOS	EvOS temaları
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	Seçtiğin vurgu rengiyle alışılmış ana ekran. Açık sürümü var.
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Koyu arka planda buzlu cam kartlar, nane rengi vurgular ve enerji çubuklu büyük hız göstergesi. Açık sürümü var.
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Üç yaylı elektrikli araç göstergesi: hız, devir ve soğutma sıvısı; pembe, mor ve camgöbeği. Açık sürümü var.
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Seçtiğin vurgu renginde neon kenarlar, yan uygulama çubuğu ve ışıklı bir ızgara üzerinde farları yanan araç. Her zaman koyu.
+Opciones del tema	Tema seçenekleri
+Música Bluetooth en la pantalla	Ekranda Bluetooth müzik
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	Kapatırsan harita, Android Auto ve CarPlay tüm alanı kaplar
+Datos del escáner en la tarjeta del vehículo	Araç kartında tarayıcı değerleri
+Los demás se ven al tocar o deslizar la tarjeta	Diğerleri karta dokununca veya kaydırınca görünür
+Elegir los datos	Değerleri seç
+Todos los datos del escáner en vivo	Tüm tarayıcı değerleri, canlı
+Showroom	Showroom
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	Bir otomobil showroom'u gibi: Harita, Müzik, Araç, Uygulamalar ve Ayarlar içeren yan menü, ızgaralı zemin üzerinde araç ve altında düğme konsolu. Aracın modelini ve rengini seç. Her zaman koyu.
+Inicio	Ana sayfa
+Presentación	Genel bakış
+Instrumentos	Göstergeler
+Parámetros	Parametreler
+Viaje	Yolculuk
+Modelo del carro	Araç modeli
+Modelo mostrado	Gösterilen model
+Tu foto	Senin fotoğrafın
+Hatchback	Hatchback
+Sedán	Sedan
+Familiar	Station wagon
+Coupé	Coupé
+Monovolumen	MPV
+Violeta	Mor
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	EvOS tarafından çizildi, hiçbir markanın fotoğrafı değil. Araç Ana sayfa ve Araç'ta değişir.
+Velocidad · GPS	Hız · GPS
+Velocidad · OBD	Hız · OBD
+Anterior	Önceki
+Temperaturas	Sıcaklıklar
+Aire y electricidad	Hava ve elektrik
+Esperando datos del escáner…	Tarayıcı verileri bekleniyor…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	Ana sayfaya koymak için bir değere basılı tut (★). Grafiğini görmek için dokun.
+Conecta el escáner OBD-II	OBD-II tarayıcıyı bağla
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	Devir ve motor verilerini görmek için OBD-II tarayıcıyı bağla.
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	Yalnızca okuma: EvOS motor verilerini okur ve aracın beynine asla yazmaz.
+Escáner sin conexión	Tarayıcı bağlı değil
+Luz del motor apagada	Motor ışığı sönük
+1 código de falla	1 arıza kodu
+{} códigos de falla	{} arıza kodu
+El auto no los informa	Araç bunları bildirmiyor
+Se leen al conectar	Bağlanınca okunur
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	Ne anlama geldiğini görmek, yapay zekâya sormak ve arıza anındaki verileri görmek için bir koda dokun.
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	Henüz bakım yok. Yağ değişimi, filtreler, frenler, sigorta, muayene… ekle
+Agregar	Ekle
+Distancia	Mesafe
+Tiempo en marcha	Sürüş süresi
+Velocidad media	Ortalama hız
+Consumo medio	Ortalama tüketim
+Combustible usado	Harcanan yakıt
+Altitud	Rakım
+Velocidad en el viaje	Yolculuk boyunca hız
+Reiniciar	Sıfırla
+Desde	Başlangıç
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	EvOS ekrandayken GPS veya tarayıcıyla ölçülür. Tüketim tarayıcıdan gelir.
+del tablero (OBD)	gösterge panelinden (OBD)
+estimado con GPS	GPS ile tahmini
+Telemetría	Telemetri
+Del tema	Temanın kendi
+Cuadro en el inicio	Ana ekranda gösterge
+Cuadro en Instrumentos	Göstergeler sayfasında gösterge
+Capacidad del tanque	Depo kapasitesi
+Capacidad del tanque (litros)	Depo kapasitesi (litre)
+Sin indicar: el cuadro muestra el % y no la autonomía	Ayarlanmadı: gösterge % gösterir, menzil göstermez
+Revoluciones	Devir
+Carga	Yük
+Admisión	Emme
+Autonomía	Menzil
+Hora	Süre
+afuera	dış
+últimos 60 s	son 60 sn
+Tanque	Depo
+medio	ortalama
+autonomía	menzil
+archivo	dosya
+Presión diferencial del DPF	DPF fark basıncı
+Temperatura antes del DPF	DPF giriş sıcaklığı
+Temperatura después del DPF	DPF çıkış sıcaklığı
+Necesidad de regenerar el DPF	DPF rejenerasyon talebi
+Hollín calculado	İs (hesaplanan)
+Hollín medido	İs (ölçülen)
+Ceniza en el DPF	DPF külü
+Desde la última regeneración	Son rejenerasyondan beri
+Tiempo desde la regeneración	Rejenerasyondan beri geçen süre
+Temperatura del turbo	Turbo sıcaklığı
+Filtro de partículas	Partikül filtresi
+Filtro de partículas (DPF)	Partikül filtresi (DPF)
+Regeneración en curso	Rejenerasyon sürüyor
+El auto no entrega el VIN	Araç VIN numarasını bildirmiyor
+DPF: sí (datos del motor VAG)	DPF: var (VAG motor verileri)
+DPF: sí	DPF: var
+DPF: el auto no lo informa	DPF: araç bildirmiyor
+Metanol	Metanol
+Etanol	Etanol
+Diésel	Dizel
+GLP	LPG
+GNC	CNG
+Eléctrico	Elektrikli
+Bicombustible (gasolina)	Çift yakıtlı (benzin)
+Híbrido (gasolina)	Hibrit (benzin)
+Híbrido (etanol)	Hibrit (etanol)
+Híbrido (diésel)	Hibrit (dizel)
+Híbrido eléctrico	Elektrikli hibrit
+Presión de combustible	Yakıt basıncı
+Presión del riel de inyección	Rail basıncı
+Presión absoluta del riel	Mutlak rail basıncı
+Etanol en el combustible	Yakıttaki etanol
+Pedal del acelerador	Gaz pedalı
+Batería del híbrido	Hibrit batarya
+Avance de la inyección	Enjeksiyon avansı
+Par pedido	İstenen tork
+Par real	Gerçek tork
+Par del motor	Motor torku
+Potencia	Güç
+Presión del turbo	Turbo basıncı
+Aviso de tráfico	Trafik uyarısı
+Salida o entrada cerrada	Çıkış veya giriş kapalı
+Obras	Yol çalışması
+Cargador eléctrico	Şarj istasyonu
+Área de descanso	Dinlenme tesisi
+Gasolinera	Benzin istasyonu
+Estacionamiento	Otopark
+Conductor en sentido contrario	Ters yönde giden sürücü
+Tráfico lento	Yavaş trafik
+Atasco	Trafik sıkışıklığı
+Vehículo averiado	Arızalı araç
+Objetos en la vía	Yolda nesneler
+Personas en la vía	Yolda insanlar
+Animales en la vía	Yolda hayvanlar
+Vía resbaladiza	Kaygan yol
+Visibilidad reducida	Görüş azaldı
+Daños en un puente	Köprü hasarı
+Daños en la calzada	Yol yüzeyi hasarı
+Peligro	Tehlike
+%s en %s km	%s, %s km sonra
+Sentido	Yön
+Velocidad media: %d km/h	Ortalama hız: %d km/s
+Retraso: %d min	Gecikme: %d dk
+La vía está cerrada	Yol kapalı
+Hasta	Bitiş
+Largo	Uzunluk
+Ancho máximo	Azami genişlik
+Puntos de carga: %s	Şarj noktaları: %s
+Operador	İşletmeci
+Lugares para autos: %s	Otomobil yerleri: %s
+Lugares para camiones: %s	Kamyon yerleri: %s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	Fiyatlar: Tankerkönig (MTS-K), CC BY 4.0
+Libres: %d de %d	Boş: %d / %d
+A %s km de ti	%s km uzakta
+Texto original (alemán), Autobahn GmbH:	Orijinal metin (Almanca), Autobahn GmbH:
+Gasolina E10	Benzin E10
+Gasolina E5	Benzin E5
+Lluvia helada	Donan yağmur
+Helada fuerte	Şiddetli don
+Helada	Don
+Nieve con viento	Tipi
+Nevada	Kar yağışı
+Vientos huracanados	Kasırga şiddetinde rüzgâr
+Tormenta de viento	Fırtına
+Ráfagas de viento	Rüzgâr hamleleri
+Tormenta eléctrica	Gök gürültülü fırtına
+Granizo	Dolu
+Lluvia intensa	Şiddetli yağmur
+Deshielo	Çözülme
+Calor	Sıcak
+nivel %d	seviye %d
+Tráfico de Alemania	Almanya trafiği
+En Alemania	Almanya'da
+Fuera de Alemania	Almanya dışında
+Autopistas	Otoyollar
+Marcas en el mapa	Haritadaki işaretler
+Actualizado	Güncellendi
+Tráfico en Alemania	Almanya'da trafik
+Información de tráfico en Alemania	Almanya'da trafik bilgisi
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	Autobahn GmbH ve InfraNode'un açık verileri, anahtar gerekmez. Yalnızca Almanya'dayken istenir
+Avisos: atascos, accidentes, peligros	Uyarılar: sıkışıklık, kaza, tehlike
+En las autopistas cercanas y en las de tu ruta	Yakındaki otoyollarda ve rotandakilerde
+Cierres de vías y de salidas	Yol ve çıkış kapanışları
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	Kapalı kesimler kırmızı; kapalı çıkış ve girişler yaklaştıkça
+Obras en autopistas	Otoyol çalışmaları
+Con el tramo afectado, las fechas y el ancho máximo	Etkilenen kesim, tarihler ve azami genişlikle
+Cargadores en autopistas	Otoyol şarj istasyonları
+Puntos de carga, potencia y operador	Şarj noktaları, güç ve işletmeci
+Áreas de descanso	Dinlenme tesisleri
+Lugares para autos y camiones, servicios	Otomobil ve kamyon yerleri
+Precios de combustible	Yakıt fiyatları
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	Yakın şehirde açık istasyonlar (Tankerkönig): en ucuzu yeşil
+Estacionamientos con lugares libres	Boş yeri olan otoparklar
+Ocupación en vivo en las ciudades que la publican	Bunu yayınlayan şehirlerde canlı doluluk
+Avisos meteorológicos (DWD)	Hava durumu uyarıları (DWD)
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	Don, sis, fırtına… yakın şehir için, haritanın sol altında
+Avisar de lo que viene por delante	Öndekiler için uyar
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	Sıkışıklık, kaza veya kapanışa yaklaşınca haritada bir bildirim
+Combustible de los precios	Fiyatlar için yakıt
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	Otomatik: aracın OBD ile bildirdiği (dizel veya benzin E5)
+E5	E5
+E10	E10
+Distancia del aviso	Uyarı mesafesi
+Se avisa una sola vez por cada suceso	Her olay yalnızca bir kez duyurulur
+2 km	2 km
+3 km	3 km
+5 km	5 km
+Aviso hablado	Sesli uyarı
+Lo dice con la voz de navegación	Navigasyon sesini kullanır
+Actualizar los avisos cada	Uyarıları şu sıklıkla güncelle
+Las obras cada 30 min; cargadores y descansos cada 6 h	Yol çalışmaları 30 dk'da bir; şarj istasyonları ve dinlenme tesisleri 6 saatte bir
+5 min	5 dk
+10 min	10 dk
+15 min	15 dk
+Autopistas y ciudad que se están mirando	Kontrol edilen otoyollar ve şehir
+Cerrado para camiones	Kamyonlara kapalı
+Hacia	Yönü
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41,6 kbaud (Ford)
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10,4 kbaud (GM)
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · K hattı, 5 baud
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · yavaş başlatma
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · hızlı başlatma
+Buscar escáneres Bluetooth LE (BLE)	Bluetooth LE (BLE) tarayıcıları ara
+Buscando escáneres Bluetooth LE…	Bluetooth LE tarayıcıları aranıyor…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	BLE tarayıcılar cihaz ayarlarında eşleştirilmez: kontak açıkken burada görünürler.
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	Bluetooth LE tarayıcılar Android 4.3 veya daha yenisini gerektirir
+No se pudo buscar equipos Bluetooth LE	Bluetooth LE cihazları aranamadı
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	Soketteki voltaj çok düşük: aküyü veya kontağı kontrol et
+El escáner Bluetooth LE se desconectó	Bluetooth LE tarayıcının bağlantısı kesildi
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	Bu Bluetooth LE cihazı bir OBD tarayıcısına benzemiyor (seri port yok)
+No se pudo escuchar al escáner Bluetooth LE	Bluetooth LE tarayıcı dinlenemedi
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	Bluetooth LE tarayıcı yanıt vermiyor: takılı ve yakında mı?
+No se pudo conectar con el escáner Bluetooth LE	Bluetooth LE tarayıcıya bağlanılamadı
+No se pudo escribir al escáner Bluetooth LE	Bluetooth LE tarayıcıya yazılamadı
+Otras señales estándar (SAE J1979)	Diğer standart sinyaller (SAE J1979)
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	Formüller: OBDb (github.com/OBDb), CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	Tankerkönig anahtarını Ayarlar › Harita'ya gir
+Tankerkönig rechazó la clave	Tankerkönig anahtarı reddetti
+Tankerkönig permite una consulta por minuto: espera un momento	Tankerkönig dakikada bir isteğe izin verir: biraz bekle
+No hay gasolineras a %d km	%d km içinde istasyon yok
+No se pudieron traer los precios	Fiyatlar alınamadı
+Tráfico: Die Autobahn GmbH des Bundes	Trafik: Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	Fiyatlar: Tankerkönig.de, CC BY 4.0, MTS-K
+no lo vende o sin precio	satılmıyor veya fiyat yok
+Cerrada ahora	Şu an kapalı
+Precios de las	Fiyatların zamanı
+Fuente	Kaynak
+En tu ruta, a %s km	Rotanda, %s km ileride
+Texto original (alemán), Die Autobahn GmbH des Bundes:	Orijinal metin (Almanca), Die Autobahn GmbH des Bundes:
+cerrada	kapalı
+En tu ruta	Rotanda
+Buscando precios…	Fiyatlar aranıyor…
+%d gasolineras · %s	%d istasyon · %s
+Esperando el GPS…	GPS bekleniyor…
+Precios de combustible (Tankerkönig)	Yakıt fiyatları (Tankerkönig)
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	Ücretsiz anahtarınla: haritadaki bir düğme yakındaki istasyonları bulur; en ucuzu yeşil
+Clave de Tankerkönig	Tankerkönig anahtarı
+Personal y gratuita: no la compartas. Toca para escribirla	Kişisel ve ücretsiz: paylaşma. Girmek için dokun
+Sin clave	Anahtar yok
+No es válida	Geçersiz
+Clave de Tankerkönig (API key)	Tankerkönig anahtarı (API anahtarı)
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	Anahtar şuna benzer: 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	Anahtar nasıl alınır
+Reglas de uso de Tankerkönig	Tankerkönig kullanım kuralları
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	onboarding.tankerkoenig.de adresinde e-postanla ücretsiz kaydol, kişisel bir anahtar alırsın. Buraya gir; yayınlama ve paylaşma.\n\nEvOS onu Tankerkönig kurallarının gerektirdiği gibi kullanır: fiyatlar yalnızca haritadaki pompa düğmesine dokununca, en fazla dakikada bir istenir, yarıçaptaki tüm istasyonlar filtresiz ve kaynak görünür biçimde gösterilir (Tankerkönig.de, CC BY 4.0, MTS-K verileri). Fiyatlar saklanmaz ve kimseye gönderilmez. Tankerkönig fiyatların güncel olduğunu garanti etmez.
+Radio de búsqueda	Arama yarıçapı
+Tankerkönig permite hasta 25 km	Tankerkönig 25 km'ye kadar izin verir
+10 km	10 km
+15 km	15 km
+25 km	25 km
+En las autopistas cercanas y, navegando, en toda la ruta	Yakındaki otoyollarda ve navigasyon sırasında tüm rota boyunca
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	Sıkışıklık, kaza veya kapanışa yaklaşınca haritada bir bildirim; navigasyonda rotadakiler de
+Fuentes y licencias	Kaynaklar ve lisanslar
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH, Tankerkönig, InfraNode, DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	Otoyol trafiği: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, «Autobahn» uygulamasının açık verileri). Yalnızca yakındaki ve rotandaki otoyollar, birkaç dakikada bir istenir.\n\nYakıt fiyatları: Tankerkönig.de, CC BY 4.0, Markttransparenzstelle für Kraftstoffe (MTS-K) verileri, kişisel anahtarınla.\n\nOtoparklar ve hava uyarıları: InfraNode (infranode.dev), her öğenin kaynağıyla (örneğin «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nVeriler yalnızca bu ekranda gösterilir: saklanmaz ve aktarılmaz. Hiçbir kaynak eksiksiz veya güncel olduğunu garanti etmez: yol işaretleri önceliklidir.
+Encendido	Açık
+Datos de tu modelo	Modelinin verileri
+Cambiar	Değiştir
+Elegir modelo	Model seç
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	Veriler: OBDb (github.com/OBDb), CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	VIN'e göre bir %s: modelin kendi verilerini (şanzıman, batarya, klima…) okumak için seç
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	Aracın kendi verilerini (şanzıman, batarya, klima…) OBDb'den okumak için marka ve modeli seç
+Se leen con el auto conectado	Araç bağlıyken okunur
+Responden %d · no los tiene %d · por probar %d	Yanıt veren %d · mevcut değil %d · kontrol edilecek %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	%d komut kullanılmıyor (OBDb'de doğrulanmamış, başka yıllar için veya teşhis oturumu değişikliği gerektiren): EvOS yalnızca okur
+según el VIN	VIN'den
+Escribir el nombre de OBDb (Marca-Modelo)	OBDb adını yaz (Marka-Model)
+Nombre en OBDb, por ejemplo Volkswagen-Passat	OBDb adı, örneğin Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	github.com/OBDb'deki gibi Marka-Model yaz
+No leer datos del modelo	Model verilerini okuma
+Marca del auto (OBDb)	Araç markası (OBDb)
+Bajando los datos del modelo…	Model verileri indiriliyor…
+Listo: %s. Abre «Todos los datos» con el auto conectado	Tamam: %s. Araç bağlıyken «Tüm veriler»i aç
+Modelo para los datos propios (OBDb)	Kendi verileri için model (OBDb)
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	Şanzıman, batarya, klima… açık OBDb veritabanından (yalnızca okuma)
+No se pudo bajar el archivo del modelo	Model dosyası indirilemedi
+El archivo del modelo no es válido	Model dosyası geçersiz
+Falta bajar el archivo del modelo	Model dosyasının henüz indirilmesi gerekiyor
+Otros	Diğer
+Climatizador	Klima
+Puertas	Kapılar
+Neumáticos	Lastikler
+Viajes	Yolculuklar
+Movimiento	Hareket
+Luces	Işıklar
+Mandos	Kumandalar
+Cinturones	Emniyet kemerleri
+Frenos	Frenler
+Escape	Egzoz
+Emisiones	Emisyonlar
+Dirección	Direksiyon
+Suspensión	Süspansiyon
+Electricidad	Elektrik
+Carrocería	Gövde
+Asistencias	Sürüş destek
+Airbags	Hava yastıkları
+Refrigeración	Soğutma
+Ventanillas	Camlar
+Multimedia	Bilgi-eğlence
+Mapa: tráfico y gasolineras	Harita: trafik ve istasyonlar
+Todos los ajustes del mapa	Tüm harita ayarları
+Buscar precios de combustible	Yakıt fiyatlarına bak
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	Buz mavisinde gece showroom'u: ışık halkalı döner platformda araç, cam menü ve bir yayın içinde hız. Her zaman koyu.
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Cyberpunk showroom: neon köprülü ve ıslak asfaltlı gece şehri, mavi ve mor kenarlı cam paneller. Her zaman koyu.
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Yarış showroom'u: karbon fiber, aracın altında pist bordürü, vites ışıkları ve sinyal sarısı. Her zaman koyu.
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	EvOS'u beğendiysen GitHub'da ona bir yıldız ver. Böylece daha çok kişi onu bulur.
+Tráfico de HERE y TomTom	HERE ve TomTom trafiği
+Tráfico de HERE	HERE trafiği
+Tráfico de TomTom	TomTom trafiği
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	HERE anahtarınla: her ülkede sıkışıklık, kaza, çalışma ve kapanışlar
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	TomTom anahtarınla: her ülkede sıkışıklık, kaza, çalışma ve kapanışlar
+Clave de HERE	HERE anahtarı
+Clave de TomTom	TomTom anahtarı
+Clave de HERE (API key)	HERE anahtarı (API anahtarı)
+Clave de TomTom (API key)	TomTom anahtarı (API anahtarı)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Kendi hesabını ve anahtarını kullanıyorsun. HERE ve TomTom koşulları, onlarla sözleşme olmadan verilerinin araca takılı ekranlarda kullanılmasına izin vermez: kontrol et ve karar ver.\n\nEvOS çevrendeki olayları (yaklaşık 50 km) birkaç dakikada bir, yalnızca harita konumunu alırken ister; her istek hesabından düşer. Veriler yalnızca cihazın belleğinde kalır ve kaynağıyla gösterilir.
+Encender	Aç
+Toca para escribirla. No la compartas	Girmek için dokun. Paylaşma
+La clave no parece válida: solo letras, números, «-» y «_»	Anahtar geçerli görünmüyor: yalnızca harf, rakam, "-" ve "_"
+Cómo conseguir las claves	Anahtarlar nasıl alınır
+HERE y TomTom	HERE ve TomTom
+Claves de HERE y TomTom	HERE ve TomTom anahtarları
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: platform.here.com'da bir uygulama oluştur ve "Traffic API v7" erişimli bir API anahtarı üret.\n\nTomTom: developer.tomtom.com'da panelindeki "My first API key" zaten "Traffic API" için çalışır.\n\nHer anahtarı buraya gir. Yalnızca bu cihazda saklanır, asla tamamı gösterilmez ve yalnızca kendi hizmetine gönderilir. Veriler "© HERE" veya "© TomTom" ile gösterilir.
+%d avisos	%d uyarı
+Clave no válida o sin permiso para el tráfico	Geçersiz anahtar veya trafik erişimi yok
+Límite de consultas alcanzado	İstek sınırına ulaşıldı
+Tramo	Kesim
+Hielo	Buzlanma
+Viento fuerte	Kuvvetli rüzgâr
+Inundación	Sel
+Mal tiempo	Kötü hava
+Evento	Etkinlik
+Transporte público	Toplu taşıma
+Tráfico	Trafik
+Francia	Fransa
+España	İspanya
+Países Bajos	Hollanda
+Finlandia	Finlandiya
+Bélgica (Flandes)	Belçika (Flandre)
+Tráfico de fuentes públicas (datos abiertos)	Açık kaynaklardan trafik (açık veri)
+Accidentes, atascos, obras y cierres	Kazalar, sıkışıklıklar, çalışmalar ve kapanışlar
+Se descarga solo estando en ese país	Yalnızca o ülkedeyken indirilir
+Sobre estas fuentes	Bu kaynaklar hakkında
+Licencias y qué se envía	Lisanslar ve gönderilenler
+Tráfico de fuentes públicas	Açık kaynaklardan trafik
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Her ülkenin yayınladığı açık veriler, anahtar veya hesap gerekmez:\n\n• Hollanda: NDW (CC0)\n• Belçika (Flandre): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Fransa: Bison Futé, imtiyazsız ulusal ağ (Licence Ouverte)\n• İspanya: DGT (CC BY)\n• Finlandiya: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nYalnızca bulunduğun ülkenin kaynağı, en fazla 10 dakikada bir indirilir; konumun gönderilmez. Metinler ülkenin dilindedir. Veriler yalnızca cihazın belleğinde kalır ve kaynağıyla gösterilir.
+Texto original (francés):	Orijinal metin (Fransızca):
+Texto original (español):	Orijinal metin (İspanyolca):
+Texto original (finés):	Orijinal metin (Fince):
+Texto original (neerlandés):	Orijinal metin (Felemenkçe):
+Permitir ubicación	Konuma izin ver
+Gasolineras	Benzin istasyonları
+Capas	Katmanlar
+EvOS necesita la ubicación	EvOS'un konumuna ihtiyacı var
+Toca «Permitir ubicación» y acepta en el teléfono.	"Konuma izin ver"e dokun ve telefonda onayla.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Telefonda EvOS Auto'yu aç ve konuma izin ver.
+Mapa y tráfico en la pantalla del carro	Araç ekranında harita ve trafik
+No hay una app de navegación para abrir el destino	Hedefi açacak navigasyon uygulaması yok
+Avisos de tráfico	Trafik uyarıları
+No hay avisos cerca	Yakında uyarı yok
+Enciende una fuente de tráfico en «Capas»	"Katmanlar"da bir trafik kaynağını aç
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	Fiyatları görmek için Tankerkönig anahtarını telefondaki EvOS Auto'ya gir (Ayarlar → Harita). Tankerkönig'de Almanya fiyatları var.
+La más barata	En ucuz
+El escáner no está conectado.	Tarayıcı bağlı değil.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Tarayıcıyı telefondaki EvOS Auto'da seç ve bağla.
+Códigos de error	Arıza kodları
+Testigo de avería encendido	Motor ışığı yanıyor
+Leyendo los datos del carro…	Araç verileri okunuyor…
+Capas de tráfico	Trafik katmanları
+No se pudo abrir EvOS completo: se muestra el mapa	Tam EvOS açılamadı: harita gösteriliyor
+Atrás	Geri
+Solo el mapa	Yalnızca harita
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	Tam EvOS için telefondaki EvOS Auto'ya "Diğer uygulamaların üzerinde göster" izni ver
+EvOS completo en Android Auto	Android Auto'da tam EvOS
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	Telefon kilitliyken veya cebindeyken tam EvOS'u araç ekranında açmak için Android, EvOS Auto'nun "Diğer uygulamaların üzerinde gösterme" iznine sahip olmasını ister. Telefonda hiçbir şey gösterilmez: yalnızca EvOS'u araçta açmak için kullanılır. Bu olmadan Android Auto haritayı listelerle gösterir.
+Permitir	İzin ver
+En uso por {}	Kullanan: {}
+Elige tu escáner en Ajustes	Tarayıcını Ayarlar'da seç
+Datos en vivo del escáner OBD	OBD tarayıcısından canlı veriler
+Permítelo en EvOS Auto en el teléfono	Telefondaki EvOS Auto'da izin ver
+Esto se hace en EvOS Auto en el teléfono	Bu telefondaki EvOS Auto'da yapılır
+Escribe el número	Sayıyı yaz
+Escribe aquí	Buraya yaz
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	Dururken yazabilirsin; sürerken Android Auto klavyeyi kilitler
+Últimos viajes	Son yolculuklar
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	Henüz yok: bir yolculuk 30 dk durduktan sonra veya yenisini başlatınca biter.
+Nuevo viaje	Yeni yolculuk
+Exportar	Dışa aktar
+Estacionado	Park edildi
+Toca para verlo en el mapa	Haritada görmek için dokun
+hace %d min	%d dk önce
+hace %d h	%d sa önce
+Guardado en el teléfono:	Telefona kaydedildi:
+Exportar viajes	Yolculukları dışa aktar
+No se pudo exportar	Dışa aktarılamadı
+Límite de velocidad de la calle	Yolun hız sınırı
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	OpenStreetMap'ten, navigasyon olmadan da. Yolda yoksa hiçbir şey gösterilmez
+Tono al pasar el límite	Sınır aşılınca ses
+Uno corto, al pasarlo por más de 5 km/h	Kısa bir tane, 5 km/s'ten fazla aşınca
+Historial de códigos	Kod geçmişi
+Batería: bien	Akü: iyi
+Batería: revisar	Akü: kontrol et
+Batería: débil	Akü: zayıf
+reposo	beklemede
+arranque	çalıştırmada
+carga	şarj
+Ajustes comunes	Ortak ayarlar
+Copiar los ajustes de %s	Ayarları %s uygulamasından kopyala
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Tarayıcı, tema, bakımlar, kilometre ve anahtarlar: bu telefondaki diğer uygulamada ayarladıkların
+Copiar de %s al conectar	Bağlanınca %s uygulamasından kopyala
+Cada vez que empieza Android Auto, sin preguntar	Android Auto her başladığında, sormadan
+No se pudo leer la configuración de %s	%s ayarları okunamadı
+Enviar	Gönder
+Enviar diagnóstico	Teşhisi gönder
+Viñeta de autopista	Otoyol vinyeti
+Botiquín y extintor	İlk yardım çantası ve yangın söndürücü
+Acelerador comandado (%)	Komut edilen gaz kelebeği (%)
+Arranques desde que se borraron los códigos	Kodlar silindiğinden beri ısınmalar
+Avance de inyección (°)	Enjeksiyon avansı (°)
+Avance del encendido (°)	Ateşleme avansı (°)
+Batería híbrida (%)	Hibrit batarya (%)
+Carga absoluta (%)	Mutlak yük (%)
+Carga del motor (%)	Motor yükü (%)
+Consumo de combustible (L/h)	Yakıt tüketimi (L/sa)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	İkincil O2 sondası kısa düzeltme, sıra 1 (%)
+Corrección corta de mezcla, banco 1 (%)	Karışım kısa düzeltme, sıra 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Karışım kısa düzeltme, sıra 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	İkincil O2 sondası uzun düzeltme, sıra 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Karışım uzun düzeltme, sıra 1 (%)
+Corrección larga de mezcla, banco 2 (%)	Karışım uzun düzeltme, sıra 2 (%)
+Distancia con la luz del motor encendida (km)	Motor ışığı yanarken mesafe (km)
+Distancia desde que se borraron los códigos (km)	Kodlar silindiğinden beri mesafe (km)
+EGR comandada (%)	Komut edilen EGR (%)
+Estado de la luz del motor y monitores	Motor ışığı ve monitör durumu
+Estado de los monitores en este ciclo	Bu döngüde monitör durumu
+Estado del sistema de combustible	Yakıt sistemi durumu
+Flujo de aire MAF (g/s)	MAF hava akışı (g/s)
+JOBD (Japón)	JOBD (Japonya)
+Nivel de combustible (%)	Yakıt seviyesi (%)
+Norma OBD del vehículo	Aracın OBD standardı
+OBD-II (California)	OBD-II (Kaliforniya)
+Odómetro (km)	Kilometre sayacı (km)
+Porcentaje de etanol (%)	Etanol oranı (%)
+Posición absoluta del acelerador B (%)	Mutlak gaz kelebeği konumu B (%)
+Posición del acelerador (%)	Gaz kelebeği konumu (%)
+Posición del pedal D (%)	Gaz pedalı D (%)
+Posición del pedal E (%)	Gaz pedalı E (%)
+Posición relativa del acelerador (%)	Göreli gaz kelebeği konumu (%)
+Posición relativa del pedal (%)	Göreli pedal konumu (%)
+Presión barométrica (kPa)	Barometrik basınç (kPa)
+Presión de combustible (kPa)	Yakıt basıncı (kPa)
+Presión de vapor EVAP (Pa)	EVAP buhar basıncı (Pa)
+Presión del múltiple de admisión MAP (kPa)	Emme manifoldu basıncı MAP (kPa)
+Presión del riel de combustible (kPa)	Rail basıncı (kPa)
+Purga EVAP comandada (%)	Komut edilen EVAP tahliyesi (%)
+Relación aire/combustible comandada	Komut edilen hava/yakıt oranı
+Sensor de oxígeno 1 (banco 1)	Oksijen sensörü 1 (sıra 1)
+Sensor de oxígeno 2 (banco 1)	Oksijen sensörü 2 (sıra 1)
+Sensor de oxígeno 3	Oksijen sensörü 3
+Sensor de oxígeno 4	Oksijen sensörü 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Geniş bant oksijen sensörü 1 (akım)
+Sensor de oxígeno de banda ancha 1	Geniş bant oksijen sensörü 1
+Sensores de oxígeno presentes	Mevcut oksijen sensörleri
+Temperatura del aceite del motor (°C)	Motor yağı sıcaklığı (°C)
+Temperatura del aire de admisión (°C)	Emme havası sıcaklığı (°C)
+Temperatura del catalizador, banco 1 (°C)	Katalizör sıcaklığı, sıra 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Katalizör sıcaklığı, sıra 1 sensör 2 (°C)
+Temperatura del refrigerante (°C)	Soğutma sıvısı sıcaklığı (°C)
+Temperatura exterior (°C)	Dış sıcaklık (°C)
+Tiempo con la luz del motor encendida (min)	Motor ışığı yanarken süre (dk)
+Tiempo desde el arranque (s)	Motor çalıştırıldığından beri süre (sn)
+Tiempo desde que se borraron los códigos (min)	Kodlar silindiğinden beri süre (dk)
+Tipo de combustible	Yakıt türü
+Torque de referencia (Nm)	Referans tork (Nm)
+Torque pedido (%)	İstenen tork (%)
+Torque real (%)	Gerçek tork (%)
+Velocidad (km/h)	Hız (km/s)
+Voltaje del computador (V)	Kontrol ünitesi voltajı (V)
+lazo abierto (carga o freno motor)	açık döngü (yük veya motor freni)
+lazo abierto (motor frío)	açık döngü (soğuk motor)
+lazo abierto por falla	arıza nedeniyle açık döngü
+lazo cerrado (normal)	kapalı döngü (normal)
+lazo cerrado con falla de sensor	sensör arızalı kapalı döngü
+luz apagada	ışık sönük
+luz encendida	ışık yanıyor
+EOBD (Europa)	EOBD (Avrupa)
+EOBD y OBD-II	EOBD ve OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD ve OBD-II

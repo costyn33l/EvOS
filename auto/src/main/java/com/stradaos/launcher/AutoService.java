@@ -54,7 +54,10 @@ public final class AutoService extends CarAppService {
             getLifecycle().addObserver(new DefaultLifecycleObserver() {
                 @Override public void onStart(@NonNull LifecycleOwner o) { AutoFgs.start(c); }
                 @Override public void onStop(@NonNull LifecycleOwner o) { AutoFgs.stop(c); }
-                @Override public void onDestroy(@NonNull LifecycleOwner o) { ObdShare.setPrio(c, 0); }
+                @Override public void onDestroy(@NonNull LifecycleOwner o) {
+                    ObdShare.setPrio(c, 0);
+                    Parking.saveNow(c);          // se terminó Android Auto: el auto quedó aquí
+                }
             });
             return new AutoMap(getCarContext());
         }

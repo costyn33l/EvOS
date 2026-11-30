@@ -1934,3 +1934,518 @@ Posición del carro	Position des Autos
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Unten: beim Navigieren mehr Straße voraus sehen (mit der Karte in Fahrtrichtung)
 Centro	Mitte
 Abajo	Unten
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Matter Architektenstein: feine Körnung, Raster und Passermarken in den Ecken, riesige dünne Ziffern und ein Zeigerlineal. Mit heller Version.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidian und Lava: dunkles Glas mit glühenden Kanten, Lavaschein unten und aufsteigende Glut, Schaltblitze und ein Renn-Drehzahlmesser. Immer dunkel.
+Parámetros del motor	Motorparameter
+Mantén presionado para ponerlo en la pantalla de inicio	Lange drücken, um es auf den Startbildschirm zu legen
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	Einen Wert lange drücken, um ihn auf den Startbildschirm zu legen · nach rechts wischen, um zurückzugehen
+Ya está en la pantalla de inicio	Ist bereits auf dem Startbildschirm
+¿En lugar de cuál?	Anstelle von welchem?
+En la pantalla de inicio:	Auf dem Startbildschirm:
+Datos en la tarjeta del vehículo	Werte auf der Fahrzeugkarte
+Temas EvOS	EvOS-Designs
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	Der gewohnte Startbildschirm mit der Akzentfarbe deiner Wahl. Mit heller Version.
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Milchglas-Karten auf dunklem Hintergrund, mintgrüne Akzente und eine große Geschwindigkeitsanzeige mit Energiebalken. Mit heller Version.
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Elektroauto-Anzeige mit drei Bögen: Geschwindigkeit, Drehzahl und Kühlmittel, in Pink, Violett und Cyan. Mit heller Version.
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Neonkanten in der Akzentfarbe deiner Wahl, eine seitliche App-Leiste und das Auto mit eingeschalteten Scheinwerfern über einem Lichtraster. Immer dunkel.
+Opciones del tema	Design-Optionen
+Música Bluetooth en la pantalla	Bluetooth-Musik auf dem Bildschirm
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	Wenn du es ausschaltest, nehmen Karte, Android Auto und CarPlay den ganzen Platz ein
+Datos del escáner en la tarjeta del vehículo	Scannerwerte auf der Fahrzeugkarte
+Los demás se ven al tocar o deslizar la tarjeta	Die übrigen erscheinen, wenn du auf die Karte tippst oder wischst
+Elegir los datos	Werte auswählen
+Todos los datos del escáner en vivo	Alle Scannerwerte, live
+Showroom	Showroom
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	Wie ein Autohaus: Seitenmenü mit Karte, Musik, Fahrzeug, Apps und Einstellungen, das Auto auf einem Rasterboden und die Tastenkonsole darunter. Wähle Modell und Farbe des Autos. Immer dunkel.
+Inicio	Start
+Presentación	Übersicht
+Instrumentos	Instrumente
+Parámetros	Parameter
+Viaje	Fahrt
+Modelo del carro	Fahrzeugmodell
+Modelo mostrado	Angezeigtes Modell
+Tu foto	Dein Foto
+Hatchback	Schrägheck
+Sedán	Limousine
+Familiar	Kombi
+Coupé	Coupé
+Monovolumen	Van
+Violeta	Violett
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	Von EvOS gezeichnet, keine Fotos einer Marke. Das Auto ändert sich auf Start und in Fahrzeug.
+Velocidad · GPS	Geschwindigkeit · GPS
+Velocidad · OBD	Geschwindigkeit · OBD
+Anterior	Zurück
+Temperaturas	Temperaturen
+Aire y electricidad	Luft und Elektrik
+Esperando datos del escáner…	Warte auf Scannerdaten…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	Einen Wert lange drücken, um ihn auf Start zu legen (★). Tippen zeigt sein Diagramm.
+Conecta el escáner OBD-II	OBD-II-Scanner verbinden
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	Verbinde den OBD-II-Scanner, um Drehzahl und Motordaten zu sehen.
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	Nur Lesen: EvOS liest Motordaten und schreibt nie in das Steuergerät.
+Escáner sin conexión	Scanner nicht verbunden
+Luz del motor apagada	Motorkontrollleuchte aus
+1 código de falla	1 Fehlercode
+{} códigos de falla	{} Fehlercodes
+El auto no los informa	Das Auto meldet sie nicht
+Se leen al conectar	Wird beim Verbinden gelesen
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	Tippe auf einen Code, um zu sehen, was er bedeutet, die KI zu fragen und die Daten vom Zeitpunkt des Fehlers zu sehen.
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	Noch keine Wartung. Füge Ölwechsel, Filter, Bremsen, Versicherung, Hauptuntersuchung… hinzu
+Agregar	Hinzufügen
+Distancia	Strecke
+Tiempo en marcha	Fahrzeit
+Velocidad media	Durchschnittsgeschwindigkeit
+Consumo medio	Durchschnittsverbrauch
+Combustible usado	Verbrauchter Kraftstoff
+Altitud	Höhe
+Velocidad en el viaje	Geschwindigkeit während der Fahrt
+Reiniciar	Zurücksetzen
+Desde	Seit
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	Gemessen, solange EvOS auf dem Bildschirm ist, mit GPS oder dem Scanner. Der Verbrauch kommt vom Scanner.
+del tablero (OBD)	vom Armaturenbrett (OBD)
+estimado con GPS	mit GPS geschätzt
+Telemetría	Telemetrie
+Del tema	Vom Design
+Cuadro en el inicio	Anzeige auf dem Startbildschirm
+Cuadro en Instrumentos	Anzeige auf der Seite Instrumente
+Capacidad del tanque	Tankinhalt
+Capacidad del tanque (litros)	Tankinhalt (Liter)
+Sin indicar: el cuadro muestra el % y no la autonomía	Nicht festgelegt: die Anzeige zeigt % und keine Reichweite
+Revoluciones	Drehzahl
+Carga	Last
+Admisión	Ansaugung
+Autonomía	Reichweite
+Hora	Zeit
+afuera	außen
+últimos 60 s	letzte 60 s
+Tanque	Tank
+medio	Durchschnitt
+autonomía	Reichweite
+archivo	Datei
+Presión diferencial del DPF	DPF-Differenzdruck
+Temperatura antes del DPF	DPF-Eingangstemperatur
+Temperatura después del DPF	DPF-Ausgangstemperatur
+Necesidad de regenerar el DPF	DPF-Regenerationsbedarf
+Hollín calculado	Ruß (berechnet)
+Hollín medido	Ruß (gemessen)
+Ceniza en el DPF	DPF-Asche
+Desde la última regeneración	Seit der letzten Regeneration
+Tiempo desde la regeneración	Zeit seit der Regeneration
+Temperatura del turbo	Turbotemperatur
+Filtro de partículas	Partikelfilter
+Filtro de partículas (DPF)	Partikelfilter (DPF)
+Regeneración en curso	Regeneration läuft
+El auto no entrega el VIN	Das Auto meldet seine FIN nicht
+DPF: sí (datos del motor VAG)	DPF: ja (VAG-Motordaten)
+DPF: sí	DPF: ja
+DPF: el auto no lo informa	DPF: vom Auto nicht gemeldet
+Metanol	Methanol
+Etanol	Ethanol
+Diésel	Diesel
+GLP	Autogas (LPG)
+GNC	Erdgas (CNG)
+Eléctrico	Elektrisch
+Bicombustible (gasolina)	Bivalent (Benzin)
+Híbrido (gasolina)	Hybrid (Benzin)
+Híbrido (etanol)	Hybrid (Ethanol)
+Híbrido (diésel)	Hybrid (Diesel)
+Híbrido eléctrico	Elektrohybrid
+Presión de combustible	Kraftstoffdruck
+Presión del riel de inyección	Raildruck
+Presión absoluta del riel	Absoluter Raildruck
+Etanol en el combustible	Ethanol im Kraftstoff
+Pedal del acelerador	Gaspedal
+Batería del híbrido	Hybridbatterie
+Avance de la inyección	Einspritzzeitpunkt
+Par pedido	Angefordertes Drehmoment
+Par real	Tatsächliches Drehmoment
+Par del motor	Motordrehmoment
+Potencia	Leistung
+Presión del turbo	Ladedruck
+Aviso de tráfico	Verkehrswarnung
+Salida o entrada cerrada	Aus- oder Einfahrt gesperrt
+Obras	Baustelle
+Cargador eléctrico	E-Ladesäule
+Área de descanso	Rastplatz
+Gasolinera	Tankstelle
+Estacionamiento	Parkhaus
+Conductor en sentido contrario	Falschfahrer
+Tráfico lento	Stockender Verkehr
+Atasco	Stau
+Vehículo averiado	Pannenfahrzeug
+Objetos en la vía	Gegenstände auf der Fahrbahn
+Personas en la vía	Personen auf der Fahrbahn
+Animales en la vía	Tiere auf der Fahrbahn
+Vía resbaladiza	Glätte
+Visibilidad reducida	Eingeschränkte Sicht
+Daños en un puente	Brückenschaden
+Daños en la calzada	Fahrbahnschaden
+Peligro	Gefahr
+%s en %s km	%s in %s km
+Sentido	Richtung
+Velocidad media: %d km/h	Durchschnittsgeschwindigkeit: %d km/h
+Retraso: %d min	Verzögerung: %d min
+La vía está cerrada	Die Straße ist gesperrt
+Hasta	Bis
+Largo	Länge
+Ancho máximo	Maximale Breite
+Puntos de carga: %s	Ladepunkte: %s
+Operador	Betreiber
+Lugares para autos: %s	Pkw-Stellplätze: %s
+Lugares para camiones: %s	Lkw-Stellplätze: %s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	Preise: Tankerkönig (MTS-K), CC BY 4.0
+Libres: %d de %d	Frei: %d von %d
+A %s km de ti	%s km entfernt
+Texto original (alemán), Autobahn GmbH:	Originaltext (Deutsch), Autobahn GmbH:
+Gasolina E10	Super E10
+Gasolina E5	Super E5
+Lluvia helada	Gefrierender Regen
+Helada fuerte	Strenger Frost
+Helada	Frost
+Nieve con viento	Schneeverwehungen
+Nevada	Schneefall
+Vientos huracanados	Orkanböen
+Tormenta de viento	Sturm
+Ráfagas de viento	Windböen
+Tormenta eléctrica	Gewitter
+Granizo	Hagel
+Lluvia intensa	Starkregen
+Deshielo	Tauwetter
+Calor	Hitze
+nivel %d	Stufe %d
+Tráfico de Alemania	Verkehr Deutschland
+En Alemania	In Deutschland
+Fuera de Alemania	Außerhalb Deutschlands
+Autopistas	Autobahnen
+Marcas en el mapa	Markierungen auf der Karte
+Actualizado	Aktualisiert
+Tráfico en Alemania	Verkehr in Deutschland
+Información de tráfico en Alemania	Verkehrsinformationen in Deutschland
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	Öffentliche Daten von Autobahn GmbH und InfraNode, kein Schlüssel nötig. Nur abgefragt, während du in Deutschland bist
+Avisos: atascos, accidentes, peligros	Warnungen: Staus, Unfälle, Gefahren
+En las autopistas cercanas y en las de tu ruta	Auf Autobahnen in der Nähe und auf deiner Route
+Cierres de vías y de salidas	Straßen- und Ausfahrtsperrungen
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	Gesperrte Abschnitte in Rot; gesperrte Aus- und Einfahrten beim Näherkommen
+Obras en autopistas	Autobahnbaustellen
+Con el tramo afectado, las fechas y el ancho máximo	Mit betroffenem Abschnitt, Daten und maximaler Breite
+Cargadores en autopistas	E-Ladesäulen an Autobahnen
+Puntos de carga, potencia y operador	Ladepunkte, Leistung und Betreiber
+Áreas de descanso	Rastplätze
+Lugares para autos y camiones, servicios	Pkw- und Lkw-Stellplätze
+Precios de combustible	Kraftstoffpreise
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	Geöffnete Tankstellen in der nahen Stadt (Tankerkönig): die günstigste in Grün
+Estacionamientos con lugares libres	Parkhäuser mit freien Plätzen
+Ocupación en vivo en las ciudades que la publican	Live-Belegung in Städten, die sie veröffentlichen
+Avisos meteorológicos (DWD)	Wetterwarnungen (DWD)
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	Frost, Nebel, Sturm… für die nahe Stadt, unten links auf der Karte
+Avisar de lo que viene por delante	Vor dem warnen, was vor dir liegt
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	Ein Hinweis auf der Karte, wenn du dich einem Stau, Unfall oder einer Sperrung näherst
+Combustible de los precios	Kraftstoff für Preise
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	Automatisch: der, den das Auto über OBD meldet (Diesel oder Super E5)
+E5	E5
+E10	E10
+Distancia del aviso	Warnabstand
+Se avisa una sola vez por cada suceso	Jedes Ereignis wird nur einmal angesagt
+2 km	2 km
+3 km	3 km
+5 km	5 km
+Aviso hablado	Gesprochene Warnung
+Lo dice con la voz de navegación	Nutzt die Navigationsstimme
+Actualizar los avisos cada	Warnungen aktualisieren alle
+Las obras cada 30 min; cargadores y descansos cada 6 h	Baustellen alle 30 min; Ladesäulen und Rastplätze alle 6 h
+5 min	5 min
+10 min	10 min
+15 min	15 min
+Autopistas y ciudad que se están mirando	Geprüfte Autobahnen und Stadt
+Cerrado para camiones	Für Lkw gesperrt
+Hacia	Richtung
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41,6 kBaud (Ford)
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10,4 kBaud (GM)
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · K-Leitung, 5 Baud
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · langsame Initialisierung
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · schnelle Initialisierung
+Buscar escáneres Bluetooth LE (BLE)	Nach Bluetooth-LE-Scannern (BLE) suchen
+Buscando escáneres Bluetooth LE…	Suche nach Bluetooth-LE-Scannern…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	BLE-Scanner werden nicht in den Geräteeinstellungen gekoppelt: Sie erscheinen hier bei eingeschalteter Zündung.
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	Bluetooth-LE-Scanner brauchen Android 4.3 oder neuer
+No se pudo buscar equipos Bluetooth LE	Bluetooth-LE-Geräte konnten nicht gesucht werden
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	Die Spannung am Stecker ist zu niedrig: prüfe die Batterie oder die Zündung
+El escáner Bluetooth LE se desconectó	Der Bluetooth-LE-Scanner hat die Verbindung getrennt
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	Dieses Bluetooth-LE-Gerät sieht nicht wie ein OBD-Scanner aus (keine serielle Schnittstelle)
+No se pudo escuchar al escáner Bluetooth LE	Der Bluetooth-LE-Scanner konnte nicht abgehört werden
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	Der Bluetooth-LE-Scanner antwortet nicht: ist er eingesteckt und in der Nähe?
+No se pudo conectar con el escáner Bluetooth LE	Keine Verbindung zum Bluetooth-LE-Scanner
+No se pudo escribir al escáner Bluetooth LE	Konnte nicht auf den Bluetooth-LE-Scanner schreiben
+Otras señales estándar (SAE J1979)	Weitere Standardsignale (SAE J1979)
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	Formeln: OBDb (github.com/OBDb), CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	Gib deinen Tankerkönig-Schlüssel in Einstellungen › Karte ein
+Tankerkönig rechazó la clave	Tankerkönig hat den Schlüssel abgelehnt
+Tankerkönig permite una consulta por minuto: espera un momento	Tankerkönig erlaubt eine Anfrage pro Minute: warte einen Moment
+No hay gasolineras a %d km	Keine Tankstellen im Umkreis von %d km
+No se pudieron traer los precios	Die Preise konnten nicht abgerufen werden
+Tráfico: Die Autobahn GmbH des Bundes	Verkehr: Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	Preise: Tankerkönig.de, CC BY 4.0, MTS-K
+no lo vende o sin precio	nicht verkauft oder kein Preis
+Cerrada ahora	Jetzt geschlossen
+Precios de las	Preise von
+Fuente	Quelle
+En tu ruta, a %s km	Auf deiner Route, in %s km
+Texto original (alemán), Die Autobahn GmbH des Bundes:	Originaltext (Deutsch), Die Autobahn GmbH des Bundes:
+cerrada	geschlossen
+En tu ruta	Auf deiner Route
+Buscando precios…	Preise werden gesucht…
+%d gasolineras · %s	%d Tankstellen · %s
+Esperando el GPS…	Warte auf GPS…
+Precios de combustible (Tankerkönig)	Kraftstoffpreise (Tankerkönig)
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	Mit deinem kostenlosen Schlüssel: Ein Knopf auf der Karte findet Tankstellen in der Nähe; die günstigste in Grün
+Clave de Tankerkönig	Tankerkönig-Schlüssel
+Personal y gratuita: no la compartas. Toca para escribirla	Persönlich und kostenlos: nicht weitergeben. Zum Eingeben tippen
+Sin clave	Kein Schlüssel
+No es válida	Ungültig
+Clave de Tankerkönig (API key)	Tankerkönig-Schlüssel (API-Key)
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	Der Schlüssel sieht so aus: 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	So bekommst du den Schlüssel
+Reglas de uso de Tankerkönig	Nutzungsregeln von Tankerkönig
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	Registriere dich kostenlos auf onboarding.tankerkoenig.de mit deiner E-Mail und du bekommst einen persönlichen Schlüssel. Gib ihn hier ein; veröffentliche oder teile ihn nicht.\n\nEvOS nutzt ihn, wie es die Regeln von Tankerkönig verlangen: Preise werden nur abgefragt, wenn du auf den Zapfsäulen-Knopf auf der Karte tippst, höchstens einmal pro Minute, alle Tankstellen im Umkreis werden ungefiltert angezeigt, mit sichtbarer Quelle (Tankerkönig.de, CC BY 4.0, Daten der MTS-K). Preise werden weder gespeichert noch an jemanden gesendet. Tankerkönig garantiert nicht, dass die Preise aktuell sind.
+Radio de búsqueda	Suchradius
+Tankerkönig permite hasta 25 km	Tankerkönig erlaubt bis zu 25 km
+10 km	10 km
+15 km	15 km
+25 km	25 km
+En las autopistas cercanas y, navegando, en toda la ruta	Auf Autobahnen in der Nähe und beim Navigieren entlang der ganzen Route
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	Ein Hinweis auf der Karte, wenn du dich einem Stau, Unfall oder einer Sperrung näherst; beim Navigieren auch, was auf der Route liegt
+Fuentes y licencias	Quellen und Lizenzen
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH, Tankerkönig, InfraNode, DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	Autobahnverkehr: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, die öffentlichen Daten der App «Autobahn»). Abgefragt werden nur Autobahnen in der Nähe und auf deiner Route, alle paar Minuten.\n\nKraftstoffpreise: Tankerkönig.de, CC BY 4.0, Daten der Markttransparenzstelle für Kraftstoffe (MTS-K), mit deinem persönlichen Schlüssel.\n\nParkhäuser und Wetterwarnungen: InfraNode (infranode.dev), mit der Quelle jedes Eintrags (zum Beispiel «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nDie Daten werden nur auf diesem Bildschirm gezeigt: Sie werden weder gespeichert noch weitergegeben. Keine der Quellen garantiert Vollständigkeit oder Aktualität: Verkehrszeichen haben Vorrang.
+Encendido	An
+Datos de tu modelo	Daten deines Modells
+Cambiar	Ändern
+Elegir modelo	Modell wählen
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	Daten: OBDb (github.com/OBDb), CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	Laut FIN ist es ein %s: wähle es, um die eigenen Daten des Modells zu lesen (Getriebe, Batterie, Klima…)
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	Wähle Marke und Modell, um die eigenen Daten des Autos zu lesen (Getriebe, Batterie, Klima…), aus OBDb
+Se leen con el auto conectado	Wird gelesen, solange das Auto verbunden ist
+Responden %d · no los tiene %d · por probar %d	Antworten %d · nicht verfügbar %d · zu prüfen %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	%d Befehle werden nicht genutzt (in OBDb unbestätigt, für andere Baujahre oder mit Wechsel der Diagnosesitzung): EvOS liest nur
+según el VIN	aus der FIN
+Escribir el nombre de OBDb (Marca-Modelo)	OBDb-Namen eingeben (Marke-Modell)
+Nombre en OBDb, por ejemplo Volkswagen-Passat	OBDb-Name, zum Beispiel Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	Marke-Modell eingeben, wie auf github.com/OBDb
+No leer datos del modelo	Keine Modelldaten lesen
+Marca del auto (OBDb)	Automarke (OBDb)
+Bajando los datos del modelo…	Modelldaten werden heruntergeladen…
+Listo: %s. Abre «Todos los datos» con el auto conectado	Fertig: %s. Öffne «Alle Daten» mit verbundenem Auto
+Modelo para los datos propios (OBDb)	Modell für eigene Daten (OBDb)
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	Getriebe, Batterie, Klima… aus der offenen Datenbank OBDb (nur Lesen)
+No se pudo bajar el archivo del modelo	Die Modelldatei konnte nicht heruntergeladen werden
+El archivo del modelo no es válido	Die Modelldatei ist ungültig
+Falta bajar el archivo del modelo	Die Modelldatei muss noch heruntergeladen werden
+Otros	Sonstiges
+Climatizador	Klima
+Puertas	Türen
+Neumáticos	Reifen
+Viajes	Fahrten
+Movimiento	Bewegung
+Luces	Licht
+Mandos	Bedienelemente
+Cinturones	Gurte
+Frenos	Bremsen
+Escape	Abgas
+Emisiones	Emissionen
+Dirección	Lenkung
+Suspensión	Fahrwerk
+Electricidad	Elektrik
+Carrocería	Karosserie
+Asistencias	Fahrerassistenz
+Airbags	Airbags
+Refrigeración	Kühlung
+Ventanillas	Fenster
+Multimedia	Infotainment
+Mapa: tráfico y gasolineras	Karte: Verkehr und Tankstellen
+Todos los ajustes del mapa	Alle Karteneinstellungen
+Buscar precios de combustible	Kraftstoffpreise abfragen
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	Nächtlicher Showroom in Eisblau: das Auto auf einer Drehscheibe mit Lichtringen, ein gläsernes Menü und die Geschwindigkeit in einem Bogen. Immer dunkel.
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Cyberpunk-Showroom: eine Stadt bei Nacht mit Neonbrücke und nassem Asphalt, Glaspaneele mit blauen und violetten Kanten. Immer dunkel.
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Renn-Showroom: Kohlefaser, der Randstein der Rennstrecke unter dem Auto, Schaltblitze und Signalgelb. Immer dunkel.
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	Wenn dir EvOS gefällt, gib ihm einen Stern auf GitHub. So finden es mehr Leute.
+Tráfico de HERE y TomTom	Verkehr von HERE und TomTom
+Tráfico de HERE	HERE-Verkehr
+Tráfico de TomTom	TomTom-Verkehr
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	Mit deinem HERE-Schlüssel: Staus, Unfälle, Baustellen und Sperrungen in jedem Land
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	Mit deinem TomTom-Schlüssel: Staus, Unfälle, Baustellen und Sperrungen in jedem Land
+Clave de HERE	HERE-Schlüssel
+Clave de TomTom	TomTom-Schlüssel
+Clave de HERE (API key)	HERE-Schlüssel (API-Key)
+Clave de TomTom (API key)	TomTom-Schlüssel (API-Key)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Du nutzt dein eigenes Konto und deinen Schlüssel. Die Bedingungen von HERE und TomTom erlauben ihre Daten nicht auf in Fahrzeugen eingebauten Bildschirmen ohne Vertrag mit ihnen: prüfe sie und entscheide.\n\nEvOS fragt alle paar Minuten die Ereignisse in deiner Umgebung (etwa 50 km) ab, nur solange die Karte deinen Standort erhält; jede Anfrage zählt für dein Konto. Die Daten bleiben nur im Speicher des Geräts und werden mit ihrer Quelle angezeigt.
+Encender	Einschalten
+Toca para escribirla. No la compartas	Zum Eingeben tippen. Nicht weitergeben
+La clave no parece válida: solo letras, números, «-» y «_»	Der Schlüssel sieht ungültig aus: nur Buchstaben, Ziffern, "-" und "_"
+Cómo conseguir las claves	So bekommst du die Schlüssel
+HERE y TomTom	HERE und TomTom
+Claves de HERE y TomTom	HERE- und TomTom-Schlüssel
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: Erstelle auf platform.here.com eine App und generiere einen API-Key mit Zugriff auf "Traffic API v7".\n\nTomTom: Auf developer.tomtom.com funktioniert in deinem Dashboard der "My first API key" bereits für die "Traffic API".\n\nGib jeden Schlüssel hier ein. Er wird nur auf diesem Gerät gespeichert, nie vollständig angezeigt und nur an seinen eigenen Dienst gesendet. Die Daten werden mit "© HERE" oder "© TomTom" angezeigt.
+%d avisos	%d Meldungen
+Clave no válida o sin permiso para el tráfico	Ungültiger Schlüssel oder kein Verkehrszugriff
+Límite de consultas alcanzado	Anfragelimit erreicht
+Tramo	Abschnitt
+Hielo	Eis
+Viento fuerte	Starker Wind
+Inundación	Überschwemmung
+Mal tiempo	Unwetter
+Evento	Veranstaltung
+Transporte público	Öffentlicher Verkehr
+Tráfico	Verkehr
+Francia	Frankreich
+España	Spanien
+Países Bajos	Niederlande
+Finlandia	Finnland
+Bélgica (Flandes)	Belgien (Flandern)
+Tráfico de fuentes públicas (datos abiertos)	Verkehr aus öffentlichen Quellen (offene Daten)
+Accidentes, atascos, obras y cierres	Unfälle, Staus, Baustellen und Sperrungen
+Se descarga solo estando en ese país	Nur heruntergeladen, während du in diesem Land bist
+Sobre estas fuentes	Über diese Quellen
+Licencias y qué se envía	Lizenzen und was gesendet wird
+Tráfico de fuentes públicas	Verkehr aus öffentlichen Quellen
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Offene Daten, die jedes Land veröffentlicht, ohne Schlüssel oder Konto:\n\n• Niederlande: NDW (CC0)\n• Belgien (Flandern): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Frankreich: Bison Futé, nicht konzessioniertes Nationalstraßennetz (Licence Ouverte)\n• Spanien: DGT (CC BY)\n• Finnland: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nNur die Quelle des Landes, in dem du bist, wird heruntergeladen, höchstens alle 10 Minuten; deine Position wird nicht gesendet. Die Texte kommen in der Landessprache. Die Daten bleiben nur im Speicher des Geräts und werden mit ihrer Quelle angezeigt.
+Texto original (francés):	Originaltext (Französisch):
+Texto original (español):	Originaltext (Spanisch):
+Texto original (finés):	Originaltext (Finnisch):
+Texto original (neerlandés):	Originaltext (Niederländisch):
+Permitir ubicación	Standort erlauben
+Gasolineras	Tankstellen
+Capas	Ebenen
+EvOS necesita la ubicación	EvOS braucht deinen Standort
+Toca «Permitir ubicación» y acepta en el teléfono.	Tippe auf "Standort erlauben" und bestätige auf dem Telefon.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Öffne EvOS Auto auf dem Telefon und erlaube den Standort.
+Mapa y tráfico en la pantalla del carro	Karte und Verkehr auf dem Autobildschirm
+No hay una app de navegación para abrir el destino	Keine Navigations-App zum Öffnen des Ziels
+Avisos de tráfico	Verkehrsmeldungen
+No hay avisos cerca	Keine Meldungen in der Nähe
+Enciende una fuente de tráfico en «Capas»	Schalte unter "Ebenen" eine Verkehrsquelle ein
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	Für Preise gib deinen Tankerkönig-Schlüssel in EvOS Auto auf dem Telefon ein (Einstellungen → Karte). Tankerkönig hat die Preise für Deutschland.
+La más barata	Am günstigsten
+El escáner no está conectado.	Der Scanner ist nicht verbunden.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Wähle und verbinde den Scanner in EvOS Auto auf dem Telefon.
+Códigos de error	Fehlercodes
+Testigo de avería encendido	Motorkontrollleuchte an
+Leyendo los datos del carro…	Fahrzeugdaten werden gelesen…
+Capas de tráfico	Verkehrsebenen
+No se pudo abrir EvOS completo: se muestra el mapa	Volles EvOS konnte nicht geöffnet werden: die Karte wird gezeigt
+Atrás	Zurück
+Solo el mapa	Nur Karte
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	Für volles EvOS erlaube "Über anderen Apps anzeigen" für EvOS Auto auf dem Telefon
+EvOS completo en Android Auto	Volles EvOS in Android Auto
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	Um volles EvOS auf dem Autobildschirm zu öffnen, während das Telefon gesperrt oder in der Tasche ist, verlangt Android, dass EvOS Auto "Über anderen Apps anzeigen" darf. Auf dem Telefon wird nichts angezeigt: es dient nur dazu, EvOS im Auto zu öffnen. Ohne das zeigt Android Auto die Karte mit den Listen.
+Permitir	Erlauben
+En uso por {}	Verwendet von {}
+Elige tu escáner en Ajustes	Wähle deinen Scanner in den Einstellungen
+Datos en vivo del escáner OBD	Live-Daten vom OBD-Scanner
+Permítelo en EvOS Auto en el teléfono	Erlaube es in EvOS Auto auf dem Telefon
+Esto se hace en EvOS Auto en el teléfono	Das geht in EvOS Auto auf dem Telefon
+Escribe el número	Zahl eingeben
+Escribe aquí	Hier eingeben
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	Im Stand kannst du tippen; während der Fahrt sperrt Android Auto die Tastatur
+Últimos viajes	Letzte Fahrten
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	Noch keine: Eine Fahrt endet nach 30 min Stillstand oder wenn du eine neue beginnst.
+Nuevo viaje	Neue Fahrt
+Exportar	Exportieren
+Estacionado	Geparkt
+Toca para verlo en el mapa	Tippen, um es auf der Karte zu sehen
+hace %d min	vor %d min
+hace %d h	vor %d h
+Guardado en el teléfono:	Auf dem Telefon gespeichert:
+Exportar viajes	Fahrten exportieren
+No se pudo exportar	Export fehlgeschlagen
+Límite de velocidad de la calle	Tempolimit der Straße
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	Aus OpenStreetMap, auch ohne Navigation. Hat die Straße keins, wird nichts angezeigt
+Tono al pasar el límite	Ton beim Überschreiten
+Uno corto, al pasarlo por más de 5 km/h	Ein kurzer, bei mehr als 5 km/h darüber
+Historial de códigos	Code-Verlauf
+Batería: bien	Batterie: gut
+Batería: revisar	Batterie: prüfen
+Batería: débil	Batterie: schwach
+reposo	im Ruhezustand
+arranque	beim Anlassen
+carga	Ladung
+Ajustes comunes	Gemeinsame Einstellungen
+Copiar los ajustes de %s	Einstellungen von %s übernehmen
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Scanner, Design, Wartung, Kilometerstand und Schlüssel: was du in der anderen App auf diesem Telefon eingestellt hast
+Copiar de %s al conectar	Beim Verbinden von %s übernehmen
+Cada vez que empieza Android Auto, sin preguntar	Jedes Mal, wenn Android Auto startet, ohne Nachfrage
+No se pudo leer la configuración de %s	Die Einstellungen von %s konnten nicht gelesen werden
+Enviar	Senden
+Enviar diagnóstico	Diagnose senden
+Viñeta de autopista	Autobahnvignette
+Botiquín y extintor	Verbandskasten und Feuerlöscher
+Acelerador comandado (%)	Angesteuerte Drosselklappe (%)
+Arranques desde que se borraron los códigos	Warmläufe seit dem Löschen der Codes
+Avance de inyección (°)	Einspritzzeitpunkt (°)
+Avance del encendido (°)	Zündzeitpunkt (°)
+Batería híbrida (%)	Hybridbatterie (%)
+Carga absoluta (%)	Absolute Last (%)
+Carga del motor (%)	Motorlast (%)
+Consumo de combustible (L/h)	Kraftstoffverbrauch (L/h)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Kurzzeit-Trimm sekundäre O2-Sonde, Bank 1 (%)
+Corrección corta de mezcla, banco 1 (%)	Kurzzeit-Gemischanpassung, Bank 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Kurzzeit-Gemischanpassung, Bank 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Langzeit-Trimm sekundäre O2-Sonde, Bank 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Langzeit-Gemischanpassung, Bank 1 (%)
+Corrección larga de mezcla, banco 2 (%)	Langzeit-Gemischanpassung, Bank 2 (%)
+Distancia con la luz del motor encendida (km)	Strecke mit Motorkontrollleuchte an (km)
+Distancia desde que se borraron los códigos (km)	Strecke seit dem Löschen der Codes (km)
+EGR comandada (%)	Angesteuerte AGR (%)
+Estado de la luz del motor y monitores	Status der Motorkontrollleuchte und Monitore
+Estado de los monitores en este ciclo	Monitorstatus in diesem Fahrzyklus
+Estado del sistema de combustible	Status des Kraftstoffsystems
+Flujo de aire MAF (g/s)	Luftmasse MAF (g/s)
+JOBD (Japón)	JOBD (Japan)
+Nivel de combustible (%)	Tankfüllstand (%)
+Norma OBD del vehículo	OBD-Norm des Fahrzeugs
+OBD-II (California)	OBD-II (Kalifornien)
+Odómetro (km)	Kilometerstand (km)
+Porcentaje de etanol (%)	Ethanolanteil (%)
+Posición absoluta del acelerador B (%)	Absolute Drosselklappenstellung B (%)
+Posición del acelerador (%)	Drosselklappenstellung (%)
+Posición del pedal D (%)	Gaspedal D (%)
+Posición del pedal E (%)	Gaspedal E (%)
+Posición relativa del acelerador (%)	Relative Drosselklappenstellung (%)
+Posición relativa del pedal (%)	Relative Pedalstellung (%)
+Presión barométrica (kPa)	Luftdruck (kPa)
+Presión de combustible (kPa)	Kraftstoffdruck (kPa)
+Presión de vapor EVAP (Pa)	EVAP-Dampfdruck (Pa)
+Presión del múltiple de admisión MAP (kPa)	Saugrohrdruck MAP (kPa)
+Presión del riel de combustible (kPa)	Raildruck (kPa)
+Purga EVAP comandada (%)	Angesteuerte EVAP-Spülung (%)
+Relación aire/combustible comandada	Angesteuertes Luft-Kraftstoff-Verhältnis
+Sensor de oxígeno 1 (banco 1)	Lambdasonde 1 (Bank 1)
+Sensor de oxígeno 2 (banco 1)	Lambdasonde 2 (Bank 1)
+Sensor de oxígeno 3	Lambdasonde 3
+Sensor de oxígeno 4	Lambdasonde 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Breitband-Lambdasonde 1 (Strom)
+Sensor de oxígeno de banda ancha 1	Breitband-Lambdasonde 1
+Sensores de oxígeno presentes	Vorhandene Lambdasonden
+Temperatura del aceite del motor (°C)	Motoröltemperatur (°C)
+Temperatura del aire de admisión (°C)	Ansauglufttemperatur (°C)
+Temperatura del catalizador, banco 1 (°C)	Katalysatortemperatur, Bank 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Katalysatortemperatur, Bank 1 Sensor 2 (°C)
+Temperatura del refrigerante (°C)	Kühlmitteltemperatur (°C)
+Temperatura exterior (°C)	Außentemperatur (°C)
+Tiempo con la luz del motor encendida (min)	Zeit mit Motorkontrollleuchte an (min)
+Tiempo desde el arranque (s)	Zeit seit Motorstart (s)
+Tiempo desde que se borraron los códigos (min)	Zeit seit dem Löschen der Codes (min)
+Tipo de combustible	Kraftstoffart
+Torque de referencia (Nm)	Referenzdrehmoment (Nm)
+Torque pedido (%)	Angefordertes Drehmoment (%)
+Torque real (%)	Tatsächliches Drehmoment (%)
+Velocidad (km/h)	Geschwindigkeit (km/h)
+Voltaje del computador (V)	Steuergerätespannung (V)
+lazo abierto (carga o freno motor)	offener Regelkreis (Last oder Motorbremse)
+lazo abierto (motor frío)	offener Regelkreis (kalter Motor)
+lazo abierto por falla	offener Regelkreis wegen Fehler
+lazo cerrado (normal)	geschlossener Regelkreis (normal)
+lazo cerrado con falla de sensor	geschlossener Regelkreis mit Sensorfehler
+luz apagada	Leuchte aus
+luz encendida	Leuchte an
+EOBD (Europa)	EOBD (Europa)
+EOBD y OBD-II	EOBD und OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD und OBD-II

@@ -1934,3 +1934,518 @@ Posición del carro	Kedudukan kereta
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Bawah: semasa navigasi, lihat lebih banyak jalan di hadapan (dengan peta ikut arah anda)
 Centro	Tengah
 Abajo	Bawah
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Batu matte arkitek: butiran halus, grid dan tanda penjajaran di sudut, angka nipis yang besar dan pembaris berjarum. Ada versi cerah.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidian dan lava: kaca gelap dengan tepi bara, cahaya lava di bawah dan bara yang naik, lampu tukar gear dan takometer lumba. Sentiasa gelap.
+Parámetros del motor	Parameter enjin
+Mantén presionado para ponerlo en la pantalla de inicio	Tekan lama untuk letak di skrin utama
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	Tekan lama satu nilai untuk letak di skrin utama · leret ke kanan untuk kembali
+Ya está en la pantalla de inicio	Sudah ada di skrin utama
+¿En lugar de cuál?	Menggantikan yang mana?
+En la pantalla de inicio:	Di skrin utama:
+Datos en la tarjeta del vehículo	Nilai pada kad kenderaan
+Temas EvOS	Tema EvOS
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	Skrin utama biasa, dengan warna aksen pilihan anda. Ada versi cerah.
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Kad kaca kabur pada latar gelap, aksen pudina dan bacaan laju besar dengan bar tenaga. Ada versi cerah.
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Dail kereta elektrik dengan tiga lengkok: laju, RPM dan penyejuk, dalam merah jambu, ungu dan sian. Ada versi cerah.
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Tepi neon dalam warna aksen pilihan anda, bar aplikasi sisi dan kereta dengan lampu hadapan menyala di atas grid cahaya. Sentiasa gelap.
+Opciones del tema	Pilihan tema
+Música Bluetooth en la pantalla	Muzik Bluetooth pada skrin
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	Jika dimatikan, peta, Android Auto dan CarPlay mengambil seluruh ruang
+Datos del escáner en la tarjeta del vehículo	Nilai pengimbas pada kad kenderaan
+Los demás se ven al tocar o deslizar la tarjeta	Selebihnya muncul apabila anda ketik atau leret kad
+Elegir los datos	Pilih nilai
+Todos los datos del escáner en vivo	Semua nilai pengimbas, secara langsung
+Showroom	Showroom
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	Seperti bilik pameran kereta: menu sisi dengan Peta, Muzik, Kenderaan, Aplikasi dan Tetapan, kereta di atas lantai grid dan konsol butang di bawah. Pilih model dan warna kereta. Sentiasa gelap.
+Inicio	Utama
+Presentación	Gambaran
+Instrumentos	Tolok
+Parámetros	Parameter
+Viaje	Perjalanan
+Modelo del carro	Model kereta
+Modelo mostrado	Model dipaparkan
+Tu foto	Foto anda
+Hatchback	Hatchback
+Sedán	Sedan
+Familiar	Estet
+Coupé	Coupé
+Monovolumen	MPV
+Violeta	Ungu
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	Dilukis oleh EvOS, bukan foto mana-mana jenama. Kereta berubah di Utama dan dalam Kenderaan.
+Velocidad · GPS	Laju · GPS
+Velocidad · OBD	Laju · OBD
+Anterior	Sebelumnya
+Temperaturas	Suhu
+Aire y electricidad	Udara dan elektrik
+Esperando datos del escáner…	Menunggu data pengimbas…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	Tekan lama satu nilai untuk letak di Utama (★). Ketik untuk lihat cartanya.
+Conecta el escáner OBD-II	Sambungkan pengimbas OBD-II
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	Sambungkan pengimbas OBD-II untuk melihat RPM dan data enjin.
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	Baca sahaja: EvOS membaca data enjin dan tidak pernah menulis ke komputer kereta.
+Escáner sin conexión	Pengimbas tidak bersambung
+Luz del motor apagada	Lampu enjin padam
+1 código de falla	1 kod kerosakan
+{} códigos de falla	{} kod kerosakan
+El auto no los informa	Kereta tidak melaporkannya
+Se leen al conectar	Dibaca semasa menyambung
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	Ketik satu kod untuk lihat maksudnya, tanya AI dan lihat data ketika ia berlaku.
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	Belum ada penyelenggaraan. Tambah tukar minyak, penapis, brek, insurans, pemeriksaan…
+Agregar	Tambah
+Distancia	Jarak
+Tiempo en marcha	Masa memandu
+Velocidad media	Purata laju
+Consumo medio	Purata penggunaan
+Combustible usado	Bahan api digunakan
+Altitud	Ketinggian
+Velocidad en el viaje	Laju sepanjang perjalanan
+Reiniciar	Set semula
+Desde	Sejak
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	Diukur semasa EvOS di skrin, dengan GPS atau pengimbas. Penggunaan datang daripada pengimbas.
+del tablero (OBD)	dari papan pemuka (OBD)
+estimado con GPS	anggaran dengan GPS
+Telemetría	Telemetri
+Del tema	Milik tema
+Cuadro en el inicio	Tolok di skrin utama
+Cuadro en Instrumentos	Tolok di halaman Tolok
+Capacidad del tanque	Kapasiti tangki
+Capacidad del tanque (litros)	Kapasiti tangki (liter)
+Sin indicar: el cuadro muestra el % y no la autonomía	Tidak ditetapkan: tolok menunjukkan % dan tiada jarak
+Revoluciones	RPM
+Carga	Beban
+Admisión	Masukan
+Autonomía	Jarak boleh tempuh
+Hora	Masa
+afuera	luar
+últimos 60 s	60 s terakhir
+Tanque	Tangki
+medio	purata
+autonomía	jarak boleh tempuh
+archivo	fail
+Presión diferencial del DPF	Tekanan pembeza DPF
+Temperatura antes del DPF	Suhu masuk DPF
+Temperatura después del DPF	Suhu keluar DPF
+Necesidad de regenerar el DPF	Permintaan penjanaan semula DPF
+Hollín calculado	Jelaga (dikira)
+Hollín medido	Jelaga (diukur)
+Ceniza en el DPF	Abu DPF
+Desde la última regeneración	Sejak penjanaan semula terakhir
+Tiempo desde la regeneración	Masa sejak penjanaan semula
+Temperatura del turbo	Suhu turbo
+Filtro de partículas	Penapis zarah
+Filtro de partículas (DPF)	Penapis zarah (DPF)
+Regeneración en curso	Penjanaan semula sedang berjalan
+El auto no entrega el VIN	Kereta tidak melaporkan VIN
+DPF: sí (datos del motor VAG)	DPF: ya (data enjin VAG)
+DPF: sí	DPF: ya
+DPF: el auto no lo informa	DPF: tidak dilaporkan oleh kereta
+Metanol	Metanol
+Etanol	Etanol
+Diésel	Diesel
+GLP	LPG
+GNC	CNG
+Eléctrico	Elektrik
+Bicombustible (gasolina)	Dwi-bahan api (petrol)
+Híbrido (gasolina)	Hibrid (petrol)
+Híbrido (etanol)	Hibrid (etanol)
+Híbrido (diésel)	Hibrid (diesel)
+Híbrido eléctrico	Hibrid elektrik
+Presión de combustible	Tekanan bahan api
+Presión del riel de inyección	Tekanan rel bahan api
+Presión absoluta del riel	Tekanan mutlak rel bahan api
+Etanol en el combustible	Etanol dalam bahan api
+Pedal del acelerador	Pedal pemecut
+Batería del híbrido	Bateri hibrid
+Avance de la inyección	Masa suntikan
+Par pedido	Tork diminta
+Par real	Tork sebenar
+Par del motor	Tork enjin
+Potencia	Kuasa
+Presión del turbo	Tekanan rangsangan
+Aviso de tráfico	Amaran trafik
+Salida o entrada cerrada	Susur keluar atau masuk ditutup
+Obras	Kerja jalan
+Cargador eléctrico	Pengecas EV
+Área de descanso	Kawasan rehat
+Gasolinera	Stesen minyak
+Estacionamiento	Tempat letak kereta
+Conductor en sentido contrario	Pemandu arah bertentangan
+Tráfico lento	Trafik perlahan
+Atasco	Kesesakan
+Vehículo averiado	Kenderaan rosak
+Objetos en la vía	Objek di jalan
+Personas en la vía	Orang di jalan
+Animales en la vía	Haiwan di jalan
+Vía resbaladiza	Jalan licin
+Visibilidad reducida	Jarak penglihatan berkurang
+Daños en un puente	Kerosakan jambatan
+Daños en la calzada	Kerosakan permukaan jalan
+Peligro	Bahaya
+%s en %s km	%s dalam %s km
+Sentido	Arah
+Velocidad media: %d km/h	Purata laju: %d km/j
+Retraso: %d min	Kelewatan: %d min
+La vía está cerrada	Jalan ditutup
+Hasta	Hingga
+Largo	Panjang
+Ancho máximo	Lebar maksimum
+Puntos de carga: %s	Titik pengecasan: %s
+Operador	Pengendali
+Lugares para autos: %s	Petak kereta: %s
+Lugares para camiones: %s	Petak lori: %s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	Harga: Tankerkönig (MTS-K), CC BY 4.0
+Libres: %d de %d	Kosong: %d daripada %d
+A %s km de ti	%s km jauhnya
+Texto original (alemán), Autobahn GmbH:	Teks asal (Jerman), Autobahn GmbH:
+Gasolina E10	Petrol E10
+Gasolina E5	Petrol E5
+Lluvia helada	Hujan beku
+Helada fuerte	Fros teruk
+Helada	Fros
+Nieve con viento	Salji ditiup angin
+Nevada	Salji turun
+Vientos huracanados	Angin sekuat taufan
+Tormenta de viento	Ribut
+Ráfagas de viento	Tiupan angin
+Tormenta eléctrica	Ribut petir
+Granizo	Hujan batu
+Lluvia intensa	Hujan lebat
+Deshielo	Pencairan
+Calor	Panas
+nivel %d	tahap %d
+Tráfico de Alemania	Trafik Jerman
+En Alemania	Di Jerman
+Fuera de Alemania	Di luar Jerman
+Autopistas	Lebuh raya
+Marcas en el mapa	Penanda pada peta
+Actualizado	Dikemas kini
+Tráfico en Alemania	Trafik di Jerman
+Información de tráfico en Alemania	Maklumat trafik di Jerman
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	Data awam daripada Autobahn GmbH dan InfraNode, tanpa kunci. Hanya diminta semasa anda di Jerman
+Avisos: atascos, accidentes, peligros	Amaran: kesesakan, kemalangan, bahaya
+En las autopistas cercanas y en las de tu ruta	Di lebuh raya berdekatan dan di laluan anda
+Cierres de vías y de salidas	Penutupan jalan dan susur keluar
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	Bahagian ditutup berwarna merah; susur keluar dan masuk ditutup apabila anda menghampiri
+Obras en autopistas	Kerja jalan lebuh raya
+Con el tramo afectado, las fechas y el ancho máximo	Dengan bahagian terjejas, tarikh dan lebar maksimum
+Cargadores en autopistas	Pengecas EV lebuh raya
+Puntos de carga, potencia y operador	Titik pengecasan, kuasa dan pengendali
+Áreas de descanso	Kawasan rehat
+Lugares para autos y camiones, servicios	Petak kereta dan lori
+Precios de combustible	Harga bahan api
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	Stesen yang dibuka di bandar berdekatan (Tankerkönig): yang termurah berwarna hijau
+Estacionamientos con lugares libres	Tempat letak kereta dengan petak kosong
+Ocupación en vivo en las ciudades que la publican	Penghunian langsung di bandar yang menerbitkannya
+Avisos meteorológicos (DWD)	Amaran cuaca (DWD)
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	Fros, kabus, ribut… untuk bandar berdekatan, di kiri bawah peta
+Avisar de lo que viene por delante	Beri amaran tentang apa di hadapan
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	Notis pada peta apabila anda menghampiri kesesakan, kemalangan atau penutupan
+Combustible de los precios	Bahan api untuk harga
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	Automatik: yang dilaporkan kereta melalui OBD (diesel atau petrol E5)
+E5	E5
+E10	E10
+Distancia del aviso	Jarak amaran
+Se avisa una sola vez por cada suceso	Setiap peristiwa diumumkan sekali sahaja
+2 km	2 km
+3 km	3 km
+5 km	5 km
+Aviso hablado	Amaran suara
+Lo dice con la voz de navegación	Menggunakan suara navigasi
+Actualizar los avisos cada	Kemas kini amaran setiap
+Las obras cada 30 min; cargadores y descansos cada 6 h	Kerja jalan setiap 30 min; pengecas dan kawasan rehat setiap 6 j
+5 min	5 min
+10 min	10 min
+15 min	15 min
+Autopistas y ciudad que se están mirando	Lebuh raya dan bandar yang disemak
+Cerrado para camiones	Ditutup kepada lori
+Hacia	Menuju
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41.6 kbaud (Ford)
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10.4 kbaud (GM)
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · talian K, 5 baud
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · permulaan perlahan
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · permulaan pantas
+Buscar escáneres Bluetooth LE (BLE)	Cari pengimbas Bluetooth LE (BLE)
+Buscando escáneres Bluetooth LE…	Mencari pengimbas Bluetooth LE…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	Pengimbas BLE tidak dipasangkan dalam tetapan peranti: ia muncul di sini apabila pencucuhan dihidupkan.
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	Pengimbas Bluetooth LE memerlukan Android 4.3 atau lebih baharu
+No se pudo buscar equipos Bluetooth LE	Tidak dapat mencari peranti Bluetooth LE
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	Voltan pada penyambung terlalu rendah: periksa bateri atau pencucuhan
+El escáner Bluetooth LE se desconectó	Pengimbas Bluetooth LE terputus
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	Peranti Bluetooth LE ini tidak kelihatan seperti pengimbas OBD (tiada port bersiri)
+No se pudo escuchar al escáner Bluetooth LE	Tidak dapat mendengar pengimbas Bluetooth LE
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	Pengimbas Bluetooth LE tidak menjawab: adakah ia dipasang dan berdekatan?
+No se pudo conectar con el escáner Bluetooth LE	Tidak dapat menyambung ke pengimbas Bluetooth LE
+No se pudo escribir al escáner Bluetooth LE	Tidak dapat menulis ke pengimbas Bluetooth LE
+Otras señales estándar (SAE J1979)	Isyarat standard lain (SAE J1979)
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	Formula: OBDb (github.com/OBDb), CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	Masukkan kunci Tankerkönig anda dalam Tetapan › Peta
+Tankerkönig rechazó la clave	Tankerkönig menolak kunci itu
+Tankerkönig permite una consulta por minuto: espera un momento	Tankerkönig membenarkan satu permintaan seminit: tunggu sebentar
+No hay gasolineras a %d km	Tiada stesen minyak dalam %d km
+No se pudieron traer los precios	Tidak dapat mendapatkan harga
+Tráfico: Die Autobahn GmbH des Bundes	Trafik: Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	Harga: Tankerkönig.de, CC BY 4.0, MTS-K
+no lo vende o sin precio	tidak dijual atau tiada harga
+Cerrada ahora	Ditutup sekarang
+Precios de las	Harga dari
+Fuente	Sumber
+En tu ruta, a %s km	Di laluan anda, %s km di hadapan
+Texto original (alemán), Die Autobahn GmbH des Bundes:	Teks asal (Jerman), Die Autobahn GmbH des Bundes:
+cerrada	ditutup
+En tu ruta	Di laluan anda
+Buscando precios…	Mencari harga…
+%d gasolineras · %s	%d stesen minyak · %s
+Esperando el GPS…	Menunggu GPS…
+Precios de combustible (Tankerkönig)	Harga bahan api (Tankerkönig)
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	Dengan kunci percuma anda: butang pada peta mencari stesen berdekatan; yang termurah berwarna hijau
+Clave de Tankerkönig	Kunci Tankerkönig
+Personal y gratuita: no la compartas. Toca para escribirla	Peribadi dan percuma: jangan kongsi. Ketik untuk memasukkannya
+Sin clave	Tiada kunci
+No es válida	Tidak sah
+Clave de Tankerkönig (API key)	Kunci Tankerkönig (kunci API)
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	Kunci kelihatan seperti 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	Cara mendapatkan kunci
+Reglas de uso de Tankerkönig	Peraturan penggunaan Tankerkönig
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	Daftar secara percuma di onboarding.tankerkoenig.de dengan e-mel anda dan anda akan mendapat kunci peribadi. Masukkan di sini; jangan terbitkan atau kongsikannya.\n\nEvOS menggunakannya seperti yang dikehendaki peraturan Tankerkönig: harga diminta hanya apabila anda ketik butang pam pada peta, paling banyak sekali seminit, semua stesen dalam jejari ditunjukkan tanpa penapisan, dengan sumber kelihatan (Tankerkönig.de, CC BY 4.0, data daripada MTS-K). Harga tidak disimpan atau dihantar kepada sesiapa. Tankerkönig tidak menjamin harga adalah terkini.
+Radio de búsqueda	Jejari carian
+Tankerkönig permite hasta 25 km	Tankerkönig membenarkan sehingga 25 km
+10 km	10 km
+15 km	15 km
+25 km	25 km
+En las autopistas cercanas y, navegando, en toda la ruta	Di lebuh raya berdekatan dan, semasa navigasi, sepanjang laluan
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	Notis pada peta apabila anda menghampiri kesesakan, kemalangan atau penutupan; semasa navigasi, juga apa yang ada di laluan
+Fuentes y licencias	Sumber dan lesen
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH, Tankerkönig, InfraNode, DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	Trafik lebuh raya: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, data awam aplikasi «Autobahn»). Hanya lebuh raya berdekatan dan di laluan anda diminta, setiap beberapa minit.\n\nHarga bahan api: Tankerkönig.de, CC BY 4.0, data daripada Markttransparenzstelle für Kraftstoffe (MTS-K), dengan kunci peribadi anda.\n\nTempat letak kereta dan amaran cuaca: InfraNode (infranode.dev), dengan sumber setiap item (contohnya «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nData hanya dipaparkan pada skrin ini: ia tidak disimpan atau diserahkan. Tiada sumber menjamin ia lengkap atau terkini: papan tanda jalan diutamakan.
+Encendido	Hidup
+Datos de tu modelo	Data model anda
+Cambiar	Tukar
+Elegir modelo	Pilih model
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	Data: OBDb (github.com/OBDb), CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	Menurut VIN ia sebuah %s: pilihnya untuk membaca data khusus model (gear, bateri, penyaman…)
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	Pilih jenama dan model untuk membaca data khusus kereta (gear, bateri, penyaman…), daripada OBDb
+Se leen con el auto conectado	Dibaca semasa kereta bersambung
+Responden %d · no los tiene %d · por probar %d	Menjawab %d · tidak tersedia %d · perlu disemak %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	%d arahan tidak digunakan (tidak disahkan dalam OBDb, untuk tahun lain atau memerlukan pertukaran sesi diagnostik): EvOS hanya membaca
+según el VIN	daripada VIN
+Escribir el nombre de OBDb (Marca-Modelo)	Taip nama OBDb (Jenama-Model)
+Nombre en OBDb, por ejemplo Volkswagen-Passat	Nama OBDb, contohnya Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	Taip Jenama-Model, seperti di github.com/OBDb
+No leer datos del modelo	Jangan baca data model
+Marca del auto (OBDb)	Jenama kereta (OBDb)
+Bajando los datos del modelo…	Memuat turun data model…
+Listo: %s. Abre «Todos los datos» con el auto conectado	Selesai: %s. Buka «Semua data» dengan kereta bersambung
+Modelo para los datos propios (OBDb)	Model untuk data khususnya (OBDb)
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	Gear, bateri, penyaman… daripada pangkalan data terbuka OBDb (baca sahaja)
+No se pudo bajar el archivo del modelo	Tidak dapat memuat turun fail model
+El archivo del modelo no es válido	Fail model tidak sah
+Falta bajar el archivo del modelo	Fail model masih perlu dimuat turun
+Otros	Lain-lain
+Climatizador	Penyaman udara
+Puertas	Pintu
+Neumáticos	Tayar
+Viajes	Perjalanan
+Movimiento	Pergerakan
+Luces	Lampu
+Mandos	Kawalan
+Cinturones	Tali pinggang keledar
+Frenos	Brek
+Escape	Ekzos
+Emisiones	Pelepasan
+Dirección	Stereng
+Suspensión	Suspensi
+Electricidad	Elektrik
+Carrocería	Badan
+Asistencias	Bantuan pemandu
+Airbags	Beg udara
+Refrigeración	Penyejukan
+Ventanillas	Tingkap
+Multimedia	Infotainmen
+Mapa: tráfico y gasolineras	Peta: trafik dan stesen minyak
+Todos los ajustes del mapa	Semua tetapan peta
+Buscar precios de combustible	Semak harga bahan api
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	Showroom malam dalam biru ais: kereta di atas pelantar berputar dengan gelang cahaya, menu kaca dan laju di dalam lengkok. Sentiasa gelap.
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Showroom cyberpunk: bandar waktu malam dengan jambatan neon dan asfalt basah, panel kaca dengan tepi biru dan ungu. Sentiasa gelap.
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Showroom lumba: gentian karbon, bebendul litar di bawah kereta, lampu tukar gear dan kuning isyarat. Sentiasa gelap.
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	Jika anda suka EvOS, beri bintang di GitHub. Dengan itu lebih ramai orang menemuinya.
+Tráfico de HERE y TomTom	Trafik HERE dan TomTom
+Tráfico de HERE	Trafik HERE
+Tráfico de TomTom	Trafik TomTom
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	Dengan kunci HERE anda: kesesakan, kemalangan, kerja jalan dan penutupan di mana-mana negara
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	Dengan kunci TomTom anda: kesesakan, kemalangan, kerja jalan dan penutupan di mana-mana negara
+Clave de HERE	Kunci HERE
+Clave de TomTom	Kunci TomTom
+Clave de HERE (API key)	Kunci HERE (kunci API)
+Clave de TomTom (API key)	Kunci TomTom (kunci API)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Anda menggunakan akaun dan kunci anda sendiri. Terma HERE dan TomTom tidak membenarkan data mereka pada skrin yang dipasang dalam kenderaan tanpa kontrak dengan mereka: semak dan putuskan.\n\nEvOS meminta peristiwa di sekeliling anda (kira-kira 50 km) setiap beberapa minit, hanya semasa peta menerima lokasi anda; setiap permintaan dikira pada akaun anda. Data kekal hanya dalam memori peranti dan dipaparkan dengan sumbernya.
+Encender	Hidupkan
+Toca para escribirla. No la compartas	Ketik untuk memasukkannya. Jangan kongsi
+La clave no parece válida: solo letras, números, «-» y «_»	Kunci tidak kelihatan sah: hanya huruf, digit, "-" dan "_"
+Cómo conseguir las claves	Cara mendapatkan kunci
+HERE y TomTom	HERE dan TomTom
+Claves de HERE y TomTom	Kunci HERE dan TomTom
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: di platform.here.com cipta aplikasi dan jana kunci API dengan akses kepada "Traffic API v7".\n\nTomTom: di developer.tomtom.com, dalam papan pemuka anda, "My first API key" sudah berfungsi untuk "Traffic API".\n\nMasukkan setiap kunci di sini. Ia disimpan hanya pada peranti ini, tidak pernah dipaparkan sepenuhnya dan dihantar hanya kepada perkhidmatannya sendiri. Data dipaparkan dengan "© HERE" atau "© TomTom".
+%d avisos	%d amaran
+Clave no válida o sin permiso para el tráfico	Kunci tidak sah atau tiada akses trafik
+Límite de consultas alcanzado	Had permintaan dicapai
+Tramo	Bahagian
+Hielo	Ais
+Viento fuerte	Angin kencang
+Inundación	Banjir
+Mal tiempo	Cuaca buruk
+Evento	Acara
+Transporte público	Pengangkutan awam
+Tráfico	Trafik
+Francia	Perancis
+España	Sepanyol
+Países Bajos	Belanda
+Finlandia	Finland
+Bélgica (Flandes)	Belgium (Flanders)
+Tráfico de fuentes públicas (datos abiertos)	Trafik daripada sumber awam (data terbuka)
+Accidentes, atascos, obras y cierres	Kemalangan, kesesakan, kerja jalan dan penutupan
+Se descarga solo estando en ese país	Dimuat turun hanya semasa anda di negara itu
+Sobre estas fuentes	Tentang sumber ini
+Licencias y qué se envía	Lesen dan apa yang dihantar
+Tráfico de fuentes públicas	Trafik daripada sumber awam
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Data terbuka yang diterbitkan oleh setiap negara, tanpa kunci atau akaun:\n\n• Belanda: NDW (CC0)\n• Belgium (Flanders): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Perancis: Bison Futé, rangkaian kebangsaan bukan konsesi (Licence Ouverte)\n• Sepanyol: DGT (CC BY)\n• Finland: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nHanya sumber negara tempat anda berada dimuat turun, paling banyak setiap 10 minit; kedudukan anda tidak dihantar. Teks dalam bahasa negara itu. Data kekal hanya dalam memori peranti dan dipaparkan dengan sumbernya.
+Texto original (francés):	Teks asal (Perancis):
+Texto original (español):	Teks asal (Sepanyol):
+Texto original (finés):	Teks asal (Finland):
+Texto original (neerlandés):	Teks asal (Belanda):
+Permitir ubicación	Benarkan lokasi
+Gasolineras	Stesen minyak
+Capas	Lapisan
+EvOS necesita la ubicación	EvOS memerlukan lokasi anda
+Toca «Permitir ubicación» y acepta en el teléfono.	Ketik "Benarkan lokasi" dan terima pada telefon.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Buka EvOS Auto pada telefon dan benarkan lokasi.
+Mapa y tráfico en la pantalla del carro	Peta dan trafik pada skrin kereta
+No hay una app de navegación para abrir el destino	Tiada aplikasi navigasi untuk membuka destinasi
+Avisos de tráfico	Amaran trafik
+No hay avisos cerca	Tiada amaran berdekatan
+Enciende una fuente de tráfico en «Capas»	Hidupkan sumber trafik dalam "Lapisan"
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	Untuk melihat harga, masukkan kunci Tankerkönig anda dalam EvOS Auto pada telefon (Tetapan → Peta). Tankerkönig mempunyai harga untuk Jerman.
+La más barata	Termurah
+El escáner no está conectado.	Pengimbas tidak bersambung.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Pilih dan sambungkan pengimbas dalam EvOS Auto pada telefon.
+Códigos de error	Kod kerosakan
+Testigo de avería encendido	Lampu enjin menyala
+Leyendo los datos del carro…	Membaca data kereta…
+Capas de tráfico	Lapisan trafik
+No se pudo abrir EvOS completo: se muestra el mapa	Tidak dapat membuka EvOS penuh: memaparkan peta
+Atrás	Kembali
+Solo el mapa	Peta sahaja
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	Untuk EvOS penuh, benarkan "Papar di atas aplikasi lain" untuk EvOS Auto pada telefon
+EvOS completo en Android Auto	EvOS penuh dalam Android Auto
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	Untuk membuka EvOS penuh pada skrin kereta dengan telefon dikunci atau dalam poket, Android memerlukan EvOS Auto boleh "Papar di atas aplikasi lain". Tiada apa dipaparkan pada telefon: ia hanya digunakan untuk membuka EvOS dalam kereta. Tanpanya, Android Auto memaparkan peta dengan senarai.
+Permitir	Benarkan
+En uso por {}	Digunakan oleh {}
+Elige tu escáner en Ajustes	Pilih pengimbas anda dalam Tetapan
+Datos en vivo del escáner OBD	Data langsung daripada pengimbas OBD
+Permítelo en EvOS Auto en el teléfono	Benarkan dalam EvOS Auto pada telefon
+Esto se hace en EvOS Auto en el teléfono	Ini dibuat dalam EvOS Auto pada telefon
+Escribe el número	Taip nombor
+Escribe aquí	Taip di sini
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	Semasa berhenti anda boleh menaip; semasa memandu, Android Auto mengunci papan kekunci
+Últimos viajes	Perjalanan terkini
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	Belum ada: perjalanan tamat selepas 30 min berhenti atau apabila anda memulakan yang baharu.
+Nuevo viaje	Perjalanan baharu
+Exportar	Eksport
+Estacionado	Diparkir
+Toca para verlo en el mapa	Ketik untuk melihatnya pada peta
+hace %d min	%d min lalu
+hace %d h	%d j lalu
+Guardado en el teléfono:	Disimpan pada telefon:
+Exportar viajes	Eksport perjalanan
+No se pudo exportar	Tidak dapat mengeksport
+Límite de velocidad de la calle	Had laju jalan
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	Daripada OpenStreetMap, juga tanpa navigasi. Jika jalan tiada maklumatnya, tiada apa dipaparkan
+Tono al pasar el límite	Bunyi apabila melebihi had
+Uno corto, al pasarlo por más de 5 km/h	Satu yang pendek, apabila melebihi lebih 5 km/j
+Historial de códigos	Sejarah kod
+Batería: bien	Bateri: baik
+Batería: revisar	Bateri: perlu diperiksa
+Batería: débil	Bateri: lemah
+reposo	ketika rehat
+arranque	ketika menghidupkan
+carga	pengecasan
+Ajustes comunes	Tetapan dikongsi
+Copiar los ajustes de %s	Salin tetapan daripada %s
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Pengimbas, tema, penyelenggaraan, perbatuan dan kunci: apa yang anda tetapkan dalam aplikasi lain di telefon ini
+Copiar de %s al conectar	Salin daripada %s semasa menyambung
+Cada vez que empieza Android Auto, sin preguntar	Setiap kali Android Auto bermula, tanpa bertanya
+No se pudo leer la configuración de %s	Tidak dapat membaca tetapan %s
+Enviar	Hantar
+Enviar diagnóstico	Hantar diagnostik
+Viñeta de autopista	Vinyet lebuh raya
+Botiquín y extintor	Kit pertolongan cemas dan pemadam api
+Acelerador comandado (%)	Pendikit diarahkan (%)
+Arranques desde que se borraron los códigos	Pemanasan sejak kod dipadam
+Avance de inyección (°)	Masa suntikan (°)
+Avance del encendido (°)	Masa pencucuhan (°)
+Batería híbrida (%)	Bateri hibrid (%)
+Carga absoluta (%)	Beban mutlak (%)
+Carga del motor (%)	Beban enjin (%)
+Consumo de combustible (L/h)	Kadar bahan api (L/j)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Pelarasan pendek sensor O2 sekunder, bank 1 (%)
+Corrección corta de mezcla, banco 1 (%)	Pelarasan pendek campuran, bank 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Pelarasan pendek campuran, bank 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Pelarasan panjang sensor O2 sekunder, bank 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Pelarasan panjang campuran, bank 1 (%)
+Corrección larga de mezcla, banco 2 (%)	Pelarasan panjang campuran, bank 2 (%)
+Distancia con la luz del motor encendida (km)	Jarak dengan lampu enjin menyala (km)
+Distancia desde que se borraron los códigos (km)	Jarak sejak kod dipadam (km)
+EGR comandada (%)	EGR diarahkan (%)
+Estado de la luz del motor y monitores	Status lampu enjin dan monitor
+Estado de los monitores en este ciclo	Status monitor dalam kitaran ini
+Estado del sistema de combustible	Status sistem bahan api
+Flujo de aire MAF (g/s)	Aliran udara MAF (g/s)
+JOBD (Japón)	JOBD (Jepun)
+Nivel de combustible (%)	Paras bahan api (%)
+Norma OBD del vehículo	Standard OBD kenderaan
+OBD-II (California)	OBD-II (California)
+Odómetro (km)	Odometer (km)
+Porcentaje de etanol (%)	Peratus etanol (%)
+Posición absoluta del acelerador B (%)	Kedudukan mutlak pendikit B (%)
+Posición del acelerador (%)	Kedudukan pendikit (%)
+Posición del pedal D (%)	Pedal pemecut D (%)
+Posición del pedal E (%)	Pedal pemecut E (%)
+Posición relativa del acelerador (%)	Kedudukan relatif pendikit (%)
+Posición relativa del pedal (%)	Kedudukan relatif pedal (%)
+Presión barométrica (kPa)	Tekanan barometrik (kPa)
+Presión de combustible (kPa)	Tekanan bahan api (kPa)
+Presión de vapor EVAP (Pa)	Tekanan wap EVAP (Pa)
+Presión del múltiple de admisión MAP (kPa)	Tekanan manifold masukan MAP (kPa)
+Presión del riel de combustible (kPa)	Tekanan rel bahan api (kPa)
+Purga EVAP comandada (%)	Pembersihan EVAP diarahkan (%)
+Relación aire/combustible comandada	Nisbah udara/bahan api diarahkan
+Sensor de oxígeno 1 (banco 1)	Sensor oksigen 1 (bank 1)
+Sensor de oxígeno 2 (banco 1)	Sensor oksigen 2 (bank 1)
+Sensor de oxígeno 3	Sensor oksigen 3
+Sensor de oxígeno 4	Sensor oksigen 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Sensor oksigen jalur lebar 1 (arus)
+Sensor de oxígeno de banda ancha 1	Sensor oksigen jalur lebar 1
+Sensores de oxígeno presentes	Sensor oksigen yang ada
+Temperatura del aceite del motor (°C)	Suhu minyak enjin (°C)
+Temperatura del aire de admisión (°C)	Suhu udara masukan (°C)
+Temperatura del catalizador, banco 1 (°C)	Suhu pemangkin, bank 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Suhu pemangkin, bank 1 sensor 2 (°C)
+Temperatura del refrigerante (°C)	Suhu penyejuk (°C)
+Temperatura exterior (°C)	Suhu luar (°C)
+Tiempo con la luz del motor encendida (min)	Masa dengan lampu enjin menyala (min)
+Tiempo desde el arranque (s)	Masa sejak enjin dihidupkan (s)
+Tiempo desde que se borraron los códigos (min)	Masa sejak kod dipadam (min)
+Tipo de combustible	Jenis bahan api
+Torque de referencia (Nm)	Tork rujukan (Nm)
+Torque pedido (%)	Tork diminta (%)
+Torque real (%)	Tork sebenar (%)
+Velocidad (km/h)	Laju (km/j)
+Voltaje del computador (V)	Voltan modul kawalan (V)
+lazo abierto (carga o freno motor)	gelung terbuka (beban atau brek enjin)
+lazo abierto (motor frío)	gelung terbuka (enjin sejuk)
+lazo abierto por falla	gelung terbuka kerana kerosakan
+lazo cerrado (normal)	gelung tertutup (normal)
+lazo cerrado con falla de sensor	gelung tertutup dengan kerosakan sensor
+luz apagada	lampu padam
+luz encendida	lampu menyala
+EOBD (Europa)	EOBD (Eropah)
+EOBD y OBD-II	EOBD dan OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD dan OBD-II

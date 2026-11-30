@@ -23,6 +23,43 @@ public class Updates {
     public static final String DONATE_DEFAULT = REPO_URL + "#-apoya-el-proyecto";
     /** Único lugar del que se descarga el APK (los Releases del repositorio). */
     static final String APK_PREFIX = REPO_URL + "/releases/download/v";
+    /** Versiones de prueba (paquetes .debug): el Release «prueba» que publica la integración continua. */
+    static final String TEST_PREFIX = REPO_URL + "/releases/download/prueba/";
+
+    static boolean testBuild(Context c) { return c.getPackageName().endsWith(".debug"); }
+
+    /** ¿Se puede bajar un APK de esta dirección? Solo de los Releases del repositorio. */
+    static boolean allowedApk(Context c, String url) {
+        return url != null && (url.startsWith(APK_PREFIX) || testBuild(c) && url.startsWith(TEST_PREFIX));
+    }
+
+    /**
+     * Versión de prueba: hay una nueva si el APK del Release «prueba» se subió después de instalar esta.
+     * La «versión» que se muestra es la fecha de esa compilación.
+     */
+    private static Release fromTestChannel(Context c) throws Exception {
+        JSONObject o = new JSONObject(new String(Net.get("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/tags/prueba", 10000), "UTF-8"));
+        String want = ObdShare.isAuto(c) ? "EvOS-Auto-test.apk" : "EvOS-test.apk";
+        org.json.JSONArray as = o.optJSONArray("assets");
+        if (as == null) return null;
+        for (int i = 0; i < as.length(); i++) {
+            JSONObject a = as.getJSONObject(i);
+            if (!want.equals(a.optString("name"))) continue;
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", java.util.Locale.US);
+            f.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            long up = f.parse(a.optString("updated_at")).getTime();
+            long mine = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime;
+            if (up < mine + 5 * 60000L) return null;
+            Release r = new Release();
+            r.version = new java.text.SimpleDateFormat("yyyy.MM.dd.HHmm", java.util.Locale.US).format(new java.util.Date(up));
+            r.notes = o.optString("body", "");
+            r.pageUrl = REPO_URL + "/releases/tag/prueba";
+            r.apkUrl = TEST_PREFIX + want;
+            r.source = "GitHub (prueba)";
+            return r;
+        }
+        return null;
+    }
 
     static final String[] JSON_URLS = {
         "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/main/update.json",
@@ -94,6 +131,15 @@ public class Updates {
             public void run() {
                 // Se consultan todas las fuentes y gana la versión más alta: una copia en caché (jsDelivr)
                 // puede estar atrasada horas, y en Android 4.x algunas fuentes fallan por el cifrado.
+                if (testBuild(ctx)) {
+                    try {
+                        Release t = fromTestChannel(ctx);
+                        lastReport = "GitHub (prueba): " + (t != null ? t.version : "al día");
+                        ctx.getSharedPreferences("launcher", 0).edit().putLong("upd_last", System.currentTimeMillis()).apply();
+                        l.onResult(t, null);
+                    } catch (Throwable e) { lastError = "GitHub (prueba): " + e; l.onResult(null, lastError); }
+                    return;
+                }
                 Release r = null;
                 StringBuilder rep = new StringBuilder();
                 String[] names = {"GitHub", "GitHub (raw)", "jsDelivr", "jsDelivr (http)"};

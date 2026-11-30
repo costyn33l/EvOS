@@ -660,6 +660,19 @@ public class LiveMapView extends View {
         invalidate();
     }
 
+    /** «Explorar» centrado en un punto (p. ej. dónde quedó estacionado). */
+    void exploreTo(double lat, double lon) {
+        if (!exploring) explore();
+        if (!exploring) {   // aún sin posición propia: se explora desde el punto pedido
+            tLat = lat; tLon = lon;
+            explore();
+        }
+        if (!exploring) return;
+        eX = wx(lon); eY = wy(lat);
+        lastTouch = SystemClock.uptimeMillis();
+        invalidate();
+    }
+
     /** Vuelve a «Seguir»: centrado en el carro y con el zoom que tenía antes de explorar. */
     void follow() {
         if (!exploring) return;
@@ -993,6 +1006,10 @@ public class LiveMapView extends View {
             drawRoute(c, fx, fy, cx, cy, ts, n);
             drawInfra(c, fx, fy, cx, cy, ts, n, lv, rot ? mapBr : 0);
             if (!Double.isNaN(pinLat)) drawPin(c, mapX(pinLon, fx, cx, ts, n), mapY(pinLat, fy, cy, ts, n), mapBr);
+            // dónde quedó estacionado (si estás a más de 40 m)
+            double[] pk = Parking.spot(getContext());
+            if (pk != null && (Double.isNaN(dLat) || SpeedLimit.dist(pk[0], pk[1], dLat, dLon) > 40))
+                drawParking(c, mapX(pk[1], fx, cx, ts, n), mapY(pk[0], fy, cy, ts, n), mapBr);
             // volviendo al carro: la flecha en su sitio del mapa, dentro del giro (apunta según el rumbo)
             if (bk > 0) drawMarker(c, mapX(dLon, fx, cx, ts, n), mapY(dLat, fy, cy, ts, n), false);
             if (rot) c.restore();
@@ -1172,6 +1189,29 @@ public class LiveMapView extends View {
     }
 
     /** Alfiler con la punta en (x, y); br deshace el giro del mapa para que quede derecho. */
+    private final Paint parkP = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+    private void drawParking(Canvas c, float x, float y, float br) {
+        float r = 13 * s;
+        c.save();
+        c.rotate(br, x, y);                  // la «P» siempre derecha aunque el mapa gire
+        parkP.setStyle(Paint.Style.FILL);
+        parkP.setColor(0x40000000);
+        c.drawCircle(x, y + 2 * s, r + 2 * s, parkP);
+        parkP.setColor(0xFF1E63D6);
+        c.drawCircle(x, y, r, parkP);
+        parkP.setStyle(Paint.Style.STROKE);
+        parkP.setStrokeWidth(2 * s);
+        parkP.setColor(0xFFFFFFFF);
+        c.drawCircle(x, y, r, parkP);
+        parkP.setStyle(Paint.Style.FILL);
+        parkP.setTextAlign(Paint.Align.CENTER);
+        parkP.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        parkP.setTextSize(16 * s);
+        c.drawText("P", x, y + 5.5f * s, parkP);
+        c.restore();
+    }
+
     private void drawPin(Canvas c, float x, float y, float br) {
         float r = 12 * s, hh = 30 * s, cy = y - hh;
         float a = (float) Math.toDegrees(Math.acos(r / hh));   // tangentes desde la punta hasta la cabeza

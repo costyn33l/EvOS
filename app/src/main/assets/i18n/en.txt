@@ -1948,10 +1948,8 @@ Datos en la tarjeta del vehículo	Values on the vehicle card
 Temas EvOS	EvOS themes
 El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	The usual home screen, with the accent color you choose. Has a light version.
 Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Frosted-glass cards on a dark background, mint accents and a big speed readout with an energy bar. Has a light version.
-Instrumento de precisión: negro mate, líneas finas en lugar de tarjetas, la velocidad enorme y una regla con aguja. Tiene versión clara.	Precision instrument: matte black, hairlines instead of cards, a huge speed readout and a needle ruler. Has a light version.
 Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Electric-car dial with three arcs: speed, RPM and coolant, in pink, violet and cyan. Has a light version.
 Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Neon edges in the accent color you choose, a side app bar and the car with its headlights on over a light grid. Always dark.
-Rojo y negro: llamas en el borde de abajo, fibra de carbono, luces de cambio de marcha y un tacómetro de carreras con zona roja. Siempre oscuro.	Red and black: flames along the bottom edge, carbon fiber, shift lights and a racing tachometer with a red zone. Always dark.
 Opciones del tema	Theme options
 Música Bluetooth en la pantalla	Bluetooth music on screen
 Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	If you turn it off, the map, Android Auto and CarPlay take up all the space
@@ -2344,3 +2342,114 @@ Permitir	Allow
 En uso por {}	In use by {}
 Elige tu escáner en Ajustes	Choose your scanner in Settings
 Datos en vivo del escáner OBD	Live data from the OBD scanner
+Permítelo en EvOS Auto en el teléfono	Allow it in EvOS Auto on the phone
+Esto se hace en EvOS Auto en el teléfono	Do this in EvOS Auto on the phone
+Escribe el número	Type the number
+Escribe aquí	Type here
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	You can type when stopped; while driving, Android Auto locks the keyboard
+Últimos viajes	Recent trips
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	None yet: a trip ends after 30 min stopped or when you start a new one.
+Nuevo viaje	New trip
+Exportar	Export
+Estacionado	Parked
+Toca para verlo en el mapa	Tap to see it on the map
+hace %d min	%d min ago
+hace %d h	%d h ago
+Guardado en el teléfono:	Saved on the phone:
+Exportar viajes	Export trips
+No se pudo exportar	Couldn't export
+Límite de velocidad de la calle	Road speed limit
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	From OpenStreetMap, also without navigation. If the road doesn't have it, nothing is shown
+Tono al pasar el límite	Tone when over the limit
+Uno corto, al pasarlo por más de 5 km/h	A short one, when more than 5 km/h over
+Historial de códigos	Code history
+Batería: bien	Battery: good
+Batería: revisar	Battery: check it
+Batería: débil	Battery: weak
+reposo	at rest
+arranque	cranking
+carga	charging
+Ajustes comunes	Shared settings
+Copiar los ajustes de %s	Copy the settings from %s
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Scanner, theme, maintenance, mileage and keys: what you set up in the other app on this phone
+Copiar de %s al conectar	Copy from %s when connecting
+Cada vez que empieza Android Auto, sin preguntar	Every time Android Auto starts, without asking
+No se pudo leer la configuración de %s	Couldn't read the settings of %s
+Enviar	Send
+Enviar diagnóstico	Send diagnostics
+Viñeta de autopista	Motorway vignette
+Botiquín y extintor	First-aid kit and extinguisher
+Acelerador comandado (%)	Commanded throttle (%)
+Arranques desde que se borraron los códigos	Warm-ups since codes were cleared
+Avance de inyección (°)	Injection timing (°)
+Avance del encendido (°)	Ignition timing (°)
+Batería híbrida (%)	Hybrid battery (%)
+Carga absoluta (%)	Absolute load (%)
+Carga del motor (%)	Engine load (%)
+Consumo de combustible (L/h)	Fuel rate (L/h)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Short-term secondary O2 trim, bank 1 (%)
+Corrección corta de mezcla, banco 1 (%)	Short-term fuel trim, bank 1 (%)
+Corrección corta de mezcla, banco 2 (%)	Short-term fuel trim, bank 2 (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Long-term secondary O2 trim, bank 1 (%)
+Corrección larga de mezcla, banco 1 (%)	Long-term fuel trim, bank 1 (%)
+Corrección larga de mezcla, banco 2 (%)	Long-term fuel trim, bank 2 (%)
+Distancia con la luz del motor encendida (km)	Distance with engine light on (km)
+Distancia desde que se borraron los códigos (km)	Distance since codes were cleared (km)
+EGR comandada (%)	Commanded EGR (%)
+Estado de la luz del motor y monitores	Engine light and monitor status
+Estado de los monitores en este ciclo	Monitor status this drive cycle
+Estado del sistema de combustible	Fuel system status
+Flujo de aire MAF (g/s)	MAF air flow (g/s)
+JOBD (Japón)	JOBD (Japan)
+Nivel de combustible (%)	Fuel level (%)
+Norma OBD del vehículo	Vehicle OBD standard
+OBD-II (California)	OBD-II (California)
+Odómetro (km)	Odometer (km)
+Porcentaje de etanol (%)	Ethanol percentage (%)
+Posición absoluta del acelerador B (%)	Absolute throttle position B (%)
+Posición del acelerador (%)	Throttle position (%)
+Posición del pedal D (%)	Accelerator pedal D (%)
+Posición del pedal E (%)	Accelerator pedal E (%)
+Posición relativa del acelerador (%)	Relative throttle position (%)
+Posición relativa del pedal (%)	Relative pedal position (%)
+Presión barométrica (kPa)	Barometric pressure (kPa)
+Presión de combustible (kPa)	Fuel pressure (kPa)
+Presión de vapor EVAP (Pa)	EVAP vapour pressure (Pa)
+Presión del múltiple de admisión MAP (kPa)	Intake manifold pressure MAP (kPa)
+Presión del riel de combustible (kPa)	Fuel rail pressure (kPa)
+Purga EVAP comandada (%)	Commanded EVAP purge (%)
+Relación aire/combustible comandada	Commanded air/fuel ratio
+Sensor de oxígeno 1 (banco 1)	Oxygen sensor 1 (bank 1)
+Sensor de oxígeno 2 (banco 1)	Oxygen sensor 2 (bank 1)
+Sensor de oxígeno 3	Oxygen sensor 3
+Sensor de oxígeno 4	Oxygen sensor 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Wideband oxygen sensor 1 (current)
+Sensor de oxígeno de banda ancha 1	Wideband oxygen sensor 1
+Sensores de oxígeno presentes	Oxygen sensors present
+Temperatura del aceite del motor (°C)	Engine oil temperature (°C)
+Temperatura del aire de admisión (°C)	Intake air temperature (°C)
+Temperatura del catalizador, banco 1 (°C)	Catalyst temperature, bank 1 (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Catalyst temperature, bank 1 sensor 2 (°C)
+Temperatura del refrigerante (°C)	Coolant temperature (°C)
+Temperatura exterior (°C)	Outside temperature (°C)
+Tiempo con la luz del motor encendida (min)	Time with engine light on (min)
+Tiempo desde el arranque (s)	Time since engine start (s)
+Tiempo desde que se borraron los códigos (min)	Time since codes were cleared (min)
+Tipo de combustible	Fuel type
+Torque de referencia (Nm)	Reference torque (Nm)
+Torque pedido (%)	Demanded torque (%)
+Torque real (%)	Actual torque (%)
+Velocidad (km/h)	Speed (km/h)
+Voltaje del computador (V)	Control module voltage (V)
+lazo abierto (carga o freno motor)	open loop (load or engine braking)
+lazo abierto (motor frío)	open loop (cold engine)
+lazo abierto por falla	open loop due to a fault
+lazo cerrado (normal)	closed loop (normal)
+lazo cerrado con falla de sensor	closed loop with a sensor fault
+luz apagada	light off
+luz encendida	light on
+EOBD (Europa)	EOBD (Europe)
+EOBD y OBD-II	EOBD and OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD and OBD-II
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Architect's matte stone: fine grain, a grid and registration marks in the corners, huge thin numerals and a needle ruler. Has a light version.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidian and lava: dark glass with ember edges, a lava glow below and rising embers, shift lights and a racing tachometer. Always dark.

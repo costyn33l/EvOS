@@ -417,6 +417,16 @@ final class Show {
         skin = k;
     }
 
+    private static final java.util.HashMap<String, Typeface> FONTS = new java.util.HashMap<String, Typeface>();
+
+    /** Letra incluida en la app (assets/fonts), guardada una vez; null si no se pudo leer. */
+    static synchronized Typeface asset(String n) {
+        if (FONTS.containsKey(n)) return FONTS.get(n);
+        Typeface t = app == null ? null : font(n, null);
+        if (app != null) FONTS.put(n, t);
+        return t;
+    }
+
     private static Typeface font(String n, Typeface fb) {
         try { return Typeface.createFromAsset(app.getAssets(), "fonts/" + n + ".ttf"); } catch (Throwable e) { return fb; }
     }

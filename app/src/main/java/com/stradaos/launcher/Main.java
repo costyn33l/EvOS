@@ -2904,6 +2904,62 @@ public class Main extends Activity {
             TextView hint = tv("Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.", 12, MUTED, false);
             place(p, hint, 28, 488, lw - 28, 20);
         }
+        // batería de 12 V: reposo, arranque y carga (se mide sola con cada arranque)
+        try {
+            float[] bl = Battery.last(this);
+            int g = Battery.grade(bl);
+            if (g > 0) {
+                LinearLayout r = new LinearLayout(this);
+                r.setGravity(Gravity.CENTER_VERTICAL);
+                ImageView bi = new ImageView(this);
+                bi.setImageBitmap(asset("ic/obd_" + obdIconName("volt") + ".png"));
+                bi.setColorFilter(g == 1 ? 0xFF3DDC84 : g == 2 ? 0xFFF5A524 : RED);
+                r.addView(bi, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
+                StringBuilder b = new StringBuilder(I18n.t(g == 1 ? "Batería: bien" : g == 2 ? "Batería: revisar" : "Batería: débil"));
+                b.append("\n");
+                String sep = "";
+                if (!Float.isNaN(bl[0])) { b.append(I18n.t("reposo")).append(' ').append(String.format(I18n.num, "%.1f V", bl[0])); sep = " · "; }
+                if (!Float.isNaN(bl[1])) { b.append(sep).append(I18n.t("arranque")).append(' ').append(String.format(I18n.num, "%.1f V", bl[1])); sep = " · "; }
+                if (!Float.isNaN(bl[2])) b.append(sep).append(I18n.t("carga")).append(' ').append(String.format(I18n.num, "%.1f V", bl[2]));
+                TextView bt = tv(b.toString(), 13, TEXT, false);
+                multiLine(bt);
+                bt.setPadding((int) (12 * s), 0, 0, 0);
+                r.addView(bt, new LinearLayout.LayoutParams(0, -2, 1));
+                list.addView(r, new LinearLayout.LayoutParams(-1, (int) (58 * s)));
+            }
+        } catch (Throwable ignored) { }
+        if (codes.isEmpty()) {
+            // sin códigos ahora: los que tuvo antes (historial en el equipo)
+            try {
+                org.json.JSONObject hist = new org.json.JSONObject(Obd.prefs(this).getString("dtc_log", "{}"));
+                List<String> ks = new ArrayList<String>();
+                java.util.Iterator<String> it = hist.keys();
+                while (it.hasNext()) ks.add(it.next());
+                final org.json.JSONObject hh = hist;
+                java.util.Collections.sort(ks, new java.util.Comparator<String>() { public int compare(String a, String b) {
+                    return Long.compare(hh.optJSONObject(b).optLong("last"), hh.optJSONObject(a).optLong("last")); } });
+                if (!ks.isEmpty()) list.addView(srLabel("Historial de códigos", 12, MUTED), new LinearLayout.LayoutParams(-1, (int) (30 * s)));
+                for (int i = 0; i < ks.size() && i < 12; i++) {
+                    final String code = ks.get(i);
+                    org.json.JSONObject o = hist.optJSONObject(code);
+                    DtcInfo.Entry e = DtcInfo.get(this, code);
+                    String what = e.es != null ? e.es : e.en != null ? e.en : DtcInfo.system(code);
+                    LinearLayout r = new LinearLayout(this);
+                    r.setGravity(Gravity.CENTER_VERTICAL);
+                    TextView c = srNum(code, 17, MUTED);
+                    r.addView(c, new LinearLayout.LayoutParams((int) (76 * s), -2));
+                    TextView d = tv(what, 13, SOFT, false);
+                    d.setSingleLine(true);
+                    d.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    r.addView(d, new LinearLayout.LayoutParams(0, -2, 1));
+                    TextView w = tv(I18n.sdf("d MMM").format(new Date(o.optLong("last"))), 12, MUTED, false);
+                    w.setPadding((int) (8 * s), 0, 0, 0);
+                    r.addView(w);
+                    r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { obdDialogs().showCode(code); } });
+                    list.addView(r, new LinearLayout.LayoutParams(-1, (int) (36 * s)));
+                }
+            } catch (Throwable ignored) { }
+        }
         // monitores de emisiones
         float mx = lw + 28, mw = W - mx - 28;
         place(p, srLabel("Monitores de emisiones", 12, MUTED), mx, 26, mw, 16);
@@ -3050,6 +3106,12 @@ public class Main extends Activity {
     /** Suma un tramo al viaje (velocidad v en km/h durante dt segundos) y lo guarda cada 30 s. */
     private void tripAdd(float dt, float v, long now) {
         srTripLoad();
+        if (!Float.isNaN(v) && v >= 3) {
+            // más de 30 min detenido: el viaje anterior se guarda en el historial y empieza uno nuevo
+            long wall = System.currentTimeMillis(), last = prefs.getLong("trip_last_move", 0);
+            if (last > 0 && wall - last > 30 * 60000L && srTripM > 500) tripArchive(last);
+            if (wall - last > 20000) prefs.edit().putLong("trip_last_move", wall).apply();
+        }
         if (dt > 0 && !Float.isNaN(v) && v >= 3) {
             srTripM += v / 3.6f * dt;
             srTripS += dt;
@@ -3057,6 +3119,54 @@ public class Main extends Activity {
                 srTripL += Obd.FUEL_H.value / 3600f * dt;
             if (now - srTripSavedAt > 30000) { srTripSave(); srTripSavedAt = now; }
         }
+    }
+
+    /** Guarda el viaje de ahora en el historial (últimos 60) y lo pone en cero. */
+    private void tripArchive(long endWall) {
+        srTripLoad();
+        try {
+            if (srTripM > 300) {
+                org.json.JSONArray a = new org.json.JSONArray(prefs.getString("trip_log", "[]"));
+                org.json.JSONObject o = new org.json.JSONObject();
+                o.put("start", prefs.getLong("trip_start", endWall - (long) (srTripS * 1000)));
+                o.put("end", endWall);
+                o.put("m", Math.round(srTripM));
+                o.put("s", Math.round(srTripS));
+                o.put("l", Math.round(srTripL * 100) / 100.0);
+                a.put(o);
+                while (a.length() > 60) a.remove(0);
+                prefs.edit().putString("trip_log", a.toString()).apply();
+            }
+        } catch (Throwable e) { Guard.log("Viaje › historial: " + e); }
+        prefs.edit().remove("trip_m").remove("trip_s").remove("trip_l").remove("trip_start").apply();
+        srTripM = 0; srTripS = 0; srTripL = 0;
+        srTripN = 0;
+    }
+
+    /** El historial de viajes como CSV (para la hoja de cálculo o la contabilidad). */
+    private void tripExport() {
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(prefs.getString("trip_log", "[]"));
+            StringBuilder b = new StringBuilder("start,end,km,minutes,avg_kmh,fuel_l,l_per_100km\n");
+            java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+            for (int i = 0; i < a.length(); i++) {
+                org.json.JSONObject o = a.getJSONObject(i);
+                double km = o.optDouble("m", 0) / 1000.0, min = o.optDouble("s", 0) / 60.0, l = o.optDouble("l", 0);
+                b.append(f.format(new Date(o.optLong("start")))).append(',').append(f.format(new Date(o.optLong("end")))).append(',')
+                    .append(String.format(Locale.US, "%.2f,%.0f,%.0f,%.2f,%s", km, min, min > 0.5 ? km / (min / 60) : 0, l,
+                        l > 0.05 && km > 1 ? String.format(Locale.US, "%.1f", l / km * 100) : "")).append('\n');
+            }
+            java.io.File dir = new java.io.File(getExternalFilesDir(null), "export");
+            dir.mkdirs();
+            java.io.File out = new java.io.File(dir, "evos-viajes.csv");
+            java.io.FileOutputStream fo = new java.io.FileOutputStream(out);
+            fo.write(b.toString().getBytes("UTF-8"));
+            fo.close();
+            Intent i = new Intent(Intent.ACTION_SEND).setType("text/csv")
+                .putExtra(Intent.EXTRA_SUBJECT, "EvOS").putExtra(Intent.EXTRA_TEXT, b.toString());
+            if (carHost()) { toast(I18n.t("Guardado en el teléfono:") + " " + out.getAbsolutePath()); return; }
+            startActivity(Intent.createChooser(i, I18n.t("Exportar viajes")));
+        } catch (Throwable e) { toast(I18n.t("No se pudo exportar")); Guard.log("Viajes CSV: " + e); }
     }
 
     /** El viaje cuando no hay Showroom en pantalla (lo llama el tic de los cuadros). */
@@ -3104,20 +3214,52 @@ public class Main extends Activity {
         float[] d = new float[srTripN];
         for (int i = 0; i < srTripN; i++) d[i] = useMph() ? srTripHist[i] * 0.621371f : srTripHist[i];
         ln.set(d);
-        place(p, ln, 28, gy + 34, W - 56, Math.max(40, 440 - gy - 34));
-        FrameLayout rs = srTile("reset", "Reiniciar", false, 0, 64, srGo(new Runnable() { public void run() {
-            prefs.edit().remove("trip_m").remove("trip_s").remove("trip_l").remove("trip_start").apply();
-            srTripM = 0; srTripS = 0; srTripL = 0;
-            srTripN = 0;
+        float chH = Math.max(40, Math.min(110, 360 - gy - 34));
+        place(p, ln, 28, gy + 34, W - 56, chH);
+        // historial: los últimos viajes (más de 30 min detenido = viaje nuevo)
+        float hy = gy + 34 + chH + 10;
+        place(p, srLabel("Últimos viajes", 12, MUTED), 28, hy, 300, 16);
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(prefs.getString("trip_log", "[]"));
+            int rows = Math.max(0, Math.min(3, (int) ((452 - hy - 20) / 22)));
+            if (a.length() == 0) place(p, tv(I18n.t("Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar."), 13, MUTED, false), 28, hy + 22, W - 56, 20);
+            for (int i = 0; i < rows && i < a.length(); i++) {
+                org.json.JSONObject o = a.getJSONObject(a.length() - 1 - i);
+                double hk = o.optDouble("m", 0) / 1000.0, l = o.optDouble("l", 0);
+                long mins = Math.round(o.optDouble("s", 0) / 60);
+                String row = I18n.sdf("d MMM, HH:mm").format(new Date(o.optLong("start"))) + "   ·   "
+                    + String.format(I18n.num, "%.1f", toUnit((float) hk)) + " " + unit() + "   ·   " + (mins / 60) + ":" + String.format(Locale.US, "%02d", mins % 60) + " h"
+                    + (l > 0.05 && hk > 1 ? "   ·   " + String.format(I18n.num, "%.1f", l / hk * 100) + " L/100" : "");
+                place(p, tv(row, 13, TEXT, false), 28, hy + 22 + i * 22, W - 56, 20);
+            }
+        } catch (Throwable ignored) { }
+        FrameLayout rs = srTile("reset", "Nuevo viaje", false, 0, 64, srGo(new Runnable() { public void run() {
+            tripArchive(System.currentTimeMillis());
             srBuildTrip();
         }}));
         place(p, rs, 28, 462, 150, 64);
-        long t0 = prefs.getLong("trip_start", 0);
-        String since = t0 > 0 ? I18n.t("Desde") + " " + I18n.sdf("d MMM, HH:mm").format(new Date(t0)) + " · " : "";
+        FrameLayout ex = srTile("list", "Exportar", false, 0, 64, srGo(new Runnable() { public void run() { tripExport(); } }));
+        place(p, ex, 190, 462, 150, 64);
+        // dónde quedó estacionado
+        final double[] pk = Parking.spot(this);
         TextView note = tv("", 12, MUTED, false);
-        note.setText(since + I18n.t("Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner."));
+        if (pk != null) {
+            long ago = Math.max(0, (System.currentTimeMillis() - (long) pk[2]) / 60000);
+            String when = ago < 60 ? I18n.f("hace %d min", ago) : ago < 1440 ? I18n.f("hace %d h", ago / 60) : I18n.sdf("d MMM, HH:mm").format(new Date((long) pk[2]));
+            note.setText("🅿  " + I18n.t("Estacionado") + " · " + when + "\n" + I18n.t("Toca para verlo en el mapa"));
+            note.setTextColor(TEXT);
+            note.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                closeVehicleHub();
+                if (srOn()) srShow(1);
+                if (liveMap != null) liveMap.exploreTo(pk[0], pk[1]);
+            }});
+        } else {
+            long t0 = prefs.getLong("trip_start", 0);
+            String since = t0 > 0 ? I18n.t("Desde") + " " + I18n.sdf("d MMM, HH:mm").format(new Date(t0)) + " · " : "";
+            note.setText(since + I18n.t("Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner."));
+        }
         multiLine(note);
-        place(p, note, 194, 470, W - 222, 48);
+        place(p, note, 356, 466, W - 384, 56);
     }
 
     // ── Vehículo › Presentación › Modelo ──
@@ -4833,6 +4975,8 @@ public class Main extends Activity {
         {"ac", "Aire acondicionado", "0", "12", "ac_unit"},
         {"insurance", "Seguro obligatorio (SOAT)", "0", "12", "verified_user"},
         {"inspection", "Revisión técnico-mecánica", "0", "12", "fact_check"},
+        {"vignette", "Viñeta de autopista", "0", "12", "verified_user"},
+        {"kit", "Botiquín y extintor", "0", "12", "handyman"},
         {"wash", "Lavado", "0", "2w", "local_car_wash"},
     };
     /** Íconos para elegir al crear un mantenimiento. */
@@ -10467,6 +10611,7 @@ public class Main extends Activity {
             lastFixAny = lastFix;
             if (l.hasAltitude()) srAlt = (float) l.getAltitude();
             setGps(true, l.hasSpeed() ? l.getSpeed() * 3.6f : 0);
+            if (Nav.active == null && prefs.getBoolean("osm_limit", true)) SpeedLimit.feed(l);
             feedMap(l);
             sunSpot(l.getLatitude(), l.getLongitude());
             saveLoc(l);
@@ -10543,6 +10688,40 @@ public class Main extends Activity {
         if (carbRpm != null) carbRpm.set(r);
     }
 
+    /** Límite de la calle (navegando, el de la ruta; si no, el de OpenStreetMap), en la unidad de la pantalla; 0 = no se sabe. */
+    private int limitNow() {
+        int k = limitKmh();
+        if (k <= 0) return 0;
+        return useMph() ? Math.max(5, (int) (Math.round((k / 1.60934) / 5.0) * 5)) : k;
+    }
+
+    private int limitKmh() {
+        if (Nav.active != null && Nav.curSpeedLimitKmh > 0) return Nav.curSpeedLimitKmh;
+        return prefs.getBoolean("osm_limit", true) ? SpeedLimit.kmh() : 0;
+    }
+
+    private boolean overLimit;
+    private long overSince;
+
+    /** Un solo aviso (tono corto) cada vez que pasas el límite por más de 5 km/h durante 3 s. */
+    private void checkLimit(float kmh, boolean ok) {
+        int lim = limitKmh();
+        long now = SystemClock.elapsedRealtime();
+        boolean over = ok && lim > 0 && kmh > lim + Math.max(5, lim * 0.05f);
+        if (!over) { overSince = 0; if (kmh < lim) overLimit = false; return; }
+        if (overSince == 0) overSince = now;
+        if (!overLimit && now - overSince > 3000) {
+            overLimit = true;
+            if (prefs.getBoolean("osm_limit_beep", true) && Nav.active == null) {
+                try {
+                    final android.media.ToneGenerator tg = new android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 70);
+                    tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP2, 350);
+                    h.postDelayed(new Runnable() { public void run() { try { tg.release(); } catch (Throwable ignored) { } } }, 600);
+                } catch (Throwable ignored) { }
+            }
+        }
+    }
+
     private void showSpeed() {
         float ob = obdKmh();
         boolean fromObd = !Float.isNaN(ob);
@@ -10556,21 +10735,19 @@ public class Main extends Activity {
             if (idleSpeedTv != null) idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
             if (idleGauge != null) idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
         }
+        try { checkLimit(kmh, ok); } catch (Throwable ignored) { }
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
         if (carGauge != null) carGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-        if (evGauge != null) evGauge.setSpeed(kmh < 2 ? 0 : v, ok, fromObd, Nav.active != null && Nav.curSpeedLimitKmh > 0
-            ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+        if (evGauge != null) evGauge.setSpeed(kmh < 2 ? 0 : v, ok, fromObd, limitNow());
         if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
         clSpeed = ok ? (kmh < 2 ? 0 : v) : Float.NaN; clSpeedObd = fromObd;
         clRefresh();
-        if (srOn()) srSpeed(kmh < 2 ? 0 : v, ok, fromObd, Nav.active != null && Nav.curSpeedLimitKmh > 0
-            ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+        if (srOn()) srSpeed(kmh < 2 ? 0 : v, ok, fromObd, limitNow());
         if (faroGauge != null) {
             faroGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
+            int lim = limitNow();
             faroGauge.setLimit(lim);
         }
         if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
@@ -11163,6 +11340,25 @@ public class Main extends Activity {
             .setNegativeButton("Cerrar", null).show();
     }
 
+    /** Envía el diagnóstico como texto (WhatsApp, correo…), sin tener que copiar la carpeta a una USB. */
+    private void shareDiag() {
+        try {
+            java.io.File dir = new java.io.File(android.os.Environment.getExternalStorageDirectory(), "StradaDiag");
+            StringBuilder b = new StringBuilder();
+            java.io.File[] fs = dir.listFiles();
+            if (fs != null) for (java.io.File f : fs) {
+                if (!f.isFile() || !f.getName().endsWith(".txt") || b.length() > 300000) continue;
+                b.append("===== ").append(f.getName()).append(" =====\n");
+                byte[] d = Backup.readAll(new java.io.FileInputStream(f));
+                b.append(new String(d, 0, Math.min(d.length, 120000), "UTF-8")).append("\n\n");
+            }
+            Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, "EvOS " + Updates.currentVersion(this) + " · diagnóstico")
+                .putExtra(Intent.EXTRA_TEXT, b.toString());
+            startActivity(Intent.createChooser(i, I18n.t("Enviar diagnóstico")));
+        } catch (Throwable e) { toast("No se pudo abrir la app"); }
+    }
+
     private void runDiag() {
         toast("Exportando… puede tardar un minuto");
         new Thread(new Runnable() {
@@ -11173,6 +11369,8 @@ public class Main extends Activity {
                         new TB(Main.this, dlg())
                             .setTitle("Diagnóstico listo")
                             .setMessage("Se guardó en:\n" + r + "\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de EvOS en GitHub.")
+                            .setNeutralButton(carHost() ? null : "Enviar", carHost() ? null : new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int w) { shareDiag(); } })
                             .setPositiveButton("OK", null).show();
                     }
                 });
@@ -13329,6 +13527,12 @@ public class Main extends Activity {
                 prefs.edit().putBoolean("map_heading", i == 1).apply(); LiveMapView.headingUp = i == 1;
                 if (liveMap != null) liveMap.invalidate(); showSettings(settingsCat);
             }});
+        toggle(mo, "Límite de velocidad de la calle", "De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra",
+            prefs.getBoolean("osm_limit", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("osm_limit", i == 1).apply(); showSpeed(); showSettings(settingsCat); }});
+        if (prefs.getBoolean("osm_limit", true))
+            toggle(mo, "Tono al pasar el límite", "Uno corto, al pasarlo por más de 5 km/h", prefs.getBoolean("osm_limit_beep", true), new IntCb() { public void on(int i) {
+                prefs.edit().putBoolean("osm_limit_beep", i == 1).apply(); showSettings(settingsCat); }});
         // #68: «Abajo» deja ver más camino por delante al navegar con el mapa según la dirección (Centro = como siempre)
         segmented(mo, "Posición del carro", "Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)",
             new String[]{"Centro", "Abajo"}, prefs.getInt("map_car_pos", 0) == 1 ? 1 : 0, new IntCb() { public void on(int i) {
@@ -13845,6 +14049,17 @@ public class Main extends Activity {
             if (i == 1) { h.removeCallbacks(autoBackup); h.postDelayed(autoBackup, 500); }
             showSettings(settingsCat);
         }});
+        // ajustes comunes con la app compañera del mismo teléfono (EvOS ↔ EvOS Auto)
+        if (PrefSync.peerOk(this)) {
+            final String peer = PrefSync.peerName(this);
+            LinearLayout sy = section(body, "Ajustes comunes");
+            row(sy, I18n.f("Copiar los ajustes de %s", peer), I18n.t("Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono"),
+                null, new Runnable() { public void run() { syncFromPeer(false); } });
+            if (carHost() || ObdShare.isAuto(this))
+                toggle(sy, I18n.f("Copiar de %s al conectar", peer), I18n.t("Cada vez que empieza Android Auto, sin preguntar"),
+                    prefs.getBoolean("sync_peer_auto", false), new IntCb() { public void on(int i) {
+                        prefs.edit().putBoolean("sync_peer_auto", i == 1).apply(); showSettings(settingsCat); }});
+        }
         LinearLayout hm = section(body, "Al encender");
         final boolean def = isDefaultHome();
         row(hm, "Launcher predeterminado", "La que aparece al encender y al tocar Inicio", def ? "EvOS ✓" : "Otra · toca para cambiar", new Runnable() { public void run() {
@@ -14039,6 +14254,18 @@ public class Main extends Activity {
             }})
             .setNegativeButton(I18n.t("Cancelar"), null)
             .show();
+    }
+
+    /** Trae la configuración de la app compañera; quiet = sin preguntar (al empezar Android Auto). */
+    void syncFromPeer(final boolean quiet) {
+        new Thread(new Runnable() { public void run() {
+            final String json = PrefSync.pull(Main.this);
+            h.post(new Runnable() { public void run() {
+                if (json == null) { if (!quiet) toast(I18n.f("No se pudo leer la configuración de %s", PrefSync.peerName(Main.this))); return; }
+                if (!quiet) { confirmRestore(json); return; }
+                if (Backup.apply(Main.this, json) == null) reloadAll();
+            }});
+        }}, "EvOSSync").start();
     }
 
     private void confirmRestore(final String json) {
@@ -14384,7 +14611,7 @@ public class Main extends Activity {
         new Thread(new Runnable() { public void run() {
             File out = null;
             try {
-                if (r.apkUrl == null || !r.apkUrl.startsWith(Updates.APK_PREFIX)) throw new Exception("origen no permitido");
+                if (!Updates.allowedApk(Main.this, r.apkUrl)) throw new Exception("origen no permitido");
                 byte[] data = Net.get(r.apkUrl, 60000);
                 File dir = getExternalFilesDir(null);
                 if (dir == null) dir = getFilesDir();

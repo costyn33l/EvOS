@@ -1919,3 +1919,518 @@ Posición del carro	Az autó helyzete
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Lent: navigáció közben többet látsz az előtted lévő útból (haladási irányú térképpel)
 Centro	Középen
 Abajo	Lent
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Matt építészkő: finom szemcse, rács és illesztőjelek a sarkokban, hatalmas vékony számok és mutatós vonalzó. Van világos változata.
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obszidián és láva: sötét üveg parázsló szélekkel, lent lávafény és felszálló szikrák, váltójelző fények és verseny-fordulatszámmérő. Mindig sötét.
+Parámetros del motor	Motorparaméterek
+Mantén presionado para ponerlo en la pantalla de inicio	Hosszan nyomd meg, hogy a kezdőképernyőre kerüljön
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	Hosszan nyomj meg egy értéket, hogy a kezdőképernyőre kerüljön · húzd jobbra a visszalépéshez
+Ya está en la pantalla de inicio	Már a kezdőképernyőn van
+¿En lugar de cuál?	Melyik helyett?
+En la pantalla de inicio:	A kezdőképernyőn:
+Datos en la tarjeta del vehículo	Értékek a járműkártyán
+Temas EvOS	EvOS-témák
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	A megszokott kezdőképernyő a választott kiemelőszínnel. Van világos változata.
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	Matt üveg kártyák sötét háttéren, mentazöld kiemelések és nagy sebességkijelzés energiasávval. Van világos változata.
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	Villanyautó-műszer három ívvel: sebesség, fordulatszám és hűtőfolyadék, rózsaszínben, lilában és ciánban. Van világos változata.
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	Neon szélek a választott kiemelőszínben, oldalsó alkalmazássáv és felkapcsolt fényszórós autó egy fényrács felett. Mindig sötét.
+Opciones del tema	Téma beállításai
+Música Bluetooth en la pantalla	Bluetooth-zene a képernyőn
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	Ha kikapcsolod, a térkép, az Android Auto és a CarPlay foglalja el az egész helyet
+Datos del escáner en la tarjeta del vehículo	Szkennerértékek a járműkártyán
+Los demás se ven al tocar o deslizar la tarjeta	A többi a kártya megérintésekor vagy elhúzásakor jelenik meg
+Elegir los datos	Értékek kiválasztása
+Todos los datos del escáner en vivo	Minden szkennerérték, élőben
+Showroom	Showroom
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	Mint egy autószalon: oldalsó menü Térképpel, Zenével, Járművel, Alkalmazásokkal és Beállításokkal, az autó rácsos padlón, alatta a gombkonzol. Válaszd ki az autó típusát és színét. Mindig sötét.
+Inicio	Kezdőlap
+Presentación	Áttekintés
+Instrumentos	Műszerek
+Parámetros	Paraméterek
+Viaje	Út
+Modelo del carro	Autótípus
+Modelo mostrado	Megjelenített típus
+Tu foto	Saját fotó
+Hatchback	Ferdehátú
+Sedán	Szedán
+Familiar	Kombi
+Coupé	Kupé
+Monovolumen	Egyterű
+Violeta	Lila
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	Az EvOS rajzolta, nem egy márka fotói. Az autó a Kezdőlapon és a Járműben változik.
+Velocidad · GPS	Sebesség · GPS
+Velocidad · OBD	Sebesség · OBD
+Anterior	Előző
+Temperaturas	Hőmérsékletek
+Aire y electricidad	Levegő és elektromosság
+Esperando datos del escáner…	Várakozás a szkenner adataira…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	Hosszan nyomj meg egy értéket, hogy a Kezdőlapra kerüljön (★). Érintsd meg a grafikonjához.
+Conecta el escáner OBD-II	Csatlakoztasd az OBD-II szkennert
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	Csatlakoztasd az OBD-II szkennert a fordulatszám és a motoradatok megjelenítéséhez.
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	Csak olvasás: az EvOS olvassa a motoradatokat, és soha nem ír az autó vezérlőegységébe.
+Escáner sin conexión	A szkenner nincs csatlakoztatva
+Luz del motor apagada	A motorhibajelző nem világít
+1 código de falla	1 hibakód
+{} códigos de falla	{} hibakód
+El auto no los informa	Az autó nem jelzi őket
+Se leen al conectar	Csatlakozáskor olvasva
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	Érints meg egy kódot, hogy lásd, mit jelent, megkérdezd az MI-t, és lásd a hiba pillanatának adatait.
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	Még nincs karbantartás. Add hozzá az olajcserét, szűrőket, fékeket, biztosítást, műszaki vizsgát…
+Agregar	Hozzáadás
+Distancia	Távolság
+Tiempo en marcha	Menetidő
+Velocidad media	Átlagsebesség
+Consumo medio	Átlagfogyasztás
+Combustible usado	Elhasznált üzemanyag
+Altitud	Magasság
+Velocidad en el viaje	Sebesség az út során
+Reiniciar	Nullázás
+Desde	Kezdete
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	Akkor mérjük, amikor az EvOS a képernyőn van, GPS-szel vagy a szkennerrel. A fogyasztás a szkennertől jön.
+del tablero (OBD)	a műszerfalról (OBD)
+estimado con GPS	GPS-szel becsülve
+Telemetría	Telemetria
+Del tema	A témáé
+Cuadro en el inicio	Műszer a kezdőképernyőn
+Cuadro en Instrumentos	Műszer a Műszerek oldalon
+Capacidad del tanque	Tankméret
+Capacidad del tanque (litros)	Tankméret (liter)
+Sin indicar: el cuadro muestra el % y no la autonomía	Nincs beállítva: a műszer %-ot mutat, hatótávot nem
+Revoluciones	Fordulat
+Carga	Terhelés
+Admisión	Szívás
+Autonomía	Hatótáv
+Hora	Idő
+afuera	kint
+últimos 60 s	utolsó 60 mp
+Tanque	Tank
+medio	átlag
+autonomía	hatótáv
+archivo	fájl
+Presión diferencial del DPF	DPF nyomáskülönbség
+Temperatura antes del DPF	DPF belépő hőmérséklet
+Temperatura después del DPF	DPF kilépő hőmérséklet
+Necesidad de regenerar el DPF	DPF regenerálási igény
+Hollín calculado	Korom (számított)
+Hollín medido	Korom (mért)
+Ceniza en el DPF	DPF hamu
+Desde la última regeneración	Az utolsó regenerálás óta
+Tiempo desde la regeneración	Idő a regenerálás óta
+Temperatura del turbo	Turbóhőmérséklet
+Filtro de partículas	Részecskeszűrő
+Filtro de partículas (DPF)	Részecskeszűrő (DPF)
+Regeneración en curso	Regenerálás folyamatban
+El auto no entrega el VIN	Az autó nem jelzi a VIN-t
+DPF: sí (datos del motor VAG)	DPF: van (VAG motoradatok)
+DPF: sí	DPF: van
+DPF: el auto no lo informa	DPF: az autó nem jelzi
+Metanol	Metanol
+Etanol	Etanol
+Diésel	Dízel
+GLP	LPG
+GNC	CNG
+Eléctrico	Elektromos
+Bicombustible (gasolina)	Kétüzemanyagos (benzin)
+Híbrido (gasolina)	Hibrid (benzin)
+Híbrido (etanol)	Hibrid (etanol)
+Híbrido (diésel)	Hibrid (dízel)
+Híbrido eléctrico	Elektromos hibrid
+Presión de combustible	Üzemanyagnyomás
+Presión del riel de inyección	Railnyomás
+Presión absoluta del riel	Abszolút railnyomás
+Etanol en el combustible	Etanol az üzemanyagban
+Pedal del acelerador	Gázpedál
+Batería del híbrido	Hibrid akkumulátor
+Avance de la inyección	Befecskendezési előgyújtás
+Par pedido	Igényelt nyomaték
+Par real	Tényleges nyomaték
+Par del motor	Motornyomaték
+Potencia	Teljesítmény
+Presión del turbo	Töltőnyomás
+Aviso de tráfico	Forgalmi figyelmeztetés
+Salida o entrada cerrada	Lehajtó vagy felhajtó lezárva
+Obras	Útépítés
+Cargador eléctrico	Elektromos töltő
+Área de descanso	Pihenőhely
+Gasolinera	Benzinkút
+Estacionamiento	Parkoló
+Conductor en sentido contrario	Szembe haladó jármű
+Tráfico lento	Lassú forgalom
+Atasco	Dugó
+Vehículo averiado	Lerobbant jármű
+Objetos en la vía	Tárgyak az úton
+Personas en la vía	Emberek az úton
+Animales en la vía	Állatok az úton
+Vía resbaladiza	Csúszós út
+Visibilidad reducida	Korlátozott látótávolság
+Daños en un puente	Hídkár
+Daños en la calzada	Útburkolat-kár
+Peligro	Veszély
+%s en %s km	%s %s km múlva
+Sentido	Irány
+Velocidad media: %d km/h	Átlagsebesség: %d km/h
+Retraso: %d min	Késés: %d perc
+La vía está cerrada	Az út le van zárva
+Hasta	Eddig
+Largo	Hossz
+Ancho máximo	Legnagyobb szélesség
+Puntos de carga: %s	Töltőpontok: %s
+Operador	Üzemeltető
+Lugares para autos: %s	Személyautó-helyek: %s
+Lugares para camiones: %s	Teherautó-helyek: %s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	Árak: Tankerkönig (MTS-K), CC BY 4.0
+Libres: %d de %d	Szabad: %d / %d
+A %s km de ti	%s km-re
+Texto original (alemán), Autobahn GmbH:	Eredeti szöveg (német), Autobahn GmbH:
+Gasolina E10	Benzin E10
+Gasolina E5	Benzin E5
+Lluvia helada	Ónos eső
+Helada fuerte	Erős fagy
+Helada	Fagy
+Nieve con viento	Hófúvás
+Nevada	Havazás
+Vientos huracanados	Orkán erejű szél
+Tormenta de viento	Vihar
+Ráfagas de viento	Széllökések
+Tormenta eléctrica	Zivatar
+Granizo	Jégeső
+Lluvia intensa	Heves eső
+Deshielo	Olvadás
+Calor	Hőség
+nivel %d	%d. fokozat
+Tráfico de Alemania	Németországi forgalom
+En Alemania	Németországban
+Fuera de Alemania	Németországon kívül
+Autopistas	Autópályák
+Marcas en el mapa	Jelölések a térképen
+Actualizado	Frissítve
+Tráfico en Alemania	Forgalom Németországban
+Información de tráfico en Alemania	Forgalmi információk Németországban
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	Az Autobahn GmbH és az InfraNode nyilvános adatai, kulcs nélkül. Csak akkor kéri le, ha Németországban vagy
+Avisos: atascos, accidentes, peligros	Figyelmeztetések: dugók, balesetek, veszélyek
+En las autopistas cercanas y en las de tu ruta	A közeli autópályákon és az útvonaladon
+Cierres de vías y de salidas	Út- és lehajtózárak
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	Lezárt szakaszok pirossal; lezárt le- és felhajtók, ahogy közeledsz
+Obras en autopistas	Autópálya-építések
+Con el tramo afectado, las fechas y el ancho máximo	Az érintett szakasszal, dátumokkal és legnagyobb szélességgel
+Cargadores en autopistas	Autópálya-töltők
+Puntos de carga, potencia y operador	Töltőpontok, teljesítmény és üzemeltető
+Áreas de descanso	Pihenőhelyek
+Lugares para autos y camiones, servicios	Személyautó- és teherautó-helyek
+Precios de combustible	Üzemanyagárak
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	Nyitott benzinkutak a közeli városban (Tankerkönig): a legolcsóbb zölddel
+Estacionamientos con lugares libres	Parkolók szabad helyekkel
+Ocupación en vivo en las ciudades que la publican	Élő foglaltság azokban a városokban, amelyek közzéteszik
+Avisos meteorológicos (DWD)	Időjárási figyelmeztetések (DWD)
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	Fagy, köd, vihar… a közeli városra, a térkép bal alsó részén
+Avisar de lo que viene por delante	Figyelmeztetés az előtted lévőkre
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	Egy értesítés a térképen, ha dugóhoz, balesethez vagy lezáráshoz közeledsz
+Combustible de los precios	Üzemanyag az árakhoz
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	Automatikus: amit az autó OBD-n jelez (dízel vagy benzin E5)
+E5	E5
+E10	E10
+Distancia del aviso	Figyelmeztetési távolság
+Se avisa una sola vez por cada suceso	Minden eseményt csak egyszer jelez
+2 km	2 km
+3 km	3 km
+5 km	5 km
+Aviso hablado	Hangos figyelmeztetés
+Lo dice con la voz de navegación	A navigáció hangját használja
+Actualizar los avisos cada	Figyelmeztetések frissítése
+Las obras cada 30 min; cargadores y descansos cada 6 h	Útépítések 30 percenként; töltők és pihenők 6 óránként
+5 min	5 perc
+10 min	10 perc
+15 min	15 perc
+Autopistas y ciudad que se están mirando	Figyelt autópályák és város
+Cerrado para camiones	Teherautóknak lezárva
+Hacia	Irány
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41,6 kbaud (Ford)
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10,4 kbaud (GM)
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · K-vonal, 5 baud
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · lassú inicializálás
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · gyors inicializálás
+Buscar escáneres Bluetooth LE (BLE)	Bluetooth LE (BLE) szkennerek keresése
+Buscando escáneres Bluetooth LE…	Bluetooth LE szkennerek keresése…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	A BLE szkennereket nem az eszköz beállításaiban kell párosítani: bekapcsolt gyújtásnál itt jelennek meg.
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	A Bluetooth LE szkennerekhez Android 4.3 vagy újabb kell
+No se pudo buscar equipos Bluetooth LE	Nem sikerült Bluetooth LE eszközöket keresni
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	A csatlakozó feszültsége túl alacsony: ellenőrizd az akkumulátort vagy a gyújtást
+El escáner Bluetooth LE se desconectó	A Bluetooth LE szkenner bontotta a kapcsolatot
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	Ez a Bluetooth LE eszköz nem tűnik OBD szkennernek (nincs soros port)
+No se pudo escuchar al escáner Bluetooth LE	Nem sikerült figyelni a Bluetooth LE szkennert
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	A Bluetooth LE szkenner nem válaszol: be van dugva és közel van?
+No se pudo conectar con el escáner Bluetooth LE	Nem sikerült csatlakozni a Bluetooth LE szkennerhez
+No se pudo escribir al escáner Bluetooth LE	Nem sikerült írni a Bluetooth LE szkennerre
+Otras señales estándar (SAE J1979)	Egyéb szabványos jelek (SAE J1979)
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	Képletek: OBDb (github.com/OBDb), CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	Add meg a Tankerkönig-kulcsodat a Beállítások › Térkép menüben
+Tankerkönig rechazó la clave	A Tankerkönig elutasította a kulcsot
+Tankerkönig permite una consulta por minuto: espera un momento	A Tankerkönig percenként egy kérést enged: várj egy kicsit
+No hay gasolineras a %d km	Nincs benzinkút %d km-en belül
+No se pudieron traer los precios	Nem sikerült lekérni az árakat
+Tráfico: Die Autobahn GmbH des Bundes	Forgalom: Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	Árak: Tankerkönig.de, CC BY 4.0, MTS-K
+no lo vende o sin precio	nem forgalmazott vagy nincs ár
+Cerrada ahora	Most zárva
+Precios de las	Árak ekkor:
+Fuente	Forrás
+En tu ruta, a %s km	Az útvonaladon, %s km múlva
+Texto original (alemán), Die Autobahn GmbH des Bundes:	Eredeti szöveg (német), Die Autobahn GmbH des Bundes:
+cerrada	zárva
+En tu ruta	Az útvonaladon
+Buscando precios…	Árak keresése…
+%d gasolineras · %s	%d benzinkút · %s
+Esperando el GPS…	Várakozás a GPS-re…
+Precios de combustible (Tankerkönig)	Üzemanyagárak (Tankerkönig)
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	Az ingyenes kulcsoddal: a térképen egy gomb megkeresi a közeli kutakat; a legolcsóbb zölddel
+Clave de Tankerkönig	Tankerkönig-kulcs
+Personal y gratuita: no la compartas. Toca para escribirla	Személyes és ingyenes: ne oszd meg. Érintsd meg a megadáshoz
+Sin clave	Nincs kulcs
+No es válida	Érvénytelen
+Clave de Tankerkönig (API key)	Tankerkönig-kulcs (API-kulcs)
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	A kulcs így néz ki: 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	Hogyan kapod meg a kulcsot
+Reglas de uso de Tankerkönig	A Tankerkönig használati szabályai
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	Regisztrálj ingyen az onboarding.tankerkoenig.de oldalon az e-mail-címeddel, és kapsz egy személyes kulcsot. Add meg itt; ne tedd közzé és ne oszd meg.\n\nAz EvOS a Tankerkönig szabályai szerint használja: árakat csak akkor kér, ha megérinted a térképen a kút gombot, legfeljebb percenként egyszer, a sugárban lévő összes kutat szűrés nélkül mutatja, látható forrással (Tankerkönig.de, CC BY 4.0, az MTS-K adatai). Az árakat nem tárolja és senkinek nem küldi el. A Tankerkönig nem garantálja, hogy az árak naprakészek.
+Radio de búsqueda	Keresési sugár
+Tankerkönig permite hasta 25 km	A Tankerkönig legfeljebb 25 km-t enged
+10 km	10 km
+15 km	15 km
+25 km	25 km
+En las autopistas cercanas y, navegando, en toda la ruta	A közeli autópályákon és navigáláskor a teljes útvonalon
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	Egy értesítés a térképen, ha dugóhoz, balesethez vagy lezáráshoz közeledsz; navigáláskor az útvonalon lévők is
+Fuentes y licencias	Források és licencek
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH, Tankerkönig, InfraNode, DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	Autópálya-forgalom: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, az «Autobahn» alkalmazás nyilvános adatai). Csak a közeli és az útvonaladon lévő autópályákat kéri le, néhány percenként.\n\nÜzemanyagárak: Tankerkönig.de, CC BY 4.0, a Markttransparenzstelle für Kraftstoffe (MTS-K) adatai, a személyes kulcsoddal.\n\nParkolók és időjárási figyelmeztetések: InfraNode (infranode.dev), minden elem forrásával (például «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nAz adatok csak ezen a képernyőn jelennek meg: nem tárolja és nem adja tovább őket. Egyik forrás sem garantálja a teljességet vagy a naprakészséget: a közúti jelzések az irányadók.
+Encendido	Be
+Datos de tu modelo	A típusod adatai
+Cambiar	Módosítás
+Elegir modelo	Típus kiválasztása
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	Adatok: OBDb (github.com/OBDb), CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	A VIN szerint ez egy %s: válaszd ki, hogy a típus saját adatait olvasd (váltó, akkumulátor, klíma…)
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	Válaszd ki a márkát és a típust, hogy az autó saját adatait olvasd (váltó, akkumulátor, klíma…), az OBDb-ből
+Se leen con el auto conectado	Olvasva, amíg az autó csatlakozik
+Responden %d · no los tiene %d · por probar %d	Válaszol %d · nem elérhető %d · ellenőrizendő %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	%d parancsot nem használ (az OBDb-ben nem megerősített, más évjáratokhoz tartozik vagy diagnosztikai munkamenet-váltást igényel): az EvOS csak olvas
+según el VIN	a VIN alapján
+Escribir el nombre de OBDb (Marca-Modelo)	Írd be az OBDb-nevet (Márka-Típus)
+Nombre en OBDb, por ejemplo Volkswagen-Passat	OBDb-név, például Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	Írd be: Márka-Típus, ahogy a github.com/OBDb oldalon
+No leer datos del modelo	Ne olvasson típusadatokat
+Marca del auto (OBDb)	Autómárka (OBDb)
+Bajando los datos del modelo…	A típusadatok letöltése…
+Listo: %s. Abre «Todos los datos» con el auto conectado	Kész: %s. Nyisd meg a «Minden adat» részt csatlakoztatott autóval
+Modelo para los datos propios (OBDb)	Típus a saját adatokhoz (OBDb)
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	Váltó, akkumulátor, klíma… a nyílt OBDb adatbázisból (csak olvasás)
+No se pudo bajar el archivo del modelo	Nem sikerült letölteni a típusfájlt
+El archivo del modelo no es válido	A típusfájl érvénytelen
+Falta bajar el archivo del modelo	A típusfájlt még le kell tölteni
+Otros	Egyéb
+Climatizador	Klíma
+Puertas	Ajtók
+Neumáticos	Gumik
+Viajes	Utak
+Movimiento	Mozgás
+Luces	Világítás
+Mandos	Kezelőszervek
+Cinturones	Biztonsági övek
+Frenos	Fékek
+Escape	Kipufogó
+Emisiones	Kibocsátás
+Dirección	Kormányzás
+Suspensión	Felfüggesztés
+Electricidad	Elektromos rendszer
+Carrocería	Karosszéria
+Asistencias	Vezetéstámogatás
+Airbags	Légzsákok
+Refrigeración	Hűtés
+Ventanillas	Ablakok
+Multimedia	Infotainment
+Mapa: tráfico y gasolineras	Térkép: forgalom és benzinkutak
+Todos los ajustes del mapa	Minden térképbeállítás
+Buscar precios de combustible	Üzemanyagárak lekérése
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	Éjszakai showroom jégkékben: az autó forgóasztalon fénygyűrűkkel, üvegmenü és a sebesség egy ívben. Mindig sötét.
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	Cyberpunk showroom: éjszakai város neonhíddal és nedves aszfalttal, kék és lila szélű üvegpanelek. Mindig sötét.
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	Verseny-showroom: szénszál, a pálya szegélye az autó alatt, váltófények és jelzősárga. Mindig sötét.
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	Ha tetszik az EvOS, adj neki csillagot a GitHubon. Így többen megtalálják.
+Tráfico de HERE y TomTom	HERE és TomTom forgalom
+Tráfico de HERE	HERE forgalom
+Tráfico de TomTom	TomTom forgalom
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	A HERE-kulcsoddal: dugók, balesetek, útépítések és lezárások bármely országban
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	A TomTom-kulcsoddal: dugók, balesetek, útépítések és lezárások bármely országban
+Clave de HERE	HERE-kulcs
+Clave de TomTom	TomTom-kulcs
+Clave de HERE (API key)	HERE-kulcs (API-kulcs)
+Clave de TomTom (API key)	TomTom-kulcs (API-kulcs)
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	A saját fiókodat és kulcsodat használod. A HERE és a TomTom feltételei nem engedik adataikat járműbe szerelt képernyőn szerződés nélkül: nézd meg és dönts.\n\nAz EvOS néhány percenként lekéri a körülötted (kb. 50 km) lévő eseményeket, csak amíg a térkép megkapja a helyzetedet; minden kérés a fiókodra számít. Az adatok csak az eszköz memóriájában maradnak, és forrásukkal jelennek meg.
+Encender	Bekapcsolás
+Toca para escribirla. No la compartas	Érintsd meg a megadáshoz. Ne oszd meg
+La clave no parece válida: solo letras, números, «-» y «_»	A kulcs érvénytelennek tűnik: csak betűk, számjegyek, "-" és "_"
+Cómo conseguir las claves	Hogyan kapod meg a kulcsokat
+HERE y TomTom	HERE és TomTom
+Claves de HERE y TomTom	HERE- és TomTom-kulcsok
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE: a platform.here.com oldalon hozz létre egy alkalmazást, és generálj API-kulcsot "Traffic API v7" hozzáféréssel.\n\nTomTom: a developer.tomtom.com oldalon az irányítópultodon a "My first API key" már működik a "Traffic API"-hoz.\n\nAdd meg itt mindkét kulcsot. Csak ezen az eszközön tárolódik, soha nem jelenik meg teljesen, és csak a saját szolgáltatásának küldjük. Az adatok "© HERE" vagy "© TomTom" jelöléssel jelennek meg.
+%d avisos	%d figyelmeztetés
+Clave no válida o sin permiso para el tráfico	Érvénytelen kulcs vagy nincs forgalmi hozzáférés
+Límite de consultas alcanzado	Elérte a kéréskorlátot
+Tramo	Szakasz
+Hielo	Jég
+Viento fuerte	Erős szél
+Inundación	Áradás
+Mal tiempo	Rossz idő
+Evento	Esemény
+Transporte público	Tömegközlekedés
+Tráfico	Forgalom
+Francia	Franciaország
+España	Spanyolország
+Países Bajos	Hollandia
+Finlandia	Finnország
+Bélgica (Flandes)	Belgium (Flandria)
+Tráfico de fuentes públicas (datos abiertos)	Forgalom nyilvános forrásokból (nyílt adatok)
+Accidentes, atascos, obras y cierres	Balesetek, dugók, útépítések és lezárások
+Se descarga solo estando en ese país	Csak akkor töltődik le, ha abban az országban vagy
+Sobre estas fuentes	Ezekről a forrásokról
+Licencias y qué se envía	Licencek és amit elküldünk
+Tráfico de fuentes públicas	Forgalom nyilvános forrásokból
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	Az egyes országok által közzétett nyílt adatok, kulcs és fiók nélkül:\n\n• Hollandia: NDW (CC0)\n• Belgium (Flandria): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Franciaország: Bison Futé, nem koncessziós országos hálózat (Licence Ouverte)\n• Spanyolország: DGT (CC BY)\n• Finnország: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nCsak annak az országnak a forrása töltődik le, ahol vagy, legfeljebb 10 percenként; a helyzetedet nem küldjük el. A szövegek az ország nyelvén vannak. Az adatok csak az eszköz memóriájában maradnak, és forrásukkal jelennek meg.
+Texto original (francés):	Eredeti szöveg (francia):
+Texto original (español):	Eredeti szöveg (spanyol):
+Texto original (finés):	Eredeti szöveg (finn):
+Texto original (neerlandés):	Eredeti szöveg (holland):
+Permitir ubicación	Helyhozzáférés engedélyezése
+Gasolineras	Benzinkutak
+Capas	Rétegek
+EvOS necesita la ubicación	Az EvOS-nak szüksége van a helyzetedre
+Toca «Permitir ubicación» y acepta en el teléfono.	Érintsd meg a "Helyhozzáférés engedélyezése" gombot, és fogadd el a telefonon.
+Abre EvOS Auto en el teléfono y permite la ubicación.	Nyisd meg az EvOS Autót a telefonon, és engedélyezd a helyhozzáférést.
+Mapa y tráfico en la pantalla del carro	Térkép és forgalom az autó képernyőjén
+No hay una app de navegación para abrir el destino	Nincs navigációs alkalmazás az úti cél megnyitásához
+Avisos de tráfico	Forgalmi figyelmeztetések
+No hay avisos cerca	Nincs figyelmeztetés a közelben
+Enciende una fuente de tráfico en «Capas»	Kapcsolj be egy forgalmi forrást a "Rétegek" menüben
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	Az árakhoz add meg a Tankerkönig-kulcsodat a telefonon az EvOS Autóban (Beállítások → Térkép). A Tankerkönig a németországi árakat tartalmazza.
+La más barata	Legolcsóbb
+El escáner no está conectado.	A szkenner nincs csatlakoztatva.
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	Válaszd ki és csatlakoztasd a szkennert a telefonon az EvOS Autóban.
+Códigos de error	Hibakódok
+Testigo de avería encendido	A motorhibajelző világít
+Leyendo los datos del carro…	Az autó adatainak olvasása…
+Capas de tráfico	Forgalmi rétegek
+No se pudo abrir EvOS completo: se muestra el mapa	A teljes EvOS nem nyílt meg: a térkép látható
+Atrás	Vissza
+Solo el mapa	Csak térkép
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	A teljes EvOS-hoz engedélyezd az EvOS Autónak a "Megjelenítés más alkalmazások felett" lehetőséget a telefonon
+EvOS completo en Android Auto	Teljes EvOS az Android Autóban
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	Ahhoz, hogy a teljes EvOS megnyíljon az autó képernyőjén, miközben a telefon zárolva vagy a zsebedben van, az Android megköveteli, hogy az EvOS Auto "Megjelenhessen más alkalmazások felett". A telefonon semmi nem jelenik meg: csak az EvOS autóban való megnyitására szolgál. Enélkül az Android Auto a térképet mutatja listákkal.
+Permitir	Engedélyezés
+En uso por {}	Használja: {}
+Elige tu escáner en Ajustes	Válaszd ki a szkennert a Beállításokban
+Datos en vivo del escáner OBD	Élő adatok az OBD szkennerről
+Permítelo en EvOS Auto en el teléfono	Engedélyezd a telefonon az EvOS Autóban
+Esto se hace en EvOS Auto en el teléfono	Ezt a telefonon az EvOS Autóban lehet megtenni
+Escribe el número	Írd be a számot
+Escribe aquí	Írj ide
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	Álló helyzetben írhatsz; menet közben az Android Auto zárolja a billentyűzetet
+Últimos viajes	Legutóbbi utak
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	Még nincs: egy út 30 perc állás után vagy új út indításakor zárul le.
+Nuevo viaje	Új út
+Exportar	Exportálás
+Estacionado	Leparkolva
+Toca para verlo en el mapa	Érintsd meg, hogy lásd a térképen
+hace %d min	%d perce
+hace %d h	%d órája
+Guardado en el teléfono:	Mentve a telefonra:
+Exportar viajes	Utak exportálása
+No se pudo exportar	Nem sikerült exportálni
+Límite de velocidad de la calle	Az út sebességkorlátozása
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	Az OpenStreetMapből, navigáció nélkül is. Ha az útnak nincs ilyen adata, semmi sem jelenik meg
+Tono al pasar el límite	Hangjelzés a korlát túllépésekor
+Uno corto, al pasarlo por más de 5 km/h	Egy rövid, ha több mint 5 km/h-val túlléped
+Historial de códigos	Kódelőzmények
+Batería: bien	Akkumulátor: jó
+Batería: revisar	Akkumulátor: ellenőrizendő
+Batería: débil	Akkumulátor: gyenge
+reposo	nyugalomban
+arranque	indításkor
+carga	töltés
+Ajustes comunes	Közös beállítások
+Copiar los ajustes de %s	Beállítások másolása innen: %s
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	Szkenner, téma, karbantartások, kilométeróra és kulcsok: amit a telefon másik alkalmazásában beállítottál
+Copiar de %s al conectar	Másolás innen csatlakozáskor: %s
+Cada vez que empieza Android Auto, sin preguntar	Minden alkalommal, amikor az Android Auto elindul, kérdezés nélkül
+No se pudo leer la configuración de %s	Nem sikerült beolvasni a beállításokat innen: %s
+Enviar	Küldés
+Enviar diagnóstico	Diagnosztika küldése
+Viñeta de autopista	Autópálya-matrica
+Botiquín y extintor	Elsősegélydoboz és tűzoltó készülék
+Acelerador comandado (%)	Vezérelt fojtószelep (%)
+Arranques desde que se borraron los códigos	Bemelegedések a kódok törlése óta
+Avance de inyección (°)	Befecskendezési előgyújtás (°)
+Avance del encendido (°)	Gyújtási előgyújtás (°)
+Batería híbrida (%)	Hibrid akkumulátor (%)
+Carga absoluta (%)	Abszolút terhelés (%)
+Carga del motor (%)	Motorterhelés (%)
+Consumo de combustible (L/h)	Üzemanyag-fogyasztás (L/h)
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	Másodlagos O2-szonda rövid korrekciója, 1. bank (%)
+Corrección corta de mezcla, banco 1 (%)	Rövid távú keverékkorrekció, 1. bank (%)
+Corrección corta de mezcla, banco 2 (%)	Rövid távú keverékkorrekció, 2. bank (%)
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	Másodlagos O2-szonda hosszú korrekciója, 1. bank (%)
+Corrección larga de mezcla, banco 1 (%)	Hosszú távú keverékkorrekció, 1. bank (%)
+Corrección larga de mezcla, banco 2 (%)	Hosszú távú keverékkorrekció, 2. bank (%)
+Distancia con la luz del motor encendida (km)	Megtett út világító motorhibajelzővel (km)
+Distancia desde que se borraron los códigos (km)	Megtett út a kódok törlése óta (km)
+EGR comandada (%)	Vezérelt EGR (%)
+Estado de la luz del motor y monitores	Motorhibajelző és monitorok állapota
+Estado de los monitores en este ciclo	Monitorok állapota ebben a ciklusban
+Estado del sistema de combustible	Üzemanyagrendszer állapota
+Flujo de aire MAF (g/s)	MAF légáram (g/s)
+JOBD (Japón)	JOBD (Japán)
+Nivel de combustible (%)	Üzemanyagszint (%)
+Norma OBD del vehículo	A jármű OBD-szabványa
+OBD-II (California)	OBD-II (Kalifornia)
+Odómetro (km)	Kilométeróra (km)
+Porcentaje de etanol (%)	Etanoltartalom (%)
+Posición absoluta del acelerador B (%)	Fojtószelep abszolút helyzete B (%)
+Posición del acelerador (%)	Fojtószelep helyzete (%)
+Posición del pedal D (%)	Gázpedál D (%)
+Posición del pedal E (%)	Gázpedál E (%)
+Posición relativa del acelerador (%)	Fojtószelep relatív helyzete (%)
+Posición relativa del pedal (%)	Pedál relatív helyzete (%)
+Presión barométrica (kPa)	Légköri nyomás (kPa)
+Presión de combustible (kPa)	Üzemanyagnyomás (kPa)
+Presión de vapor EVAP (Pa)	EVAP gőznyomás (Pa)
+Presión del múltiple de admisión MAP (kPa)	Szívócső-nyomás MAP (kPa)
+Presión del riel de combustible (kPa)	Railnyomás (kPa)
+Purga EVAP comandada (%)	Vezérelt EVAP-öblítés (%)
+Relación aire/combustible comandada	Vezérelt levegő/üzemanyag arány
+Sensor de oxígeno 1 (banco 1)	Lambdaszonda 1 (1. bank)
+Sensor de oxígeno 2 (banco 1)	Lambdaszonda 2 (1. bank)
+Sensor de oxígeno 3	Lambdaszonda 3
+Sensor de oxígeno 4	Lambdaszonda 4
+Sensor de oxígeno de banda ancha 1 (corriente)	Szélessávú lambdaszonda 1 (áram)
+Sensor de oxígeno de banda ancha 1	Szélessávú lambdaszonda 1
+Sensores de oxígeno presentes	Meglévő lambdaszondák
+Temperatura del aceite del motor (°C)	Motorolaj-hőmérséklet (°C)
+Temperatura del aire de admisión (°C)	Szívott levegő hőmérséklete (°C)
+Temperatura del catalizador, banco 1 (°C)	Katalizátor hőmérséklete, 1. bank (°C)
+Temperatura del catalizador, banco 1 sensor 2 (°C)	Katalizátor hőmérséklete, 1. bank 2. érzékelő (°C)
+Temperatura del refrigerante (°C)	Hűtőfolyadék-hőmérséklet (°C)
+Temperatura exterior (°C)	Külső hőmérséklet (°C)
+Tiempo con la luz del motor encendida (min)	Idő világító motorhibajelzővel (perc)
+Tiempo desde el arranque (s)	Idő a motorindítás óta (mp)
+Tiempo desde que se borraron los códigos (min)	Idő a kódok törlése óta (perc)
+Tipo de combustible	Üzemanyag típusa
+Torque de referencia (Nm)	Referencianyomaték (Nm)
+Torque pedido (%)	Igényelt nyomaték (%)
+Torque real (%)	Tényleges nyomaték (%)
+Velocidad (km/h)	Sebesség (km/h)
+Voltaje del computador (V)	Vezérlőegység feszültsége (V)
+lazo abierto (carga o freno motor)	nyitott hurok (terhelés vagy motorfék)
+lazo abierto (motor frío)	nyitott hurok (hideg motor)
+lazo abierto por falla	nyitott hurok hiba miatt
+lazo cerrado (normal)	zárt hurok (normál)
+lazo cerrado con falla de sensor	zárt hurok érzékelőhibával
+luz apagada	jelző nem világít
+luz encendida	jelző világít
+EOBD (Europa)	EOBD (Európa)
+EOBD y OBD-II	EOBD és OBD-II
+EOBD, OBD y OBD-II	EOBD, OBD és OBD-II

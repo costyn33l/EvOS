@@ -378,6 +378,9 @@ public class Obd {
     private static final java.util.concurrent.atomic.AtomicBoolean posted = new java.util.concurrent.atomic.AtomicBoolean();
 
     private static void changed() {
+        if (status == LIVE && app != null) try {
+            Battery.feed(app, VOLT.has() ? VOLT.value : Float.NaN, RPM.has() ? RPM.value : Float.NaN);
+        } catch (Throwable ignored) { }
         if (!posted.compareAndSet(false, true)) return;     // ya va uno en camino: leerá los valores más nuevos
         ui.post(new Runnable() { public void run() {
             posted.set(false);
@@ -413,7 +416,20 @@ public class Obd {
         thread = new Thread(new Runnable() { public void run() { loop(); } }, "StradaOBD");
         thread.start();
         try { ObdShare.begin(app); } catch (Throwable ignored) { }
+        // el escáner Bluetooth apareció (se puso el contacto): se reintenta ya, sin esperar la pausa entre intentos
+        if (aclRx == null) try {
+            aclRx = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(Context ctx, android.content.Intent i) {
+                    try {
+                        android.bluetooth.BluetoothDevice d = i.getParcelableExtra(android.bluetooth.BluetoothDevice.EXTRA_DEVICE);
+                        if (d != null && d.getAddress().equalsIgnoreCase(prefs(app).getString("obd_addr", ""))) { log("el escáner apareció: se conecta"); wake(); }
+                    } catch (Throwable ignored) { }
+                }
+            };
+            app.registerReceiver(aclRx, new android.content.IntentFilter(android.bluetooth.BluetoothDevice.ACTION_ACL_CONNECTED));
+        } catch (Throwable e) { aclRx = null; }
     }
+    private static android.content.BroadcastReceiver aclRx;
 
     private static volatile boolean yielded;
 
@@ -433,6 +449,7 @@ public class Obd {
 
     static synchronized void stop() {
         running = false;
+        if (aclRx != null) { try { app.unregisterReceiver(aclRx); } catch (Throwable ignored) { } aclRx = null; }
         try { ObdShare.end(); } catch (Throwable ignored) { }
         if (thread != null) thread.interrupt();
         thread = null;
@@ -567,6 +584,8 @@ public class Obd {
                 statusMsg = t.getMessage() != null ? t.getMessage() : t.toString();
                 if (yielded || ObdShare.yielding()) { fails = 0; wasLive = false; changed(); continue; }
                 if (wasLive) {
+                    // detenido y el escáner deja de responder: casi siempre es que se apagó el motor → ahí quedó estacionado
+                    try { if (SPEED.value < 3) Parking.saveNow(app); } catch (Throwable ignored) { }
                     say("lost", WARN, I18n.t("Se perdió la conexión con el escáner."));
                     wasLive = false;
                 }
@@ -1018,7 +1037,24 @@ public class Obd {
         pending = pen;
     }
 
+    /** Historial de códigos (en el equipo): cuándo apareció cada uno por primera y última vez. */
+    static void dtcHistory(String code, boolean isPending) {
+        try {
+            SharedPreferences p = prefs(app);
+            org.json.JSONObject h = new org.json.JSONObject(p.getString("dtc_log", "{}"));
+            org.json.JSONObject o = h.optJSONObject(code);
+            long now = System.currentTimeMillis();
+            if (o == null) { o = new org.json.JSONObject(); o.put("first", now); o.put("n", 0); }
+            o.put("last", now);
+            o.put("n", o.optInt("n", 0) + 1);
+            o.put("pend", isPending);
+            h.put(code, o);
+            p.edit().putString("dtc_log", h.toString()).apply();
+        } catch (Throwable ignored) { }
+    }
+
     private static void newCode(String code, boolean isPending) {
+        dtcHistory(code, isPending);
         DtcInfo.Entry e = DtcInfo.get(app, code);
         int lvl = isPending ? WARN : e.severity >= 3 ? CRIT : WARN;
         if (!prefs(app).getBoolean("obd_alert_dtc", true)) { log("código " + code + " (aviso apagado)"); DtcInfo.autoExplain(app, code); return; }

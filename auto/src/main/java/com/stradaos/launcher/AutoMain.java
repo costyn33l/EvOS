@@ -36,6 +36,7 @@ public final class AutoMain extends Main {
         if (content != null && content.getChildCount() > 0) {
             carRoot = content.getChildAt(0);
             Main.watchCarInput(carRoot);
+            if (getSharedPreferences("launcher", 0).getBoolean("sync_peer_auto", false) && PrefSync.peerOk(this)) syncFromPeer(true);
             content.removeView(carRoot);
             AutoSurface host = AutoSurface.active;
             if (host != null) host.adopt(carRoot);

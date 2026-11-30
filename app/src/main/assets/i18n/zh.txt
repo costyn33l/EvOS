@@ -1934,3 +1934,518 @@ Posición del carro	车辆位置
 Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	底部：导航时可看到前方更多道路（地图按行驶方向显示时）
 Centro	居中
 Abajo	底部
+Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	哑光建筑石材：细腻颗粒、网格和四角对位标记，巨大的细数字和指针标尺。有浅色版本。
+Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	黑曜石与熔岩：带余烬边缘的深色玻璃、底部熔岩光晕和上升的火星、换挡灯和赛车转速表。始终深色。
+Parámetros del motor	发动机参数
+Mantén presionado para ponerlo en la pantalla de inicio	长按可放到主屏幕
+Mantén presionado un dato para ponerlo en la pantalla de inicio · desliza a la derecha para volver	长按某个数值可放到主屏幕 · 向右滑动返回
+Ya está en la pantalla de inicio	已经在主屏幕上
+¿En lugar de cuál?	替换哪一个？
+En la pantalla de inicio:	在主屏幕上：
+Datos en la tarjeta del vehículo	车辆卡片上的数值
+Temas EvOS	EvOS 主题
+El inicio de siempre, con el color de acento que elijas. Tiene versión clara.	常规主屏幕，使用你选择的强调色。有浅色版本。
+Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.	深色背景上的磨砂玻璃卡片、薄荷色点缀和带能量条的大号车速。有浅色版本。
+Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.	三段弧线的电动车表盘：车速、转速和冷却液，粉色、紫色和青色。有浅色版本。
+Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.	你选择的强调色霓虹边框、侧边应用栏，以及在光网格上亮着大灯的汽车。始终深色。
+Opciones del tema	主题选项
+Música Bluetooth en la pantalla	屏幕上的蓝牙音乐
+Si la apagas, el mapa, Android Auto y CarPlay ocupan todo el espacio	关闭后，地图、Android Auto 和 CarPlay 将占满全部空间
+Datos del escáner en la tarjeta del vehículo	车辆卡片上的扫描仪数值
+Los demás se ven al tocar o deslizar la tarjeta	其余数值在点按或滑动卡片时显示
+Elegir los datos	选择数值
+Todos los datos del escáner en vivo	所有扫描仪数值，实时
+Showroom	展厅
+Como un salón de exposición: menú lateral con Mapa, Música, Vehículo, Apps y Ajustes, el carro sobre un piso con rejilla y la consola de botones abajo. Elige el modelo y el color del carro. Siempre oscuro.	像汽车展厅：带地图、音乐、车辆、应用和设置的侧边菜单，网格地面上的汽车和下方的按钮控制台。选择汽车的车型和颜色。始终深色。
+Inicio	主页
+Presentación	概览
+Instrumentos	仪表
+Parámetros	参数
+Viaje	行程
+Modelo del carro	车型
+Modelo mostrado	显示的车型
+Tu foto	你的照片
+Hatchback	两厢车
+Sedán	三厢车
+Familiar	旅行车
+Coupé	轿跑
+Monovolumen	MPV
+Violeta	紫色
+Dibujados por EvOS, no son fotos de una marca. El carro cambia en el Inicio y en Vehículo.	由 EvOS 绘制，不是任何品牌的照片。汽车会在主页和车辆中更换。
+Velocidad · GPS	车速 · GPS
+Velocidad · OBD	车速 · OBD
+Anterior	上一个
+Temperaturas	温度
+Aire y electricidad	空气与电气
+Esperando datos del escáner…	正在等待扫描仪数据…
+Mantén presionado un dato para ponerlo en el Inicio (★). Toca para ver su gráfico.	长按某个数值可放到主页（★）。点按查看图表。
+Conecta el escáner OBD-II	连接 OBD-II 扫描仪
+Conecta el escáner OBD-II para ver las revoluciones y los datos del motor.	连接 OBD-II 扫描仪以查看转速和发动机数据。
+Solo lectura: EvOS lee los datos del motor y nunca escribe en la computadora del carro.	只读：EvOS 读取发动机数据，从不写入汽车电脑。
+Escáner sin conexión	扫描仪未连接
+Luz del motor apagada	发动机故障灯熄灭
+1 código de falla	1 个故障码
+{} códigos de falla	{} 个故障码
+El auto no los informa	汽车不报告这些
+Se leen al conectar	连接时读取
+Toca un código para ver qué significa, preguntarle a la IA y los datos del momento de la falla.	点按故障码查看含义、询问 AI 并查看故障发生时的数据。
+Aún no hay mantenimientos. Agrega el cambio de aceite, filtros, frenos, seguro, revisión técnica…	还没有保养项目。添加换机油、滤清器、刹车、保险、年检…
+Agregar	添加
+Distancia	距离
+Tiempo en marcha	行驶时间
+Velocidad media	平均车速
+Consumo medio	平均油耗
+Combustible usado	已用燃油
+Altitud	海拔
+Velocidad en el viaje	行程中的车速
+Reiniciar	重置
+Desde	自
+Se mide mientras EvOS está en pantalla, con el GPS o el escáner. El consumo viene del escáner.	在 EvOS 显示时测量，使用 GPS 或扫描仪。油耗来自扫描仪。
+del tablero (OBD)	来自仪表盘（OBD）
+estimado con GPS	由 GPS 估算
+Telemetría	遥测
+Del tema	主题自带
+Cuadro en el inicio	主屏幕上的仪表
+Cuadro en Instrumentos	仪表页面中的仪表
+Capacidad del tanque	油箱容量
+Capacidad del tanque (litros)	油箱容量（升）
+Sin indicar: el cuadro muestra el % y no la autonomía	未设置：仪表显示百分比，不显示续航
+Revoluciones	转速
+Carga	负荷
+Admisión	进气
+Autonomía	续航
+Hora	时间
+afuera	外部
+últimos 60 s	最近 60 秒
+Tanque	油箱
+medio	平均
+autonomía	续航
+archivo	文件
+Presión diferencial del DPF	DPF 压差
+Temperatura antes del DPF	DPF 入口温度
+Temperatura después del DPF	DPF 出口温度
+Necesidad de regenerar el DPF	DPF 再生需求
+Hollín calculado	碳烟（计算）
+Hollín medido	碳烟（测量）
+Ceniza en el DPF	DPF 灰分
+Desde la última regeneración	自上次再生
+Tiempo desde la regeneración	距再生的时间
+Temperatura del turbo	涡轮温度
+Filtro de partículas	颗粒过滤器
+Filtro de partículas (DPF)	颗粒过滤器（DPF）
+Regeneración en curso	正在再生
+El auto no entrega el VIN	汽车不报告 VIN
+DPF: sí (datos del motor VAG)	DPF：有（VAG 发动机数据）
+DPF: sí	DPF：有
+DPF: el auto no lo informa	DPF：汽车未报告
+Metanol	甲醇
+Etanol	乙醇
+Diésel	柴油
+GLP	液化石油气
+GNC	压缩天然气
+Eléctrico	纯电动
+Bicombustible (gasolina)	双燃料（汽油）
+Híbrido (gasolina)	混合动力（汽油）
+Híbrido (etanol)	混合动力（乙醇）
+Híbrido (diésel)	混合动力（柴油）
+Híbrido eléctrico	油电混合
+Presión de combustible	燃油压力
+Presión del riel de inyección	油轨压力
+Presión absoluta del riel	油轨绝对压力
+Etanol en el combustible	燃油中的乙醇
+Pedal del acelerador	油门踏板
+Batería del híbrido	混合动力电池
+Avance de la inyección	喷油正时
+Par pedido	需求扭矩
+Par real	实际扭矩
+Par del motor	发动机扭矩
+Potencia	功率
+Presión del turbo	增压压力
+Aviso de tráfico	交通警告
+Salida o entrada cerrada	出口或入口关闭
+Obras	道路施工
+Cargador eléctrico	电动车充电桩
+Área de descanso	休息区
+Gasolinera	加油站
+Estacionamiento	停车场
+Conductor en sentido contrario	逆行车辆
+Tráfico lento	缓行
+Atasco	拥堵
+Vehículo averiado	故障车辆
+Objetos en la vía	路面有物体
+Personas en la vía	路面有行人
+Animales en la vía	路面有动物
+Vía resbaladiza	路面湿滑
+Visibilidad reducida	能见度低
+Daños en un puente	桥梁损坏
+Daños en la calzada	路面损坏
+Peligro	危险
+%s en %s km	%s，%s 公里后
+Sentido	方向
+Velocidad media: %d km/h	平均车速：%d 公里/小时
+Retraso: %d min	延误：%d 分钟
+La vía está cerrada	道路封闭
+Hasta	至
+Largo	长度
+Ancho máximo	最大宽度
+Puntos de carga: %s	充电点：%s
+Operador	运营商
+Lugares para autos: %s	小车车位：%s
+Lugares para camiones: %s	货车车位：%s
+Precios: Tankerkönig (MTS-K), CC BY 4.0	价格：Tankerkönig（MTS-K），CC BY 4.0
+Libres: %d de %d	空闲：%d / %d
+A %s km de ti	%s 公里外
+Texto original (alemán), Autobahn GmbH:	原文（德语），Autobahn GmbH：
+Gasolina E10	汽油 E10
+Gasolina E5	汽油 E5
+Lluvia helada	冻雨
+Helada fuerte	严重霜冻
+Helada	霜冻
+Nieve con viento	风吹雪
+Nevada	降雪
+Vientos huracanados	飓风级大风
+Tormenta de viento	风暴
+Ráfagas de viento	阵风
+Tormenta eléctrica	雷暴
+Granizo	冰雹
+Lluvia intensa	大雨
+Deshielo	解冻
+Calor	高温
+nivel %d	%d 级
+Tráfico de Alemania	德国交通
+En Alemania	在德国
+Fuera de Alemania	在德国境外
+Autopistas	高速公路
+Marcas en el mapa	地图上的标记
+Actualizado	已更新
+Tráfico en Alemania	德国交通
+Información de tráfico en Alemania	德国交通信息
+Datos públicos de Autobahn GmbH e InfraNode, sin clave. Solo se piden cuando estás en Alemania	来自 Autobahn GmbH 和 InfraNode 的公开数据，无需密钥。仅在你位于德国时请求
+Avisos: atascos, accidentes, peligros	警告：拥堵、事故、危险
+En las autopistas cercanas y en las de tu ruta	在附近的高速公路和你的路线上
+Cierres de vías y de salidas	道路和出口封闭
+Tramos cerrados en rojo; las salidas y entradas cerradas, al acercarte	封闭路段显示为红色；接近时显示封闭的出口和入口
+Obras en autopistas	高速公路施工
+Con el tramo afectado, las fechas y el ancho máximo	附带受影响路段、日期和最大宽度
+Cargadores en autopistas	高速公路充电桩
+Puntos de carga, potencia y operador	充电点、功率和运营商
+Áreas de descanso	休息区
+Lugares para autos y camiones, servicios	小车和货车车位
+Precios de combustible	燃油价格
+Gasolineras abiertas de la ciudad cercana (Tankerkönig): la más barata en verde	附近城市营业中的加油站（Tankerkönig）：最便宜的为绿色
+Estacionamientos con lugares libres	有空位的停车场
+Ocupación en vivo en las ciudades que la publican	发布数据的城市的实时占用情况
+Avisos meteorológicos (DWD)	天气预警（DWD）
+Helada, niebla, tormentas… de la ciudad cercana, abajo a la izquierda del mapa	霜冻、雾、风暴…附近城市的预警，在地图左下方
+Avisar de lo que viene por delante	提醒前方情况
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre	接近拥堵、事故或封闭时在地图上提示
+Combustible de los precios	价格所用燃油
+Automático: el que informa el auto por OBD (diésel o gasolina E5)	自动：汽车通过 OBD 报告的燃油（柴油或汽油 E5）
+E5	E5
+E10	E10
+Distancia del aviso	提醒距离
+Se avisa una sola vez por cada suceso	每个事件只播报一次
+2 km	2 公里
+3 km	3 公里
+5 km	5 公里
+Aviso hablado	语音提醒
+Lo dice con la voz de navegación	使用导航语音
+Actualizar los avisos cada	提醒更新间隔
+Las obras cada 30 min; cargadores y descansos cada 6 h	施工每 30 分钟；充电桩和休息区每 6 小时
+5 min	5 分钟
+10 min	10 分钟
+15 min	15 分钟
+Autopistas y ciudad que se están mirando	正在检查的高速公路和城市
+Cerrado para camiones	禁止货车通行
+Hacia	方向
+SAE J1850 PWM · 41,6 kbaud (Ford)	SAE J1850 PWM · 41.6 kbaud（福特）
+SAE J1850 VPW · 10,4 kbaud (GM)	SAE J1850 VPW · 10.4 kbaud（通用）
+ISO 9141-2 · línea K, 5 baudios	ISO 9141-2 · K 线，5 baud
+ISO 14230-4 KWP · inicio lento	ISO 14230-4 KWP · 慢速初始化
+ISO 14230-4 KWP · inicio rápido	ISO 14230-4 KWP · 快速初始化
+Buscar escáneres Bluetooth LE (BLE)	搜索低功耗蓝牙（BLE）扫描仪
+Buscando escáneres Bluetooth LE…	正在搜索低功耗蓝牙扫描仪…
+Los escáneres BLE no se emparejan en los ajustes del equipo: aparecen aquí con el contacto puesto.	BLE 扫描仪不在设备设置中配对：打开点火开关后会出现在这里。
+Los escáneres Bluetooth LE necesitan Android 4.3 o más nuevo	低功耗蓝牙扫描仪需要 Android 4.3 或更新版本
+No se pudo buscar equipos Bluetooth LE	无法搜索低功耗蓝牙设备
+El voltaje en el conector es muy bajo: revisa la batería o el contacto	接口电压过低：请检查电瓶或点火开关
+El escáner Bluetooth LE se desconectó	低功耗蓝牙扫描仪已断开
+Este equipo Bluetooth LE no parece un escáner OBD (no tiene un puerto serie)	此低功耗蓝牙设备不像 OBD 扫描仪（没有串口）
+No se pudo escuchar al escáner Bluetooth LE	无法监听低功耗蓝牙扫描仪
+El escáner Bluetooth LE no contesta: ¿está enchufado y cerca?	低功耗蓝牙扫描仪无响应：是否已插好并在附近？
+No se pudo conectar con el escáner Bluetooth LE	无法连接低功耗蓝牙扫描仪
+No se pudo escribir al escáner Bluetooth LE	无法写入低功耗蓝牙扫描仪
+Otras señales estándar (SAE J1979)	其他标准信号（SAE J1979）
+Fórmulas: OBDb (github.com/OBDb), CC BY-SA 4.0	公式：OBDb（github.com/OBDb），CC BY-SA 4.0
+Escribe tu clave de Tankerkönig en Ajustes › Mapa	在 设置 › 地图 中输入你的 Tankerkönig 密钥
+Tankerkönig rechazó la clave	Tankerkönig 拒绝了该密钥
+Tankerkönig permite una consulta por minuto: espera un momento	Tankerkönig 每分钟只允许一次请求：请稍等
+No hay gasolineras a %d km	%d 公里内没有加油站
+No se pudieron traer los precios	无法获取价格
+Tráfico: Die Autobahn GmbH des Bundes	交通：Die Autobahn GmbH des Bundes
+Precios: Tankerkönig.de, CC BY 4.0, MTS-K	价格：Tankerkönig.de，CC BY 4.0，MTS-K
+no lo vende o sin precio	未销售或无价格
+Cerrada ahora	现已关闭
+Precios de las	价格时间
+Fuente	来源
+En tu ruta, a %s km	在你的路线上，%s 公里后
+Texto original (alemán), Die Autobahn GmbH des Bundes:	原文（德语），Die Autobahn GmbH des Bundes：
+cerrada	关闭
+En tu ruta	在你的路线上
+Buscando precios…	正在查找价格…
+%d gasolineras · %s	%d 个加油站 · %s
+Esperando el GPS…	正在等待 GPS…
+Precios de combustible (Tankerkönig)	燃油价格（Tankerkönig）
+Con tu clave gratuita: un botón en el mapa busca las gasolineras de alrededor; la más barata en verde	使用你的免费密钥：地图上的按钮可查找附近加油站；最便宜的为绿色
+Clave de Tankerkönig	Tankerkönig 密钥
+Personal y gratuita: no la compartas. Toca para escribirla	个人且免费：请勿分享。点按输入
+Sin clave	无密钥
+No es válida	无效
+Clave de Tankerkönig (API key)	Tankerkönig 密钥（API 密钥）
+La clave tiene la forma 00000000-0000-0000-0000-000000000000	密钥格式如 00000000-0000-0000-0000-000000000000
+Cómo conseguir la clave	如何获取密钥
+Reglas de uso de Tankerkönig	Tankerkönig 使用规则
+Regístrate gratis en onboarding.tankerkoenig.de con tu correo y te mandan una clave personal. Escríbela aquí; no la publiques ni la compartas.\n\nEvOS la usa como piden las reglas de Tankerkönig: los precios se piden solo cuando tocas el botón del surtidor en el mapa, como mucho una vez por minuto, se muestran todas las gasolineras del radio sin filtrar y con la fuente a la vista (Tankerkönig.de, CC BY 4.0, datos de la MTS-K). Los precios no se guardan ni se envían a nadie. Tankerkönig no garantiza que los precios estén al día.	用你的电子邮件在 onboarding.tankerkoenig.de 免费注册，你会收到个人密钥。在此输入；请勿公开或分享。\n\nEvOS 按 Tankerkönig 规则使用它：仅在你点按地图上的油泵按钮时请求价格，每分钟最多一次，半径内所有加油站均不经筛选地显示，并显示来源（Tankerkönig.de，CC BY 4.0，MTS-K 数据）。价格不会被保存或发送给任何人。Tankerkönig 不保证价格是最新的。
+Radio de búsqueda	搜索半径
+Tankerkönig permite hasta 25 km	Tankerkönig 最多允许 25 公里
+10 km	10 公里
+15 km	15 公里
+25 km	25 公里
+En las autopistas cercanas y, navegando, en toda la ruta	在附近的高速公路上，导航时沿整条路线
+Un aviso en el mapa al acercarte a un atasco, accidente o cierre; navegando, también lo que hay en la ruta	接近拥堵、事故或封闭时在地图上提示；导航时也提示路线上的情况
+Fuentes y licencias	来源与许可
+Autobahn GmbH, Tankerkönig, InfraNode, DWD	Autobahn GmbH、Tankerkönig、InfraNode、DWD
+Tráfico de las autopistas: Die Autobahn GmbH des Bundes (verkehr.autobahn.de, datos públicos de la app «Autobahn»). Se piden solo las autopistas de alrededor y de tu ruta, cada pocos minutos.\n\nPrecios de combustible: Tankerkönig.de, CC BY 4.0, datos de la Markttransparenzstelle für Kraftstoffe (MTS-K), con tu clave personal.\n\nEstacionamientos y avisos meteorológicos: InfraNode (infranode.dev), con la fuente de cada dato (por ejemplo «Datenbasis: Deutscher Wetterdienst», «Stadt Köln»).\n\nLos datos se muestran solo en esta pantalla: no se guardan ni se reenvían. Ninguna de las fuentes garantiza que estén completos o al día: lo que manda es la señalización de la vía.	高速公路交通：Die Autobahn GmbH des Bundes（verkehr.autobahn.de，«Autobahn» 应用的公开数据）。仅每隔几分钟请求附近和你路线上的高速公路。\n\n燃油价格：Tankerkönig.de，CC BY 4.0，来自 Markttransparenzstelle für Kraftstoffe（MTS-K）的数据，使用你的个人密钥。\n\n停车场和天气预警：InfraNode（infranode.dev），附带每项的来源（例如 «Datenbasis: Deutscher Wetterdienst»、«Stadt Köln»）。\n\n数据仅在此屏幕上显示：不会被保存或转交。没有任何来源保证数据完整或最新：以道路标志为准。
+Encendido	开
+Datos de tu modelo	你的车型数据
+Cambiar	更改
+Elegir modelo	选择车型
+Datos: OBDb (github.com/OBDb), CC BY-SA 4.0 · nombres en inglés, como en OBDb	数据：OBDb（github.com/OBDb），CC BY-SA 4.0
+Según el VIN es un %s: elígelo para leer los datos propios del modelo (caja, batería, climatizador…)	根据 VIN 这是一辆 %s：选择它以读取该车型专有数据（变速箱、电池、空调…）
+Elige la marca y el modelo para leer los datos propios del auto (caja, batería, climatizador…), de OBDb	选择品牌和车型，从 OBDb 读取汽车专有数据（变速箱、电池、空调…）
+Se leen con el auto conectado	汽车连接时读取
+Responden %d · no los tiene %d · por probar %d	有响应 %d · 不可用 %d · 待检查 %d
+No se usan %d comandos (sin confirmar en OBDb, de otros años o que piden cambiar la sesión de diagnóstico): EvOS solo lee	%d 条命令未使用（在 OBDb 中未确认、适用于其他年份或需要切换诊断会话）：EvOS 只读取
+según el VIN	来自 VIN
+Escribir el nombre de OBDb (Marca-Modelo)	输入 OBDb 名称（品牌-车型）
+Nombre en OBDb, por ejemplo Volkswagen-Passat	OBDb 名称，例如 Volkswagen-Passat
+Escribe Marca-Modelo, como en github.com/OBDb	按 github.com/OBDb 的格式输入 品牌-车型
+No leer datos del modelo	不读取车型数据
+Marca del auto (OBDb)	汽车品牌（OBDb）
+Bajando los datos del modelo…	正在下载车型数据…
+Listo: %s. Abre «Todos los datos» con el auto conectado	完成：%s。在汽车连接时打开«全部数据»
+Modelo para los datos propios (OBDb)	用于专有数据的车型（OBDb）
+Caja, batería, climatizador… según la base de datos abierta OBDb (solo lectura)	变速箱、电池、空调…来自开放数据库 OBDb（只读）
+No se pudo bajar el archivo del modelo	无法下载车型文件
+El archivo del modelo no es válido	车型文件无效
+Falta bajar el archivo del modelo	车型文件尚需下载
+Otros	其他
+Climatizador	空调
+Puertas	车门
+Neumáticos	轮胎
+Viajes	行程
+Movimiento	运动
+Luces	灯光
+Mandos	控制
+Cinturones	安全带
+Frenos	刹车
+Escape	排气
+Emisiones	排放
+Dirección	转向
+Suspensión	悬架
+Electricidad	电气
+Carrocería	车身
+Asistencias	驾驶辅助
+Airbags	安全气囊
+Refrigeración	冷却
+Ventanillas	车窗
+Multimedia	信息娱乐
+Mapa: tráfico y gasolineras	地图：交通和加油站
+Todos los ajustes del mapa	所有地图设置
+Buscar precios de combustible	查询燃油价格
+Showroom de noche en azul hielo: el carro sobre una plataforma giratoria con anillos de luz, menú de vidrio y la velocidad dentro de un arco. Siempre oscuro.	冰蓝色夜间展厅：带光环的转盘上的汽车、玻璃菜单和弧线内的车速。始终深色。
+Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.	赛博朋克展厅：夜晚的城市、霓虹桥和湿漉漉的沥青路，蓝紫色边缘的玻璃面板。始终深色。
+Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.	赛车展厅：碳纤维、车下的赛道路肩、换挡灯和信号黄。始终深色。
+Si te gusta usar EvOS, dale una estrella en GitHub. Así más personas lo encuentran.	如果你喜欢 EvOS，请在 GitHub 上给它一颗星。这样会有更多人找到它。
+Tráfico de HERE y TomTom	HERE 和 TomTom 交通
+Tráfico de HERE	HERE 交通
+Tráfico de TomTom	TomTom 交通
+Con tu clave de HERE: atascos, accidentes, obras y cierres en cualquier país	使用你的 HERE 密钥：任何国家的拥堵、事故、施工和封闭
+Con tu clave de TomTom: atascos, accidentes, obras y cierres en cualquier país	使用你的 TomTom 密钥：任何国家的拥堵、事故、施工和封闭
+Clave de HERE	HERE 密钥
+Clave de TomTom	TomTom 密钥
+Clave de HERE (API key)	HERE 密钥（API 密钥）
+Clave de TomTom (API key)	TomTom 密钥（API 密钥）
+Usas tu propia cuenta y tu clave. Las condiciones de HERE y de TomTom no permiten usar sus datos en pantallas instaladas en el vehículo sin un contrato con ellos: revísalas y decide tú.\n\nEvOS pide los avisos de alrededor (unos 50 km) cada pocos minutos, solo mientras el mapa recibe la ubicación; cada consulta cuenta en tu cuenta. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	你使用自己的账户和密钥。HERE 和 TomTom 的条款不允许在未与其签约的情况下将其数据用于车载屏幕：请查看并自行决定。\n\nEvOS 每隔几分钟请求你周围（约 50 公里）的事件，仅在地图接收你的位置时；每次请求都计入你的账户。数据仅保存在设备内存中，并附带来源显示。
+Encender	开启
+Toca para escribirla. No la compartas	点按输入。请勿分享
+La clave no parece válida: solo letras, números, «-» y «_»	密钥看起来无效：只能包含字母、数字、"-" 和 "_"
+Cómo conseguir las claves	如何获取密钥
+HERE y TomTom	HERE 和 TomTom
+Claves de HERE y TomTom	HERE 和 TomTom 密钥
+HERE: en platform.here.com crea una app y genera una API key con acceso a «Traffic API v7».\n\nTomTom: en developer.tomtom.com, en tu panel, la clave «My first API key» ya sirve para «Traffic API».\n\nEscribe cada clave aquí. Se guarda solo en este equipo, no se muestra completa y no se envía a nadie más que a su servicio. Los datos se muestran con «© HERE» o «© TomTom».	HERE：在 platform.here.com 创建应用并生成可访问 "Traffic API v7" 的 API 密钥。\n\nTomTom：在 developer.tomtom.com 的控制台中，"My first API key" 已可用于 "Traffic API"。\n\n在此输入每个密钥。它仅保存在此设备上，从不完整显示，只发送给其自身的服务。数据显示时附带 "© HERE" 或 "© TomTom"。
+%d avisos	%d 条警告
+Clave no válida o sin permiso para el tráfico	密钥无效或没有交通访问权限
+Límite de consultas alcanzado	已达到请求上限
+Tramo	路段
+Hielo	结冰
+Viento fuerte	大风
+Inundación	洪水
+Mal tiempo	恶劣天气
+Evento	活动
+Transporte público	公共交通
+Tráfico	交通
+Francia	法国
+España	西班牙
+Países Bajos	荷兰
+Finlandia	芬兰
+Bélgica (Flandes)	比利时（佛兰德）
+Tráfico de fuentes públicas (datos abiertos)	公共来源的交通（开放数据）
+Accidentes, atascos, obras y cierres	事故、拥堵、施工和封闭
+Se descarga solo estando en ese país	仅在你位于该国时下载
+Sobre estas fuentes	关于这些来源
+Licencias y qué se envía	许可以及发送的内容
+Tráfico de fuentes públicas	公共来源的交通
+Datos abiertos que publica cada país, sin clave ni cuenta:\n\n• Países Bajos: NDW (CC0)\n• Bélgica (Flandes): Vlaams Verkeerscentrum (Modellicentie gratis hergebruik)\n• Francia: Bison Futé, red nacional no concedida (Licence Ouverte)\n• España: DGT (CC BY)\n• Finlandia: Fintraffic / Digitraffic (CC 4.0 BY, creativecommons.org/licenses/by/4.0)\n\nSolo se descarga la fuente del país donde estás, cada 10 minutos como mínimo; no se envía tu posición. Los textos vienen en el idioma del país. Los datos quedan solo en la memoria del equipo y se muestran con su fuente.	各国发布的开放数据，无需密钥或账户：\n\n• 荷兰：NDW（CC0）\n• 比利时（佛兰德）：Vlaams Verkeerscentrum（Modellicentie gratis hergebruik）\n• 法国：Bison Futé，非特许国道网（Licence Ouverte）\n• 西班牙：DGT（CC BY）\n• 芬兰：Fintraffic / Digitraffic（CC 4.0 BY，creativecommons.org/licenses/by/4.0）\n\n仅下载你所在国家的来源，最多每 10 分钟一次；不会发送你的位置。文本使用该国语言。数据仅保存在设备内存中，并附带来源显示。
+Texto original (francés):	原文（法语）：
+Texto original (español):	原文（西班牙语）：
+Texto original (finés):	原文（芬兰语）：
+Texto original (neerlandés):	原文（荷兰语）：
+Permitir ubicación	允许位置
+Gasolineras	加油站
+Capas	图层
+EvOS necesita la ubicación	EvOS 需要你的位置
+Toca «Permitir ubicación» y acepta en el teléfono.	点按"允许位置"并在手机上确认。
+Abre EvOS Auto en el teléfono y permite la ubicación.	在手机上打开 EvOS Auto 并允许位置。
+Mapa y tráfico en la pantalla del carro	车机屏幕上的地图和交通
+No hay una app de navegación para abrir el destino	没有可打开目的地的导航应用
+Avisos de tráfico	交通警告
+No hay avisos cerca	附近没有警告
+Enciende una fuente de tráfico en «Capas»	在"图层"中开启一个交通来源
+Para ver los precios, escribe tu clave de Tankerkönig en EvOS Auto en el teléfono (Ajustes → Mapa). Tankerkönig tiene los precios de Alemania.	要查看价格，请在手机上的 EvOS Auto 中输入你的 Tankerkönig 密钥（设置 → 地图）。Tankerkönig 提供德国的价格。
+La más barata	最便宜
+El escáner no está conectado.	扫描仪未连接。
+El escáner se elige y se conecta en EvOS Auto en el teléfono.	在手机上的 EvOS Auto 中选择并连接扫描仪。
+Códigos de error	故障码
+Testigo de avería encendido	发动机故障灯亮
+Leyendo los datos del carro…	正在读取汽车数据…
+Capas de tráfico	交通图层
+No se pudo abrir EvOS completo: se muestra el mapa	无法打开完整 EvOS：显示地图
+Atrás	返回
+Solo el mapa	仅地图
+Para EvOS completo, permite «Mostrar sobre otras apps» a EvOS Auto en el teléfono	要使用完整 EvOS，请在手机上允许 EvOS Auto "显示在其他应用上层"
+EvOS completo en Android Auto	Android Auto 中的完整 EvOS
+Para abrir EvOS completo en la pantalla del carro con el teléfono bloqueado o en el bolsillo, Android pide que EvOS Auto pueda «Mostrar sobre otras apps». No se muestra nada en el teléfono: solo se usa para abrir EvOS en el carro. Sin esto, en Android Auto queda el mapa con las listas.	要在手机锁定或放在口袋里时在车机屏幕上打开完整 EvOS，Android 要求 EvOS Auto 能够"显示在其他应用上层"。手机上不会显示任何内容：仅用于在车内打开 EvOS。没有此权限时，Android Auto 显示带列表的地图。
+Permitir	允许
+En uso por {}	正在被 {} 使用
+Elige tu escáner en Ajustes	在设置中选择你的扫描仪
+Datos en vivo del escáner OBD	OBD 扫描仪的实时数据
+Permítelo en EvOS Auto en el teléfono	请在手机上的 EvOS Auto 中允许
+Esto se hace en EvOS Auto en el teléfono	这需要在手机上的 EvOS Auto 中完成
+Escribe el número	输入数字
+Escribe aquí	在此输入
+Detenido puedes escribir; manejando, Android Auto bloquea el teclado	停车时可以输入；行驶时 Android Auto 会锁定键盘
+Últimos viajes	最近行程
+Todavía ninguno: un viaje se cierra tras 30 min detenido o al reiniciar.	还没有：停车 30 分钟后或开始新行程时，行程结束。
+Nuevo viaje	新行程
+Exportar	导出
+Estacionado	已停车
+Toca para verlo en el mapa	点按在地图上查看
+hace %d min	%d 分钟前
+hace %d h	%d 小时前
+Guardado en el teléfono:	已保存在手机上：
+Exportar viajes	导出行程
+No se pudo exportar	无法导出
+Límite de velocidad de la calle	道路限速
+De OpenStreetMap, también sin navegar. Si la calle no lo tiene, no se muestra	来自 OpenStreetMap，不导航时也可用。如果道路没有该信息，则不显示
+Tono al pasar el límite	超速提示音
+Uno corto, al pasarlo por más de 5 km/h	超出 5 公里/小时以上时短响一声
+Historial de códigos	故障码历史
+Batería: bien	电瓶：良好
+Batería: revisar	电瓶：需检查
+Batería: débil	电瓶：较弱
+reposo	静置时
+arranque	启动时
+carga	充电
+Ajustes comunes	共享设置
+Copiar los ajustes de %s	从 %s 复制设置
+Escáner, tema, mantenimientos, kilometraje y claves: lo que configuraste en la otra app de este teléfono	扫描仪、主题、保养、里程和密钥：你在此手机上另一个应用中的设置
+Copiar de %s al conectar	连接时从 %s 复制
+Cada vez que empieza Android Auto, sin preguntar	每次 Android Auto 启动时，不询问
+No se pudo leer la configuración de %s	无法读取 %s 的设置
+Enviar	发送
+Enviar diagnóstico	发送诊断
+Viñeta de autopista	高速公路通行贴
+Botiquín y extintor	急救包和灭火器
+Acelerador comandado (%)	指令节气门（%）
+Arranques desde que se borraron los códigos	清除故障码后的暖机次数
+Avance de inyección (°)	喷油正时（°）
+Avance del encendido (°)	点火正时（°）
+Batería híbrida (%)	混合动力电池（%）
+Carga absoluta (%)	绝对负荷（%）
+Carga del motor (%)	发动机负荷（%）
+Consumo de combustible (L/h)	燃油消耗率（升/小时）
+Corrección corta de la sonda O2 secundaria, banco 1 (%)	后氧传感器短期修正，第 1 列（%）
+Corrección corta de mezcla, banco 1 (%)	短期燃油修正，第 1 列（%）
+Corrección corta de mezcla, banco 2 (%)	短期燃油修正，第 2 列（%）
+Corrección larga de la sonda O2 secundaria, banco 1 (%)	后氧传感器长期修正，第 1 列（%）
+Corrección larga de mezcla, banco 1 (%)	长期燃油修正，第 1 列（%）
+Corrección larga de mezcla, banco 2 (%)	长期燃油修正，第 2 列（%）
+Distancia con la luz del motor encendida (km)	故障灯亮起后行驶距离（公里）
+Distancia desde que se borraron los códigos (km)	清除故障码后行驶距离（公里）
+EGR comandada (%)	指令 EGR（%）
+Estado de la luz del motor y monitores	故障灯和监测器状态
+Estado de los monitores en este ciclo	本循环监测器状态
+Estado del sistema de combustible	燃油系统状态
+Flujo de aire MAF (g/s)	MAF 空气流量（克/秒）
+JOBD (Japón)	JOBD（日本）
+Nivel de combustible (%)	燃油液位（%）
+Norma OBD del vehículo	车辆 OBD 标准
+OBD-II (California)	OBD-II（加利福尼亚）
+Odómetro (km)	里程表（公里）
+Porcentaje de etanol (%)	乙醇比例（%）
+Posición absoluta del acelerador B (%)	节气门绝对位置 B（%）
+Posición del acelerador (%)	节气门位置（%）
+Posición del pedal D (%)	油门踏板 D（%）
+Posición del pedal E (%)	油门踏板 E（%）
+Posición relativa del acelerador (%)	节气门相对位置（%）
+Posición relativa del pedal (%)	踏板相对位置（%）
+Presión barométrica (kPa)	大气压力（千帕）
+Presión de combustible (kPa)	燃油压力（千帕）
+Presión de vapor EVAP (Pa)	EVAP 蒸汽压力（帕）
+Presión del múltiple de admisión MAP (kPa)	进气歧管压力 MAP（千帕）
+Presión del riel de combustible (kPa)	油轨压力（千帕）
+Purga EVAP comandada (%)	指令 EVAP 清洗（%）
+Relación aire/combustible comandada	指令空燃比
+Sensor de oxígeno 1 (banco 1)	氧传感器 1（第 1 列）
+Sensor de oxígeno 2 (banco 1)	氧传感器 2（第 1 列）
+Sensor de oxígeno 3	氧传感器 3
+Sensor de oxígeno 4	氧传感器 4
+Sensor de oxígeno de banda ancha 1 (corriente)	宽带氧传感器 1（电流）
+Sensor de oxígeno de banda ancha 1	宽带氧传感器 1
+Sensores de oxígeno presentes	现有氧传感器
+Temperatura del aceite del motor (°C)	机油温度（°C）
+Temperatura del aire de admisión (°C)	进气温度（°C）
+Temperatura del catalizador, banco 1 (°C)	催化器温度，第 1 列（°C）
+Temperatura del catalizador, banco 1 sensor 2 (°C)	催化器温度，第 1 列传感器 2（°C）
+Temperatura del refrigerante (°C)	冷却液温度（°C）
+Temperatura exterior (°C)	室外温度（°C）
+Tiempo con la luz del motor encendida (min)	故障灯亮起时间（分钟）
+Tiempo desde el arranque (s)	发动机启动后时间（秒）
+Tiempo desde que se borraron los códigos (min)	清除故障码后时间（分钟）
+Tipo de combustible	燃油类型
+Torque de referencia (Nm)	参考扭矩（牛·米）
+Torque pedido (%)	需求扭矩（%）
+Torque real (%)	实际扭矩（%）
+Velocidad (km/h)	车速（公里/小时）
+Voltaje del computador (V)	控制模块电压（伏）
+lazo abierto (carga o freno motor)	开环（负荷或发动机制动）
+lazo abierto (motor frío)	开环（冷机）
+lazo abierto por falla	因故障开环
+lazo cerrado (normal)	闭环（正常）
+lazo cerrado con falla de sensor	闭环且传感器故障
+luz apagada	灯灭
+luz encendida	灯亮
+EOBD (Europa)	EOBD（欧洲）
+EOBD y OBD-II	EOBD 和 OBD-II
+EOBD, OBD y OBD-II	EOBD、OBD 和 OBD-II

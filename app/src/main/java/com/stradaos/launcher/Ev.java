@@ -61,10 +61,10 @@ final class Ev {
         if (CYBER.equals(x)) return "Showroom cyberpunk: ciudad de noche con un puente de neón y el asfalto mojado, paneles de vidrio con bordes azules y violetas. Siempre oscuro.";
         if (CIRCUIT.equals(x)) return "Showroom de carreras: fibra de carbono, el piano de la pista bajo el carro, luces de cambio de marcha y amarillo de señal. Siempre oscuro.";
         if (AERO.equals(x)) return "Tarjetas de vidrio esmerilado sobre un fondo oscuro, acentos verde menta y la velocidad en grande con una barra de energía. Tiene versión clara.";
-        if (MONO.equals(x)) return "Instrumento de precisión: negro mate, líneas finas en lugar de tarjetas, la velocidad enorme y una regla con aguja. Tiene versión clara.";
+        if (MONO.equals(x)) return "Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.";
         if (PULSE.equals(x)) return "Cuadrante de auto eléctrico con tres arcos: velocidad, revoluciones y refrigerante, en rosa, violeta y cian. Tiene versión clara.";
         if (NEON.equals(x)) return "Bordes de neón con el color de acento que elijas, barra de apps lateral y el carro con los faros encendidos sobre una rejilla de luz. Siempre oscuro.";
-        return "Rojo y negro: llamas en el borde de abajo, fibra de carbono, luces de cambio de marcha y un tacómetro de carreras con zona roja. Siempre oscuro.";
+        return "Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.";
     }
 
     // ── colores ──
@@ -130,6 +130,14 @@ final class Ev {
     }
 
     static Typeface face(boolean medium) {
+        if (INFERNO.equals(id)) {
+            Typeface t = Show.asset(medium ? "barlowc_sb" : "barlowc_m");
+            if (t != null) return t;
+        }
+        if (MONO.equals(id)) {
+            Typeface t = Show.asset("inter_r");
+            if (t != null) return medium ? Typeface.create(t, Typeface.BOLD) : t;
+        }
         if (MONO.equals(id) || INFERNO.equals(id))
             return Typeface.create("sans-serif-condensed", medium ? Typeface.BOLD : Typeface.NORMAL);
         return Typeface.create(medium ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL);
@@ -137,9 +145,10 @@ final class Ev {
 
     /** Letra de los números grandes (velocidad, valores del escáner). */
     static Typeface numFace() {
-        if (MONO.equals(id)) return Typeface.create("sans-serif-condensed", Typeface.NORMAL);
+        // Monolith 2: números finos de Inter; Inferno 2: Exo 2 extra negrita cursiva (deportiva)
+        if (MONO.equals(id)) { Typeface t = Show.asset("inter_l"); return t != null ? t : Typeface.create("sans-serif-condensed", Typeface.NORMAL); }
         if (isShow(id)) return Show.numFace();
-        if (INFERNO.equals(id)) return Typeface.create("sans-serif-condensed", Typeface.BOLD_ITALIC);
+        if (INFERNO.equals(id)) { Typeface t = Show.asset("exo2_xbi"); return t != null ? t : Typeface.create("sans-serif-condensed", Typeface.BOLD_ITALIC); }
         if (AERO.equals(id)) return Typeface.create("sans-serif-light", Typeface.NORMAL);
         return Typeface.create("sans-serif-medium", Typeface.NORMAL);
     }
@@ -238,34 +247,44 @@ final class Ev {
             }
             rf.set(b.left + px / 2, b.top + px / 2, b.right - px / 2, b.bottom - px / 2);
             if (INFERNO.equals(st)) {
-                float ch = Math.min(22 * s, Math.min(w, h) / 4);
+                // Inferno 2: vidrio de obsidiana con esquinas cortadas, borde de brasa que se apaga y barra de lava arriba
+                float ch = Math.min(18 * s, Math.min(w, h) / 4);
                 chamfer(rf, ch);
                 if (border) {
                     // encima del mapa: las esquinas cortadas se tapan con el color del fondo
-                    fill.setColor(0xFF0A0404);
+                    fill.setColor(0xFF070304);
                     Path k = new Path();
                     k.moveTo(b.right - ch - px, b.top); k.lineTo(b.right, b.top); k.lineTo(b.right, b.top + ch + px); k.close();
                     k.moveTo(b.left, b.bottom - ch - px); k.lineTo(b.left, b.bottom); k.lineTo(b.left + ch + px, b.bottom); k.close();
                     c.drawPath(k, fill);
                 }
                 if (!border) {
-                    BitmapShader bs = new BitmapShader(carbon(), Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
-                    android.graphics.Matrix m = new android.graphics.Matrix();
-                    m.setScale(Math.max(1, s * 0.75f), Math.max(1, s * 0.75f));
-                    bs.setLocalMatrix(m);
-                    fill.setShader(bs);
+                    fill.setShader(new LinearGradient(0, b.top, 0, b.bottom, 0xF01A0B09, 0xF5080405, Shader.TileMode.CLAMP));
                     c.drawPath(p, fill);
-                    fill.setShader(new RadialGradient(b.left + w / 2, b.top + h * 0.45f, Math.max(w, h) * 0.6f,
-                        0x30FF3B1F, 0x00FF3B1F, Shader.TileMode.CLAMP));
+                    // calor que sube desde abajo
+                    fill.setShader(new RadialGradient(b.left + w * 0.5f, b.bottom + h * 0.15f, Math.max(w, h) * 0.75f,
+                        0x38FF4A1A, 0x00FF4A1A, Shader.TileMode.CLAMP));
+                    c.drawPath(p, fill);
+                    // reflejo de vidrio arriba
+                    fill.setShader(new LinearGradient(0, b.top, 0, b.top + h * 0.35f, 0x14FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
                     c.drawPath(p, fill);
                     fill.setShader(null);
                 }
-                line.setStrokeWidth(px);
-                line.setColor(0xFF4A1812);
+                // borde: brasa arriba a la izquierda que se apaga hacia abajo a la derecha
+                line.setStrokeWidth(Math.max(1, 1.2f * s));
+                line.setShader(new LinearGradient(b.left, b.top, b.right, b.bottom,
+                    new int[]{alpha(glow, 0xCC), 0x803A0F0A, 0x40240806}, new float[]{0, 0.45f, 1}, Shader.TileMode.CLAMP));
                 c.drawPath(p, line);
-                line.setStrokeWidth(2.2f * s);
-                line.setColor(glow);
-                c.drawLine(rf.left, rf.top + s, rf.right - ch, rf.top + s, line);
+                line.setShader(null);
+                // barra de lava con brillo
+                float y = rf.top + 1.2f * s, x1 = rf.left + 14 * s, x2 = Math.min(rf.right - ch - 6 * s, rf.left + w * 0.42f);
+                for (int i = 3; i >= 1; i--) {
+                    line.setStrokeWidth(i * 2.4f * s);
+                    line.setColor(alpha(glow, i == 1 ? 0xFF : 0x26 / i));
+                    line.setShader(new LinearGradient(x1, 0, x2, 0, alpha(glow, i == 1 ? 0xFF : 0x40), alpha(glow, 0), Shader.TileMode.CLAMP));
+                    c.drawLine(x1, y, x2, y, line);
+                }
+                line.setShader(null);
                 return;
             }
             if (isShow(st)) {
@@ -276,10 +295,32 @@ final class Ev {
                 return;
             }
             if (MONO.equals(st)) {
-                if (!border) { fill.setColor(light ? 0xFFF7F5F0 : 0xFF100F0E); c.drawRoundRect(rf, r, r, fill); }
+                // Monolith 2: panel mate de piedra con marcas de registro en las esquinas (arquitectura, no adorno)
+                if (!border) {
+                    fill.setShader(new LinearGradient(0, b.top, 0, b.bottom,
+                        light ? 0xFFFBFAF6 : 0xFF181715, light ? 0xFFF1EEE7 : 0xFF0F0E0D, Shader.TileMode.CLAMP));
+                    c.drawRoundRect(rf, r, r, fill);
+                    fill.setShader(null);
+                    line.setStrokeWidth(px);
+                    line.setColor(light ? 0x0F000000 : 0x10FFFFFF);
+                    c.drawLine(rf.left + r, rf.top + px, rf.right - r, rf.top + px, line);
+                }
                 line.setStrokeWidth(px);
-                line.setColor(light ? 0xFFD3CFC6 : 0xFF2A2824);
+                line.setColor(light ? 0xFFD8D4CB : 0xFF26241F);
                 c.drawRoundRect(rf, r, r, line);
+                float t = Math.min(14 * s, Math.min(w, h) / 6), o = 6 * s;
+                line.setStrokeWidth(Math.max(1, 1.4f * s));
+                line.setColor(light ? 0xFF8C877D : 0xFF6E695F);
+                float L = rf.left + o, T = rf.top + o, R = rf.right - o, B = rf.bottom - o;
+                c.drawLine(L, T, L + t, T, line); c.drawLine(L, T, L, T + t, line);
+                c.drawLine(R, T, R - t, T, line); c.drawLine(R, T, R, T + t, line);
+                c.drawLine(L, B, L + t, B, line); c.drawLine(L, B, L, B - t, line);
+                c.drawLine(R, B, R - t, B, line); c.drawLine(R, B, R, B - t, line);
+                if (!border) {
+                    // la marca de acento: un cuadrito en la esquina de arriba
+                    fill.setColor(glow);
+                    c.drawRect(R - t - 7 * s, T + 4 * s, R - t - 3 * s, T + 8 * s, fill);
+                }
                 return;
             }
             if (!border) {
@@ -314,14 +355,30 @@ final class Ev {
             g.setStroke(Math.max(1, (int) (1.2f * s)), alpha(glow, 0x99));
             return g;
         }
-        if (MONO.equals(id)) {
-            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-            g.setColor(0x00000000);
-            g.setStroke(Math.max(1, (int) s), light ? 0xFFCFCBC2 : 0xFF34322D);
-            g.setCornerRadius(2 * s);
-            return g;
-        }
+        if (MONO.equals(id)) return new MonoKey(s, light, glow);
         return null;
+    }
+
+    /** Monolith 2: tecla mate con línea de acento abajo. */
+    static final class MonoKey extends Drawable {
+        final float s; final boolean light; final int glow;
+        final Paint f = new Paint(Paint.ANTI_ALIAS_FLAG);
+        MonoKey(float s, boolean light, int glow) { this.s = s; this.light = light; this.glow = glow; }
+        @Override public void draw(Canvas c) {
+            Rect b = getBounds();
+            f.setShader(new LinearGradient(0, b.top, 0, b.bottom, light ? 0xFFFFFFFF : 0xFF1B1A17, light ? 0xFFF2EFE8 : 0xFF12110F, Shader.TileMode.CLAMP));
+            c.drawRect(b, f);
+            f.setShader(null);
+            f.setColor(light ? 0xFFDAD6CD : 0xFF2A2823);
+            float px = Math.max(1, s);
+            c.drawRect(b.left, b.top, b.right, b.top + px, f);
+            f.setColor(glow);
+            float w = b.width() * 0.28f;
+            c.drawRect(b.left + (b.width() - w) / 2, b.bottom - 3 * s, b.left + (b.width() + w) / 2, b.bottom, f);
+        }
+        @Override public void setAlpha(int a) { }
+        @Override public void setColorFilter(ColorFilter cf) { }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     static final class Skew extends Drawable {
@@ -334,14 +391,20 @@ final class Ev {
             float k = b.width() * 0.16f;
             p.reset();
             p.moveTo(b.left + k, b.top); p.lineTo(b.right, b.top); p.lineTo(b.right - k, b.bottom); p.lineTo(b.left, b.bottom); p.close();
-            f.setShader(new LinearGradient(0, b.top, 0, b.bottom, 0xF2201010, 0xF20C0606, Shader.TileMode.CLAMP));
+            f.setShader(new LinearGradient(0, b.top, 0, b.bottom, 0xF0221010, 0xF5090405, Shader.TileMode.CLAMP));
             c.drawPath(p, f);
+            f.setShader(new LinearGradient(0, b.top, 0, b.top + b.height() * 0.4f, 0x18FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+            c.drawPath(p, f);
+            f.setShader(null);
             l.setStrokeWidth(Math.max(1, s));
-            l.setColor(0xFF5A1A12);
+            l.setShader(new LinearGradient(b.left, b.top, b.right, b.bottom, alpha(glow, 0xAA), 0x50300A08, Shader.TileMode.CLAMP));
             c.drawPath(p, l);
-            l.setStrokeWidth(2 * s);
-            l.setColor(glow);
-            c.drawLine(b.left + k, b.top + s, b.right, b.top + s, l);
+            l.setShader(null);
+            for (int i = 2; i >= 1; i--) {
+                l.setStrokeWidth(i * 2.2f * s);
+                l.setColor(alpha(glow, i == 1 ? 0xFF : 0x30));
+                c.drawLine(b.left + k + 4 * s, b.top + s, b.right - 4 * s, b.top + s, l);
+            }
         }
         @Override public void setAlpha(int a) { }
         @Override public void setColorFilter(ColorFilter cf) { }
@@ -399,19 +462,58 @@ final class Ev {
                 c.drawLine(0, y, w, y, g);
             }
         } else if (INFERNO.equals(st)) {
+            // Inferno 2: obsidiana con lava que brilla desde abajo, humo de calor y brasas (sin llamas de dibujo)
             Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
             c.save();
-            c.scale(1, 0.45f, w * 0.5f, h);
-            radial(c, w * 0.5f, h * 1.05f, w * 0.75f, 0x70FF3B1F);
+            c.scale(1, 0.38f, w * 0.5f, h);
+            radial(c, w * 0.5f, h * 1.02f, w * 0.85f, 0x8CFF3B12);
+            radial(c, w * 0.5f, h * 1.02f, w * 0.45f, 0x70FFA23A);
             c.restore();
-            radial(c, w * 0.12f, 0, w * 0.4f, 0x408C140A);
-            flames(c, w, h, p);
+            radial(c, w * 0.08f, -h * 0.05f, w * 0.45f, 0x2E8C140A);
+            radial(c, w * 0.95f, h * 0.15f, w * 0.35f, 0x1C5A0E08);
+            // línea de lava en el horizonte
+            float hy = h * 0.965f;
+            for (int i = 4; i >= 1; i--) {
+                p.setStrokeWidth(Math.max(1, i * h / 300f));
+                p.setShader(new LinearGradient(0, 0, w, 0, new int[]{0x00FF5A1F, alpha(0xFFFF7A2E, 0x30 + (4 - i) * 0x30), 0x00FF5A1F},
+                    new float[]{0.05f, 0.5f, 0.95f}, Shader.TileMode.CLAMP));
+                c.drawLine(0, hy, w, hy, p);
+            }
+            p.setShader(null);
+            // brasas que suben, con halo
+            Random r = new Random(7);
+            for (int i = 0; i < 46; i++) {
+                float x = r.nextFloat() * w, y = h * (0.35f + r.nextFloat() * 0.62f);
+                float rad = Math.max(0.5f, w / 1400f * (0.6f + r.nextFloat() * 1.8f));
+                int a = (int) (60 + r.nextFloat() * 160) * (int) (y / h * 100) / 100;
+                radial(c, x, y, rad * 5, Color.argb(Math.min(255, a / 3), 255, 110, 40));
+                p.setColor(Color.argb(Math.min(255, a), 255, 196, 110));
+                c.drawCircle(x, y, rad, p);
+            }
         } else if (isShow(st)) {
             radial(c, w * 0.42f, h * 0.55f, w * 0.55f, 0x10FFFFFF);
         } else if (MONO.equals(st)) {
-            Paint p = new Paint();
-            p.setColor(light ? 0x0A000000 : 0x08FFFFFF);
-            for (int y = 0; y < h; y += Math.max(3, h / 150)) c.drawLine(0, y, w, y, p);
+            // Monolith 2: piedra mate con grano fino, retícula de arquitecto y una luz cálida que baja de arriba
+            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+            p.setShader(new LinearGradient(0, 0, 0, h, light ? 0xFFF6F4EF : 0xFF161513, light ? 0xFFEAE7E0 : 0xFF080807, Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(null);
+            radial(c, w * 0.72f, -h * 0.25f, w * 0.7f, light ? 0x30FFFFFF : 0x14FFE9C8);
+            p.setStrokeWidth(Math.max(1, w / 1600f));
+            p.setColor(light ? 0x0C000000 : 0x09FFFFFF);
+            for (int i = 1; i < 12; i++) { float x = w * i / 12f; c.drawLine(x, 0, x, h, p); }
+            p.setColor(light ? 0x10000000 : 0x0CFFFFFF);
+            c.drawLine(0, h * 0.9f, w, h * 0.9f, p);
+            Random r = new Random(3);
+            int n = (int) Math.min(9000, w * h / 60);
+            for (int i = 0; i < n; i++) {
+                p.setColor(light ? (r.nextBoolean() ? 0x08000000 : 0x06FFFFFF) : (r.nextBoolean() ? 0x07FFFFFF : 0x0A000000));
+                c.drawPoint(r.nextFloat() * w, r.nextFloat() * h, p);
+            }
+            // viñeta
+            p.setShader(new RadialGradient(w * 0.5f, h * 0.45f, Math.max(w, h) * 0.75f, 0x00000000, light ? 0x14000000 : 0x60000000, Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(null);
         }
     }
 
