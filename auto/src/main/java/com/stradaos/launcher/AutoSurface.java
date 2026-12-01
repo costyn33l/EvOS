@@ -108,6 +108,7 @@ final class AutoSurface {
      *  el servicio de Android Auto, falla con «token null is not for an application»). */
     private Presentation newPres() {
         Presentation p = new Presentation(ctx, vd.getDisplay(), android.R.style.Theme_DeviceDefault_NoActionBar_Fullscreen);
+        p.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED);
         if (Build.VERSION.SDK_INT < 26) p.getWindow().setType(android.view.WindowManager.LayoutParams.TYPE_PRIVATE_PRESENTATION);
         return p;
     }
@@ -332,15 +333,19 @@ final class AutoSurface {
         if (sw <= 0 || sh <= 0) return;
         Rect v = visible.isEmpty() ? new Rect(0, 0, sw, sh) : new Rect(visible);
         if (!v.intersect(0, 0, sw, sh) || v.width() < sw * 0.25f) return;
-        int top = 0, bottom = sh;
-        if (v.height() < sh * 0.66f) { top = v.top; bottom = v.bottom; }
-        Rect want = new Rect(v.left, top, v.right, bottom);
+        // Android Auto también descuenta de la zona visible sus botones (arriba a la izquierda o a la derecha según
+        // el carro) y la burbuja de una llamada: eso no es otra tarjeta y EvOS no se achica por ello. Solo cuenta lo
+        // que tapa casi un tercio del ancho (la tarjeta de música o el cajón de apps) o casi la mitad del alto.
+        int left = v.left > sw * 0.28f ? v.left : 0, right = sw - v.right > sw * 0.28f ? v.right : sw;
+        int top = v.top > sh * 0.4f ? v.top : 0, bottom = sh - v.bottom > sh * 0.4f ? v.bottom : sh;
+        Rect want = new Rect(left, top, right, bottom);
         Rect cur = AutoMain.inset;
         int curL = cur.left, curR = sw - cur.right, curT = cur.top, curB = sh - cur.bottom;
         float th = sw * 0.12f;
         boolean big = Math.abs(want.left - curL) > th || Math.abs(want.right - curR) > th
             || Math.abs(want.top - curT) > sh * 0.2f || Math.abs(want.bottom - curB) > sh * 0.2f;
-        if (!big && !first) return;
+        boolean back = want.left == 0 && want.top == 0 && want.right == sw && want.bottom == sh && !cur.isEmpty();
+        if (!big && !back && !first) return;
         pendingCard = want;
         h.removeCallbacks(applyCard);
         h.postDelayed(applyCard, first ? 0 : 450);

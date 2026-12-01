@@ -238,7 +238,10 @@ final class AutoMap extends Screen implements SurfaceCallback, DefaultLifecycleO
 
     /** Los campos de texto de EvOS en el carro abren el teclado de Android Auto. */
     private final Main.CarInput input = new Main.CarInput() {
-        public void ask(android.widget.EditText e) { getScreenManager().push(new AutoInput(getCarContext(), e)); }
+        public void ask(android.widget.EditText e) {
+            if (getScreenManager().getTop() instanceof AutoInput) return;     // ya está abierto
+            getScreenManager().push(new AutoInput(getCarContext(), e));
+        }
     };
 
     @Override public void onVisibleAreaChanged(@NonNull Rect r) { surface.setVisible(r); }

@@ -37,10 +37,36 @@ public final class AutoService extends CarAppService {
         return new AutoSession();
     }
 
+    private static final android.os.Handler H = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final Runnable[] pending = new Runnable[1];
+    static volatile int sessions;
+
+    /**
+     * Al desconectar del carro EvOS Auto se cierra del todo (escáner, aviso y proceso), salvo que esté abierto en el
+     * teléfono. Así el escáner queda libre para EvOS y no queda nada corriendo.
+     */
+    static void closeLater(final Context c) {
+        sessions = Math.max(0, sessions - 1);
+        if (pending[0] != null) H.removeCallbacks(pending[0]);
+        pending[0] = new Runnable() { public void run() {
+            if (sessions > 0 || AutoPhone.shown) return;
+            try { AutoFgs.stop(c); } catch (Throwable ignored) { }
+            try { ObdService.stop(c); } catch (Throwable ignored) { }
+            try { Obd.stop(); } catch (Throwable ignored) { }
+            H.postDelayed(new Runnable() { public void run() {
+                if (sessions > 0 || AutoPhone.shown) return;
+                android.os.Process.killProcess(android.os.Process.myPid());
+            }}, 1500);
+        }};
+        H.postDelayed(pending[0], 3000);
+    }
+
     static final class AutoSession extends Session {
         @NonNull @Override
         public Screen onCreateScreen(@NonNull Intent intent) {
             final Context c = getCarContext().getApplicationContext();
+            sessions++;
+            if (pending[0] != null) H.removeCallbacks(pending[0]);
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
             try { I18n.init(c, p); } catch (Throwable ignored) { }
             try { Net.init(c); } catch (Throwable ignored) { }
@@ -57,6 +83,7 @@ public final class AutoService extends CarAppService {
                 @Override public void onDestroy(@NonNull LifecycleOwner o) {
                     ObdShare.setPrio(c, 0);
                     Parking.saveNow(c);          // se terminó Android Auto: el auto quedó aquí
+                    closeLater(c);
                 }
             });
             return new AutoMap(getCarContext());

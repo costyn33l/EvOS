@@ -100,9 +100,13 @@ public final class AutoPreviewService extends Service {
         at(69000, new Runnable() { public void run() {
             save("aa_narrow.png");
             log.append(surf.status2.contains("480x720") ? "Tarjeta angosta: OK\n" : "FALLO tarjeta angosta: " + surf.status2 + "\n");
-            surf.setVisible(new Rect(0, 0, 1280, 720));
+            // solo los botones de Android Auto arriba a la izquierda: EvOS vuelve a toda la pantalla
+            surf.setVisible(new Rect(150, 96, 1280, 720));
         }});
-        at(73000, new Runnable() { public void run() {
+        at(72000, new Runnable() { public void run() {
+            log.append(surf.status2.contains("1280x720") ? "Botones de Android Auto: pantalla completa OK\n" : "FALLO botones: " + surf.status2 + "\n");
+        }});
+        at(74000, new Runnable() { public void run() {
             android.util.Log.i("EvOSAuto", "app: " + log);
             surf.release();
             h.postDelayed(new Runnable() { public void run() { stopSelf(); } }, 2000);

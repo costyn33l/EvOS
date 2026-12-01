@@ -26,6 +26,10 @@ final class AutoInput extends Screen {
 
     AutoInput(@NonNull CarContext c, EditText field) {
         super(c);
+        // «Atrás» sin escribir: también cuenta como terminado (que el campo no vuelva a abrir el teclado solo)
+        getLifecycle().addObserver(new androidx.lifecycle.DefaultLifecycleObserver() {
+            @Override public void onDestroy(@NonNull androidx.lifecycle.LifecycleOwner o) { Main.carInputDone(); }
+        });
         this.field = field;
         CharSequence t = field.getText();
         text = t == null ? "" : t.toString();
@@ -42,6 +46,7 @@ final class AutoInput extends Screen {
         if (s == null) s = "";
         if (numeric()) s = s.replaceAll("[^0-9.,\\-+]", "");
         final String v = s;
+        Main.carInputDone();
         field.post(new Runnable() { public void run() {
             try {
                 field.setText(v);
@@ -56,12 +61,13 @@ final class AutoInput extends Screen {
         String hint = h != null && h.length() > 0 ? h.toString() : I18n.t(numeric() ? "Escribe el número" : "Escribe aquí");
         ItemList.Builder list = new ItemList.Builder();
         list.addItem(new Row.Builder()
-            .setTitle(I18n.t("Listo") + (text.length() > 0 ? ": " + text : ""))
+            .setTitle(I18n.t("Listo"))
             .addText(I18n.t("Detenido puedes escribir; manejando, Android Auto bloquea el teclado"))
             .setOnClickListener(new androidx.car.app.model.OnClickListener() { public void onClick() { submit(text); } })
             .build());
         return new SearchTemplate.Builder(new SearchTemplate.SearchCallback() {
-            @Override public void onSearchTextChanged(@NonNull String s) { text = s; invalidate(); }
+            // sin invalidate(): cada plantilla nueva cuenta para el límite de Android Auto (y al pasarlo cierra la app)
+            @Override public void onSearchTextChanged(@NonNull String s) { text = s; }
             @Override public void onSearchSubmitted(@NonNull String s) { submit(s); }
         })
             .setHeaderAction(Action.BACK)

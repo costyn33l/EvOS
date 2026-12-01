@@ -214,7 +214,7 @@ if [ "$API" -ge 23 ] && [ -f "$AUTOAPK" ]; then
     if [ "$API" -ge 26 ]; then SV=start-foreground-service; else SV=startservice; fi
     adb shell am $SV -n com.evos.auto.debug/com.stradaos.launcher.AutoPreviewService >/dev/null; sleep 27
     shot 99-auto-telefono-mientras    # el teléfono debe seguir como estaba (EvOS va en la pantalla del carro)
-    sleep 52
+    sleep 54
     adb shell am start -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_app.png >/dev/null; sleep 5
     shot 99-auto-evos-completo
     adb shell am start -S -n com.evos.auto.debug/com.stradaos.launcher.AutoPreview --ez ver true --es img aa_chart.png >/dev/null; sleep 5

@@ -97,6 +97,9 @@ public class Main extends Activity {
     }
 
     private static long carAskAt;
+
+    /** Volvió del teclado de Android Auto: el campo recupera el foco sin volver a abrirlo. */
+    static void carInputDone() { carAskAt = android.os.SystemClock.elapsedRealtime() + 1500; }
     static void carAsk(final android.widget.EditText e) {
         if (carInput == null || e == null || !e.isEnabled()) return;
         if (android.os.Build.VERSION.SDK_INT >= 21) e.setShowSoftInputOnFocus(false);
@@ -110,7 +113,7 @@ public class Main extends Activity {
             });
         }
         long now = android.os.SystemClock.elapsedRealtime();
-        if (now - carAskAt < 900) return;           // el foco y el toque llegan juntos
+        if (now - carAskAt < 900 || now < carAskAt) return;     // el foco y el toque llegan juntos
         carAskAt = now;
         try { carInput.ask(e); } catch (Throwable t) { Guard.log("Teclado Android Auto: " + t); }
     }
@@ -1914,8 +1917,9 @@ public class Main extends Activity {
         place(board, rail, 0, 0, 112, 600);
         place(rail, srHair(Show.railEdge()), 111, 0, 1, 600);
         String[] ic = {"home", "nav", "media", "car", "apps", "gear"};
+        // EvOS Auto: en algunos carros Android Auto pone sus botones arriba a la izquierda, encima del menú
         String[] nm = {null, "Mapa", "Música", "Vehículo", "Apps", "Ajustes"};
-        float y = 0;
+        float y = carHost() ? 84 : 0;
         for (int i = 0; i < 6; i++) {
             final int idx = i;
             // EvOS Auto (pantalla de Android Auto): sin Música ni Aplicaciones (allí los dan Android Auto y el teléfono)
@@ -2141,8 +2145,15 @@ public class Main extends Activity {
         buildLiveDock(board, x, y, w, h, skip.toArray(new String[0]));
     }
 
+    private long liveAt;
+    private final Runnable liveLater = new Runnable() { public void run() { liveAt = 0; refreshLiveDock(); } };
+
     private void refreshLiveDock() {
         if (liveDock == null) return;
+        // como mucho 4 veces por segundo (el escáner avisa de cada valor y la pantalla del carro va por video)
+        long now = SystemClock.uptimeMillis();
+        if (now - liveAt < 250) { h.removeCallbacks(liveLater); h.postDelayed(liveLater, 250 - (now - liveAt)); return; }
+        liveAt = now;
         boolean live = obdOn() && Obd.status == Obd.LIVE;
         int max = Math.max(3, Math.min(8, (int) ((liveW - 128) / 150)));
         if (!live) liveSeen.clear();
@@ -2164,9 +2175,7 @@ public class Main extends Activity {
             if (!v.contentEquals(tv.getText())) tv.setText(v);
             float frac = fresh ? Math.max(0, Math.min(1, (sn.value - sn.min) / Math.max(0.0001f, sn.max - sn.min))) : 0;
             View fill = (View) o[2];
-            int fw = (int) (frac * (Float) o[3] * s);
-            ViewGroup.LayoutParams lp = fill.getLayoutParams();
-            if (lp.width != fw) { lp.width = fw; fill.setLayoutParams(lp); }
+            if (Math.abs(fill.getScaleX() - frac) > 0.005f) fill.setScaleX(frac);       // sin volver a medir la pantalla
         }
     }
 
@@ -2255,7 +2264,9 @@ public class Main extends Activity {
             track.setBackground(round(LIGHT ? 0x14000000 : 0x14FFFFFF, 2));
             View fill = new View(this);
             fill.setBackground(round(Ev.sensorColor(sn.key), 2));
-            track.addView(fill, new FrameLayout.LayoutParams(0, -1));
+            fill.setPivotX(0);
+            fill.setScaleX(0);
+            track.addView(fill, new FrameLayout.LayoutParams(-1, -1));
             float bw = cw - 24;
             place(t, track, 12, H - (small ? 9 : 14), bw, 3);
             liveCells.add(new Object[]{sn.key, val, fill, bw});
@@ -2365,14 +2376,22 @@ public class Main extends Activity {
     }
 
     /** Datos del escáner (desde obdWatch): revoluciones, los datos elegidos, instrumentos y parámetros. */
+    private long srObdAt;
+    private final Runnable srObdLater = new Runnable() { public void run() { srObdAt = 0; srObd(); } };
+
     private void srObd() {
         if (!srCar()) return;
+        // como mucho 5 veces por segundo: cada cambio de texto vuelve a medir la pantalla (y en el carro va por video)
+        long now = SystemClock.uptimeMillis();
+        if (now - srObdAt < 200) { h.removeCallbacks(srObdLater); h.postDelayed(srObdLater, 200 - (now - srObdAt)); return; }
+        srObdAt = now;
         boolean live = Obd.status == Obd.LIVE;
         if (srObdDot != null) srObdDot.setBackground(round(live ? 0xFF3DDC84 : MUTED, 4));
         float rpm = live && Obd.RPM.has() ? Obd.RPM.value : Float.NaN;
         if (srRpmBar != null) {
             srRpmBar.set(Float.isNaN(rpm) ? 0 : rpm / 7000f);
-            srRpmTv.setText(Float.isNaN(rpm) ? "— RPM" : I18n.integer(Math.round(rpm)) + " RPM");
+            String rt = Float.isNaN(rpm) ? "— RPM" : I18n.integer(Math.round(rpm)) + " RPM";
+            if (!rt.contentEquals(srRpmTv.getText())) srRpmTv.setText(rt);
         }
         for (Object[] o : srVals) {
             Obd.Sensor sn = (Obd.Sensor) o[0];
@@ -2384,8 +2403,8 @@ public class Main extends Activity {
                 android.text.SpannableString sp = new android.text.SpannableString(txt + " " + u);
                 sp.setSpan(new android.text.style.RelativeSizeSpan(0.42f), txt.length(), sp.length(), 0);
                 sp.setSpan(new android.text.style.ForegroundColorSpan(MUTED), txt.length(), sp.length(), 0);
-                tv.setText(sp);
-            } else tv.setText(txt);
+                if (!sp.toString().contentEquals(tv.getText())) tv.setText(sp);
+            } else if (!txt.toString().contentEquals(tv.getText())) tv.setText(txt);
             if (o.length > 2 && o[2] instanceof Show.Bar)
                 ((Show.Bar) o[2]).set(has ? (sn.value - sn.min) / (sn.max - sn.min) : 0, (Integer) o[3]);
         }
@@ -15774,7 +15793,15 @@ public class Main extends Activity {
     }
 
     /** Alertas graves: abren el panel aunque se esté en otra cosa (una vez por alerta); también avisa a las ventanas. */
+    // Lo que el escáner cambia en pantalla, como mucho 5 veces por segundo: el escáner avisa de cada valor y cada
+    // cambio de texto vuelve a medir la pantalla (en Android Auto, además, todo va por video al carro).
+    private long obdUiAt;
+    private final Runnable obdUiLater = new Runnable() { public void run() { obdUiAt = 0; obdWatch.onObd(); } };
+
     private final Obd.Listener obdWatch = new Obd.Listener() { public void onObd() {
+        long t = SystemClock.uptimeMillis();
+        if (t - obdUiAt < 200) { h.removeCallbacks(obdUiLater); h.postDelayed(obdUiLater, 200 - (t - obdUiAt)); return; }
+        obdUiAt = t;
         if (obdDlg != null) obdDlg.onObd();
         try { odoFromObd(); } catch (Throwable ignored) { }
         if (speedFromObd || !Float.isNaN(obdKmh())) showSpeed();   // velocímetro del inicio con la velocidad del escáner
