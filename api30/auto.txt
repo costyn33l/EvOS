@@ -1,0 +1,22 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Mapa: NavigationTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Avisos: ListTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Detalle aviso: PaneTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Detalle gasolinera: PaneTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Gasolineras (sin clave): MessageTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Vehículo (sin escáner): MessageTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Vehículo (con datos): ListTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: OK Capas: ListTemplate
+12-01 14:24:23.632  5647  5647 I EvOSAuto: Superficie: OK
+12-01 14:24:23.632  5647  5647 I EvOSAuto: Imagen del mapa: OK
+12-01 14:25:48.210  5757  5757 I EvOSAuto: app: EvOS completo: abierto
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Modo: EvOS en la pantalla del carro (directo)
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Gráficos: en el carro
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Toques: OK EvOS en la pantalla del carro (directo)
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Showroom: abierto
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Inferno: abierto
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Pantalla dividida: OK
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Tarjeta angosta: OK
+12-01 14:25:48.210  5757  5757 I EvOSAuto: Botones de Android Auto: pantalla completa OK
