@@ -63,9 +63,13 @@ final class Battery {
             if (!o.has("rest") && !o.has("crank") && !o.has("run")) return;
             SharedPreferences p = c.getSharedPreferences("launcher", 0);
             JSONArray a = new JSONArray(p.getString("bat_log", "[]"));
-            if (a.length() > 0 && a.getJSONObject(a.length() - 1).optLong("t") == o.optLong("t")) a.remove(a.length() - 1);
-            a.put(o);
-            while (a.length() > 30) a.remove(0);
+            // JSONArray.remove() es de Android 4.4: se arma una nueva (las pantallas con Android 4.1-4.3 también)
+            JSONArray b = new JSONArray();
+            int n = a.length();
+            if (n > 0 && a.getJSONObject(n - 1).optLong("t") == o.optLong("t")) n--;
+            for (int k = Math.max(0, n - 29); k < n; k++) b.put(a.get(k));
+            b.put(o);
+            a = b;
             p.edit().putString("bat_log", a.toString()).apply();
         } catch (Throwable ignored) { }
     }

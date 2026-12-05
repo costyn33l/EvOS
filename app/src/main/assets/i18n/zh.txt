@@ -2449,3 +2449,18 @@ luz encendida	灯亮
 EOBD (Europa)	EOBD（欧洲）
 EOBD y OBD-II	EOBD 和 OBD-II
 EOBD, OBD y OBD-II	EOBD、OBD 和 OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	今天的 TomTom 免费额度已用完：明天再查询
+Cupo gratis de TomTom de hoy usado	今天的 TomTom 免费额度已用完
+Rutas (Routing API)	路线（Routing API）
+Avisos de tráfico (Traffic Incident Details)	交通警告（Traffic Incident Details）
+Capa de tráfico (Traffic Raster Tiles)	交通图层（Traffic Raster Tiles）
+%d de %d este mes · hoy %d de %d	本月 %d / %d · 今天 %d / %d
+Más corta	最短
+Más autopista	更多高速
+Alternativa	备选
+%s por autopista	高速 %s
+Salida	出发
+Elige el punto de salida	选择出发点
+Mi ubicación	我的位置
+Rutas con TomTom	使用 TomTom 规划路线
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	按当前路况最快、最短和高速最多。没有额度时，路线继续使用免费的 OSRM

@@ -2451,3 +2451,18 @@ luz encendida	ışık yanıyor
 EOBD (Europa)	EOBD (Avrupa)
 EOBD y OBD-II	EOBD ve OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD ve OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Bugünkü ücretsiz TomTom kotası doldu: yarın yeniden sorgulanacak
+Cupo gratis de TomTom de hoy usado	Bugünkü ücretsiz TomTom kotası doldu
+Rutas (Routing API)	Rotalar (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Trafik uyarıları (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Trafik katmanı (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	Bu ay %d / %d · bugün %d / %d
+Más corta	En kısa
+Más autopista	Daha çok otoyol
+Alternativa	Alternatif
+%s por autopista	%s otoyol
+Salida	Başlangıç
+Elige el punto de salida	Başlangıç noktasını seç
+Mi ubicación	Konumum
+Rutas con TomTom	TomTom ile rotalar
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Şu anki trafikle en hızlı, en kısa ve daha çok otoyollu. Kota yoksa rotalar OSRM ile ücretsiz devam eder

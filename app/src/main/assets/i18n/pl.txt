@@ -2428,3 +2428,18 @@ luz encendida	kontrolka włączona
 EOBD (Europa)	EOBD (Europa)
 EOBD y OBD-II	EOBD i OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD i OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Dzisiejszy darmowy limit TomTom wyczerpany: kolejne zapytanie jutro
+Cupo gratis de TomTom de hoy usado	Dzisiejszy darmowy limit TomTom wyczerpany
+Rutas (Routing API)	Trasy (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Ostrzeżenia drogowe (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Warstwa ruchu (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d z %d w tym miesiącu · dziś %d z %d
+Más corta	Najkrótsza
+Más autopista	Więcej autostrady
+Alternativa	Alternatywna
+%s por autopista	%s autostradą
+Salida	Start
+Elige el punto de salida	Wybierz punkt startowy
+Mi ubicación	Moja lokalizacja
+Rutas con TomTom	Trasy z TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Najszybsza przy obecnym ruchu, najkrótsza i z większą ilością autostrady. Bez limitu trasy działają dalej za darmo z OSRM

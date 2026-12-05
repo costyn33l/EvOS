@@ -66,6 +66,11 @@ final class TrafficApi {
         // tras un error se espera igual (no insistir con una clave mala ni pasar del límite)
         if (now - s.asked < (moved && s.error == null ? 60000L : ev)) return;
         s.asked = now;
+        // TomTom: dentro del cupo gratis del mes (TomTomQuota); si no queda, se guarda lo último que llegó
+        if (TOMTOM.equals(s.id) && !TomTomQuota.take(c, TomTomQuota.INCIDENTS)) {
+            s.error = I18n.t("Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana");
+            return;
+        }
         try {
             String k = key(c, s.id);
             List<Infra.Item> l = HERE.equals(s.id) ? here(k, la, lo) : tomtom(k, la, lo);
@@ -75,6 +80,7 @@ final class TrafficApi {
             s.error = null;
         } catch (Throwable e) {
             String m = String.valueOf(e.getMessage());
+            if (TOMTOM.equals(s.id) && TomTomQuota.isRefusal(e)) TomTomQuota.refused(c, TomTomQuota.INCIDENTS);
             s.error = m.contains("401") || m.contains("403") ? I18n.t("Clave no válida o sin permiso para el tráfico")
                 : m.contains("429") ? I18n.t("Límite de consultas alcanzado") : m.replaceAll("(?i)(apiKey|key)=[^&\\s]+", "$1=…");
         }

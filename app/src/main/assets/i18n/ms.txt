@@ -2449,3 +2449,18 @@ luz encendida	lampu menyala
 EOBD (Europa)	EOBD (Eropah)
 EOBD y OBD-II	EOBD dan OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD dan OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Kuota percuma TomTom hari ini telah habis: disemak semula esok
+Cupo gratis de TomTom de hoy usado	Kuota percuma TomTom hari ini telah habis
+Rutas (Routing API)	Laluan (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Amaran trafik (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Lapisan trafik (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d daripada %d bulan ini · hari ini %d daripada %d
+Más corta	Terpendek
+Más autopista	Lebih banyak lebuh raya
+Alternativa	Alternatif
+%s por autopista	%s di lebuh raya
+Salida	Dari
+Elige el punto de salida	Pilih titik permulaan
+Mi ubicación	Lokasi saya
+Rutas con TomTom	Laluan dengan TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Terpantas dengan trafik semasa, terpendek dan lebih banyak lebuh raya. Tanpa kuota, laluan diteruskan secara percuma dengan OSRM

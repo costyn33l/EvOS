@@ -2434,3 +2434,18 @@ luz encendida	jelző világít
 EOBD (Europa)	EOBD (Európa)
 EOBD y OBD-II	EOBD és OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD és OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	A mai ingyenes TomTom-keret elfogyott: holnap újra lekérdezi
+Cupo gratis de TomTom de hoy usado	A mai ingyenes TomTom-keret elfogyott
+Rutas (Routing API)	Útvonalak (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Forgalmi figyelmeztetések (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Forgalmi réteg (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d / %d ebben a hónapban · ma %d / %d
+Más corta	Legrövidebb
+Más autopista	Több autópálya
+Alternativa	Alternatív
+%s por autopista	%s autópályán
+Salida	Indulás
+Elige el punto de salida	Válaszd ki az indulási pontot
+Mi ubicación	Saját helyzet
+Rutas con TomTom	Útvonalak TomTommal
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	A leggyorsabb a mostani forgalommal, a legrövidebb és a több autópályás. Keret nélkül az útvonalak ingyen, OSRM-mel folytatódnak

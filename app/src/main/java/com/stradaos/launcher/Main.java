@@ -308,7 +308,7 @@ public class Main extends Activity {
         if (!Double.isNaN(wLat)) sunSpot(wLat, wLon);
         loadApps();
         startOdo();
-        if ("internal".equals(prefs.getString("nav_app", null)) && Nav.restore(this)) LiveMapView.headingUp = true;
+        if (navInternal() && Nav.restore(this)) LiveMapView.headingUp = true;
         // mapa sin conexión: aviso al terminar la descarga y, si quedó a medias (se apagó el carro), continuarla
         MapDownload.onFinish = new Runnable() { public void run() { onMapDownloadFinished(); } };
         if (MapDownload.paused(this) && !prefs.getBoolean("map_dl_user_paused", false)) {
@@ -1464,7 +1464,7 @@ public class Main extends Activity {
         playerLeft = "left".equals(prefs.getString("player_side", "right"));
         showCar = prefs.getBoolean("show_car", true);
         showMap = true;   // «ocultar el mapa» del PR #35 queda para más adelante
-        if (Nav.active != null && !"internal".equals(prefs.getString("nav_app", null))) {
+        if (Nav.active != null && !navInternal()) {
             Nav.stop(this);
             LiveMapView.headingUp = prefs.getBoolean("map_heading", true);
         }
@@ -3153,7 +3153,11 @@ public class Main extends Activity {
                 o.put("s", Math.round(srTripS));
                 o.put("l", Math.round(srTripL * 100) / 100.0);
                 a.put(o);
-                while (a.length() > 60) a.remove(0);
+                if (a.length() > 60) {       // los últimos 60 (sin JSONArray.remove, que es de Android 4.4)
+                    org.json.JSONArray b = new org.json.JSONArray();
+                    for (int k = a.length() - 60; k < a.length(); k++) b.put(a.get(k));
+                    a = b;
+                }
                 prefs.edit().putString("trip_log", a.toString()).apply();
             }
         } catch (Throwable e) { Guard.log("Viaje › historial: " + e); }
@@ -5474,6 +5478,7 @@ public class Main extends Activity {
             rg.addView(rb, new android.widget.RadioGroup.LayoutParams(-2, -2));
             if (units[i] == unit) rb.setChecked(true);
         }
+        //noinspection ResourceType
         if (rg.getCheckedRadioButtonId() == -1) rg.check(1002);
         LinearLayout wrap = new LinearLayout(this);
         wrap.setOrientation(LinearLayout.VERTICAL);
@@ -5653,7 +5658,7 @@ public class Main extends Activity {
         // integrada, «Navegar hasta aquí» al punto tocado (también explorando); si no, el diagnóstico de siempre
         liveMap.setOnLongClickListener(new View.OnLongClickListener() {
             public boolean onLongClick(View v) {
-                double[] p = "internal".equals(prefs.getString("nav_app", null)) && liveMap != null ? liveMap.pressedLatLon() : null;
+                double[] p = navInternal() && liveMap != null ? liveMap.pressedLatLon() : null;
                 if (p != null) askNavHere(p[0], p[1]);
                 else showMapDiag();
                 return true;
@@ -5743,7 +5748,7 @@ public class Main extends Activity {
         goBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { openNavSearch(); }
         });
-        if (!prefs.getBoolean("map_live", true) || !"internal".equals(prefs.getString("nav_app", null))) goBtn.setVisibility(View.GONE);
+        if (!prefs.getBoolean("map_live", true) || !navInternal()) goBtn.setVisibility(View.GONE);
         navSearchBtn = goBtn;
         mapTagBox = topRow;
         placeWrap(card, topRow, 16, 16);
@@ -6337,7 +6342,7 @@ public class Main extends Activity {
         TB b = new TB(this, dlg()).raw().wide().setTitle(head)
             .setMessage((title.length() > 0 ? title + "\n\n" : "") + Infra.details(it))
             .setPositiveButton(I18n.t("Cerrar"), null);
-        if ("internal".equals(prefs.getString("nav_app", null)) && it.type >= Infra.CHARGE)
+        if (navInternal() && it.type >= Infra.CHARGE)
             b.setNeutralButton(I18n.t("Navegar hasta aquí"), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { askNavHere(it.lat, it.lon); } });
         b.show();
@@ -8247,7 +8252,7 @@ public class Main extends Activity {
         place(box, pill, 12, 12, pw, 40);
         pill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             if (liveMap == null || !liveMap.hasFix()) { fixGps(); return; }
-            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+            if (navInternal()) openNavSearch(); else openNavApp();
         }});
         pill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("nav_app", "Navegación"); return true; } });
         // centrar + acercar / alejar
@@ -8289,7 +8294,7 @@ public class Main extends Activity {
             faroPillTv.setTextColor(MUTED);
             faroPillIc.set(Faro.I_LOCATE);
         } else {
-            faroPillTv.setText(I18n.t("internal".equals(prefs.getString("nav_app", null)) ? "Ir a…" : "Navegar"));
+            faroPillTv.setText(I18n.t(navInternal() ? "Ir a…" : "Navegar"));
             faroPillTv.setTextColor(TEXT);
             faroPillIc.set(Faro.I_SEARCH);
         }
@@ -9828,10 +9833,17 @@ public class Main extends Activity {
         pickFor("music_app", "Música", null);
     }
 
+    /**
+     * Navegación integrada en el mapa de EvOS: la de fábrica (si no elegiste otra app) y siempre en Android Auto
+     * (allí otra app se abriría en el teléfono, no en la pantalla del carro).
+     */
+    boolean navInternal() {
+        return carHost() || "internal".equals(prefs.getString("nav_app", "internal"));
+    }
+
     /** App de navegación elegida; si se elige integrada en el mapa, abre búsqueda/menú interno. */
     private void openNavApp() {
-        String navPref = prefs.getString("nav_app", null);
-        if (prefs.getBoolean("map_live", true) && "internal".equals(navPref)) {
+        if (prefs.getBoolean("map_live", true) && navInternal()) {
             if (Nav.active != null) openNavMenu();
             else openNavSearch();
             return;
@@ -9927,6 +9939,24 @@ public class Main extends Activity {
         }
 
         if (!insertActive) {
+            // de dónde sale la ruta (A): donde estás, o un lugar que eliges (la guía empieza al llegar ahí)
+            final TextView fromPill = tv("", 12, navStart != null || pickStart ? Color.WHITE : SOFT, true);
+            fromPill.setGravity(Gravity.CENTER);
+            fromPill.setBackground(round(navStart != null || pickStart ? RED : INNER, 10));
+            fromPill.setPadding((int) (12 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
+            fromPill.setText(pickStart ? I18n.t("Elige el punto de salida") : I18n.t("Salida") + ": "
+                + (navStart != null ? navStart.name : I18n.t("Mi ubicación")) + (navStart != null ? "   ✕" : "   ›"));
+            fromPill.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (navStart != null) { navStart = null; pickStart = false; }
+                    else pickStart = !pickStart;
+                    if (dref[0] != null) try { dref[0].dismiss(); } catch (Throwable ignored) { }
+                    openNavSearch(false);
+                }
+            });
+            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
+            flp.bottomMargin = (int) (8 * s);
+            body.addView(fromPill, flp);
             final TextView addStopPill = tv("+ Añadir parada intermedia", 12, SOFT, true);
             addStopPill.setGravity(Gravity.CENTER);
             addStopPill.setBackground(round(INNER, 10));
@@ -10149,8 +10179,19 @@ public class Main extends Activity {
             .show();
     }
 
+    /** Punto de partida A (null = donde estás). */
+    private Nav.Place navStart;
+    private boolean pickStart;
+
     private void handlePickedPlace(Nav.Place p, boolean insertActive, boolean asStop) {
         if (p == null) return;
+        if (pickStart) {
+            pickStart = false;
+            navStart = p;
+            toast(I18n.t("Salida") + ": " + p.name);
+            openNavSearch(false);
+            return;
+        }
         if (insertActive) {
             insertStopIntoActive(p);
             return;
@@ -10251,14 +10292,16 @@ public class Main extends Activity {
 
     private void startRouteWithStops(final List<Nav.Place> stops, final Nav.Place dest, boolean wantAlt) {
         if (Double.isNaN(wLat) || Double.isNaN(wLon)) seedLastLocation();
-        if (Double.isNaN(wLat) || Double.isNaN(wLon)) {
+        final Nav.Place from = navStart;
+        if (from == null && (Double.isNaN(wLat) || Double.isNaN(wLon))) {
             toast("Esperando señal GPS para calcular la ruta");
             return;
         }
+        final double aLat = from != null ? from.lat : wLat, aLon = from != null ? from.lon : wLon;
         Nav.saveRecent(this, dest);
         if (Nav.active == null) Nav.savedHeadingUp = prefs.getBoolean("map_heading", true);
         toast("Calculando ruta…");
-        Nav.fetchRoutes(this, wLat, wLon, stops, wantAlt && stops.size() == 1, new Nav.RoutesCb() {
+        Nav.fetchRoutes(this, aLat, aLon, stops, wantAlt && stops.size() == 1, new Nav.RoutesCb() {
             public void onRoutes(List<Nav.Route> routes, String error) {
                 if (isFinishing()) return;
                 if (routes == null || routes.isEmpty()) {
@@ -10267,6 +10310,9 @@ public class Main extends Activity {
                     return;
                 }
                 pendingStops.clear();
+                // desde otro punto (A): la ruta se muestra y la guía arranca al llegar a A
+                if (from != null) for (Nav.Route r : routes) r.preview = true;
+                navStart = null;
                 if (routes.size() == 1) activateChosenRoute(routes.get(0));
                 else showRouteChooser(routes);
             }
@@ -10318,7 +10364,7 @@ public class Main extends Activity {
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setPadding((int) (22 * s), (int) (12 * s), (int) (22 * s), (int) (12 * s));
                 TextView t = tv("", 16, pos == 0 ? RED : TEXT, true);
-                t.setText(I18n.t("Ruta") + " " + (pos + 1) + (pos == 0 ? " · " + I18n.t("Más rápida") : ""));
+                t.setText(rt.label != null ? rt.label : I18n.t("Ruta") + " " + (pos + 1) + (pos == 0 ? " · " + I18n.t("Más rápida") : ""));
                 row.addView(t);
                 String detail = Nav.fmtEta(Main.this, rt.totalDurS, rt.totalDistM, mph);
                 int dMin = (int) Math.round(rt.trafficDelayS / 60.0);
@@ -10326,6 +10372,7 @@ public class Main extends Activity {
                 if (!rt.incidents.isEmpty()) {
                     detail += " · " + rt.incidents.size() + " " + I18n.t(rt.incidents.size() == 1 ? "incidente" : "incidentes");
                 }
+                if (rt.motorwayM >= 1000) detail += " · " + I18n.f("%s por autopista", fmtDist((float) (rt.motorwayM / 1000.0)));
                 TextView sub = tv("", 13, MUTED, false);
                 sub.setText(detail);
                 sub.setPadding(0, (int) (2 * s), 0, 0);
@@ -13563,7 +13610,7 @@ public class Main extends Activity {
         }});
         row(nv, "App de navegación preferida", "Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)", autoLabel("nav_app", NAV_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("nav_app", "Navegación"); } });
-        final boolean navIn = "internal".equals(prefs.getString("nav_app", null));
+        final boolean navIn = navInternal();
         if (navIn) {
             toggle(nv, "Voz de navegación", "Indicaciones paso a paso habladas durante el recorrido", prefs.getBoolean("nav_voice", true), new IntCb() { public void on(int i) {
                 prefs.edit().putBoolean("nav_voice", i == 1).apply(); showSettings(settingsCat);
@@ -13574,10 +13621,18 @@ public class Main extends Activity {
                 if (liveMap != null) liveMap.invalidate();
                 showSettings(settingsCat);
             }});
-            String ttKey = prefs.getString("tomtom_key", "").trim();
+            String ttKey = TomTomQuota.key(prefs);
             row(nv, "Clave gratis de TomTom", "Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)",
                 ttKey.length() > 0 ? "Configurada" : "Ninguna",
                 edit("tomtom_key", "Clave API gratis de TomTom", ""));
+            if (ttKey.length() > 0) {
+                toggle(nv, "Rutas con TomTom", "Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM",
+                    prefs.getBoolean("nav_tomtom", true), new IntCb() { public void on(int i) {
+                        prefs.edit().putBoolean("nav_tomtom", i == 1).apply(); showSettings(settingsCat); }});
+                // cuánto se usó del cupo gratis (EvOS nunca pasa del 90 %: no hay nada que pagar)
+                for (String api : TomTomQuota.ALL)
+                    row(nv, TomTomQuota.label(api), TomTomQuota.report(this, api), null, null);
+            }
         }
         LinearLayout m = mo;
         segmented(m, "Brillo del mapa", "Solo en modo oscuro", new String[]{"Bajo", "Medio", "Alto"}, prefs.getInt("map_bright", 1), new IntCb() { public void on(int i) {
@@ -14769,7 +14824,7 @@ public class Main extends Activity {
 
     private void refreshStates() {
         if (navSearchBtn != null) {
-            boolean showGo = prefs.getBoolean("map_live", true) && "internal".equals(prefs.getString("nav_app", null));
+            boolean showGo = prefs.getBoolean("map_live", true) && navInternal();
             navSearchBtn.setVisibility(showGo ? View.VISIBLE : View.GONE);
         }
         if (aaBtnTv == null && cpSubTv == null) return;
@@ -15142,7 +15197,7 @@ public class Main extends Activity {
                 toast("Guardado: " + labelOf(c));
             }
             // si deja la navegación integrada, la ruta en curso se detiene (si no, el recuadro de guía quedaba en el mapa)
-            if ("nav_app".equals(key) && !"internal".equals(prefs.getString("nav_app", null)) && Nav.active != null) {
+            if ("nav_app".equals(key) && !navInternal() && Nav.active != null) {
                 Nav.stop(Main.this);
                 // sin esto el recuadro de guía seguía en el mapa hasta tocarlo (Andrés, Picanto 16 nov.)
                 LiveMapView.headingUp = prefs.getBoolean("map_heading", true);

@@ -2449,3 +2449,18 @@ luz encendida	الضوء مضاء
 EOBD (Europa)	EOBD (أوروبا)
 EOBD y OBD-II	EOBD وOBD-II
 EOBD, OBD y OBD-II	EOBD وOBD وOBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	نفدت حصة TomTom المجانية لليوم: يُعاد الاستعلام غدًا
+Cupo gratis de TomTom de hoy usado	نفدت حصة TomTom المجانية لليوم
+Rutas (Routing API)	المسارات (Routing API)
+Avisos de tráfico (Traffic Incident Details)	تنبيهات المرور (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	طبقة المرور (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d من %d هذا الشهر · اليوم %d من %d
+Más corta	الأقصر
+Más autopista	طرق سريعة أكثر
+Alternativa	بديل
+%s por autopista	%s على الطرق السريعة
+Salida	الانطلاق
+Elige el punto de salida	اختر نقطة الانطلاق
+Mi ubicación	موقعي
+Rutas con TomTom	مسارات TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	الأسرع مع حركة المرور الحالية، والأقصر، والأكثر طرقًا سريعة. دون حصة، تستمر المسارات مجانًا مع OSRM

@@ -2452,3 +2452,18 @@ luz encendida	luz acesa
 EOBD (Europa)	EOBD (Europa)
 EOBD y OBD-II	EOBD e OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD e OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	A quota gratuita da TomTom de hoje acabou: volta a consultar amanhã
+Cupo gratis de TomTom de hoy usado	Quota gratuita da TomTom de hoje esgotada
+Rutas (Routing API)	Rotas (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Avisos de trânsito (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Camada de trânsito (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d de %d este mês · hoje %d de %d
+Más corta	Mais curta
+Más autopista	Mais autoestrada
+Alternativa	Alternativa
+%s por autopista	%s em autoestrada
+Salida	Partida
+Elige el punto de salida	Escolha o ponto de partida
+Mi ubicación	A minha localização
+Rutas con TomTom	Rotas com TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Mais rápida com o trânsito atual, mais curta e com mais autoestrada. Sem quota, as rotas continuam grátis com o OSRM

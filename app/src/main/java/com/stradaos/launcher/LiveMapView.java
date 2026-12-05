@@ -1343,6 +1343,7 @@ public class LiveMapView extends View {
         float cos = (float) Math.cos(rad), sin = (float) Math.sin(rad);
         ipText.setTextSize(11.5f * s);
         ipText.setFakeBoldText(true);
+        //noinspection SuspiciousIndentation
         for (int pass = 0; pass < 2; pass++)       // primero lo de menos (gasolineras, descansos), encima avisos y cierres
         for (int k = 0; k < list.size(); k++) {
             Infra.Item it = list.get(k);
@@ -1716,7 +1717,7 @@ public class LiveMapView extends View {
         if (sp == null || !sp.getBoolean("map_traffic", false)) return null;
         String custom = sp.getString("traffic_url", "").trim();
         if (custom.length() > 0) return custom;
-        String key = sp.getString("tomtom_key", "").trim();
+        String key = TomTomQuota.key(sp);
         if (key.length() == 0) return null;
         try {
             String ek = java.net.URLEncoder.encode(key, "UTF-8");
@@ -1739,9 +1740,14 @@ public class LiveMapView extends View {
             if (b != null) return b;
         }
         if (offline()) return null;
+        // teselas de TomTom: dentro del cupo gratis del mes (las guardadas no cuentan)
+        boolean tt = tpl.contains("api.tomtom.com");
+        if (tt && !TomTomQuota.take(getContext(), TomTomQuota.TILES)) return null;
         try {
             String url = tpl.replace("{z}", String.valueOf(z)).replace("{x}", String.valueOf(x)).replace("{y}", String.valueOf(y));
-            byte[] data = Net.get(url, 6000);
+            byte[] data;
+            try { data = Net.get(url, 6000); }
+            catch (Throwable e) { if (tt && TomTomQuota.isRefusal(e)) TomTomQuota.refused(getContext(), TomTomQuota.TILES); throw e; }
             Bitmap b = BitmapFactory.decodeByteArray(data, 0, data.length);
             if (b != null) {
                 FileOutputStream os = new FileOutputStream(f);

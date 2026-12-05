@@ -2453,3 +2453,18 @@ EOBD y OBD-II	EOBD and OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD and OBD-II
 Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Architect's matte stone: fine grain, a grid and registration marks in the corners, huge thin numerals and a needle ruler. Has a light version.
 Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidian and lava: dark glass with ember edges, a lava glow below and rising embers, shift lights and a racing tachometer. Always dark.
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Today's free TomTom allowance is used up: checked again tomorrow
+Cupo gratis de TomTom de hoy usado	Today's free TomTom allowance is used up
+Rutas (Routing API)	Routes (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Traffic alerts (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Traffic layer (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d of %d this month · today %d of %d
+Más corta	Shortest
+Más autopista	Most motorway
+Alternativa	Alternative
+%s por autopista	%s on motorways
+Salida	From
+Elige el punto de salida	Choose the starting point
+Mi ubicación	My location
+Rutas con TomTom	Routes with TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Fastest with current traffic, shortest and most motorway. Without allowance, routes continue free with OSRM

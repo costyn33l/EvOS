@@ -2423,3 +2423,18 @@ EOBD y OBD-II	EOBD și OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD și OBD-II
 Piedra mate de arquitecto: grano fino, retícula y marcas de registro en las esquinas, números finos enormes y una regla con aguja. Tiene versión clara.	Piatră mată de arhitect: granulație fină, grilă și repere în colțuri, cifre subțiri uriașe și o riglă cu ac. Are și variantă deschisă.
 Obsidiana y lava: vidrio oscuro con bordes de brasa, brillo de lava abajo y brasas que suben, luces de cambio y un tacómetro de carreras. Siempre oscuro.	Obsidian și lavă: sticlă întunecată cu margini de jar, strălucire de lavă jos și scântei care urcă, lumini de schimbare a treptei și un turometru de curse. Mereu întunecată.
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Cota gratuită TomTom de azi s-a terminat: se verifică din nou mâine
+Cupo gratis de TomTom de hoy usado	Cota gratuită TomTom de azi s-a terminat
+Rutas (Routing API)	Rute (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Avertizări de trafic (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Strat de trafic (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d din %d luna aceasta · azi %d din %d
+Más corta	Cea mai scurtă
+Más autopista	Mai multă autostradă
+Alternativa	Alternativă
+%s por autopista	%s pe autostradă
+Salida	Plecare
+Elige el punto de salida	Alege punctul de plecare
+Mi ubicación	Locația mea
+Rutas con TomTom	Rute cu TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Cea mai rapidă cu traficul de acum, cea mai scurtă și cea cu mai multă autostradă. Fără cotă, rutele continuă gratuit cu OSRM

@@ -2449,3 +2449,18 @@ luz encendida	Leuchte an
 EOBD (Europa)	EOBD (Europa)
 EOBD y OBD-II	EOBD und OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD und OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Das kostenlose TomTom-Kontingent für heute ist aufgebraucht: morgen wird wieder abgefragt
+Cupo gratis de TomTom de hoy usado	Kostenloses TomTom-Kontingent für heute aufgebraucht
+Rutas (Routing API)	Routen (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Verkehrsmeldungen (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Verkehrsebene (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d von %d diesen Monat · heute %d von %d
+Más corta	Kürzeste
+Más autopista	Mehr Autobahn
+Alternativa	Alternative
+%s por autopista	%s Autobahn
+Salida	Start
+Elige el punto de salida	Startpunkt wählen
+Mi ubicación	Mein Standort
+Rutas con TomTom	Routen mit TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Schnellste mit aktuellem Verkehr, kürzeste und mit mehr Autobahn. Ohne Kontingent geht es kostenlos mit OSRM weiter

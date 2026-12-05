@@ -2424,3 +2424,18 @@ luz encendida	лампа горит
 EOBD (Europa)	EOBD (Европа)
 EOBD y OBD-II	EOBD и OBD-II
 EOBD, OBD y OBD-II	EOBD, OBD и OBD-II
+Cupo gratis de TomTom de hoy usado: se vuelve a consultar mañana	Бесплатная квота TomTom на сегодня исчерпана: следующий запрос завтра
+Cupo gratis de TomTom de hoy usado	Бесплатная квота TomTom на сегодня исчерпана
+Rutas (Routing API)	Маршруты (Routing API)
+Avisos de tráfico (Traffic Incident Details)	Дорожные предупреждения (Traffic Incident Details)
+Capa de tráfico (Traffic Raster Tiles)	Слой трафика (Traffic Raster Tiles)
+%d de %d este mes · hoy %d de %d	%d из %d в этом месяце · сегодня %d из %d
+Más corta	Самый короткий
+Más autopista	Больше автомагистралей
+Alternativa	Альтернатива
+%s por autopista	%s по автомагистралям
+Salida	Откуда
+Elige el punto de salida	Выберите точку отправления
+Mi ubicación	Моё местоположение
+Rutas con TomTom	Маршруты TomTom
+Más rápida con el tráfico de ahora, más corta y con más autopista. Sin cupo, las rutas siguen gratis con OSRM	Самый быстрый с учётом текущего трафика, самый короткий и с большим количеством автомагистралей. Без квоты маршруты бесплатно строятся через OSRM

@@ -112,6 +112,10 @@ public class Nav {
         public double destLat, destLon;
         public boolean offline;
         public String source;       // "tomtom", "osrm", "map", "cache"
+        public double motorwayM;    // metros por autopista (para la variante «Autopista»)
+        public String label;        // «Más rápida · Autopista», «Más corta»… (elegir ruta)
+        /** Ruta desde otro punto de partida (A): solo se muestra; la guía empieza al llegar a A. */
+        public volatile boolean preview;
     }
 
     public interface SearchCb { void onResult(List<Place> places, String error); }
@@ -745,7 +749,8 @@ public class Nav {
                 boolean useTraffic = sp != null && sp.getBoolean("map_traffic", false);
                 boolean checkIncidents = sp != null && sp.getBoolean("nav_incidents", false);
                 boolean checkCameras = sp != null && sp.getBoolean("nav_speed_cams", false);
-                String ttKey = sp != null ? sp.getString("tomtom_key", "").trim() : "";
+                String ttKey = TomTomQuota.key(sp);
+                boolean ttRoute = sp != null && sp.getBoolean("nav_tomtom", true);
                 String customOsrm = sp != null ? normalizeOsrmBase(sp.getString("nav_route_url", "")) : null;
 
                 List<Route> routes = null;
@@ -761,8 +766,13 @@ public class Nav {
                 }
                 if ((routes == null || routes.isEmpty()) && hasNetwork(app)) {
                     String[] errOut = new String[1];
-                    if (useTraffic && ttKey.length() > 0 && customOsrm == null) {
+                    if ((useTraffic || ttRoute) && ttKey.length() > 0 && customOsrm == null) {
                         routes = fetchTomTomList(app, ttKey, lat1, lon1, stopsCopy, wantAlternatives, avoidTolls, avoidHighways, errOut);
+                        // variantes: además de la más rápida (y sus alternativas), la más corta
+                        if (wantAlternatives && routes != null && !routes.isEmpty() && stopsCopy.size() == 1) {
+                            List<Route> sh = fetchTomTomList(app, ttKey, lat1, lon1, stopsCopy, false, avoidTolls, avoidHighways, "shortest", null);
+                            if (sh != null && !sh.isEmpty()) { routes = new ArrayList<Route>(routes); routes.add(sh.get(0)); }
+                        }
                     }
                     if (routes == null || routes.isEmpty()) {
                         routes = fetchOsrmList(app, customOsrm, lat1, lon1, stopsCopy, wantAlternatives, avoidTolls, avoidHighways, errOut);
@@ -776,12 +786,13 @@ public class Nav {
                         if (cached != null) { routes = new ArrayList<Route>(1); routes.add(cached); }
                     }
                 }
+                if (routes != null && routes.size() > 1) routes = variants(routes);
                 if (routes != null && !routes.isEmpty()) {
                     for (Route rt : routes) {
                         rt.waypoints.clear();
                         for (int i = 0; i < stopsCopy.size() - 1; i++) rt.waypoints.add(stopsCopy.get(i));
                     }
-                    if (ttKey.length() > 0 && checkIncidents && hasNetwork(app)) {
+                    if (ttKey.length() > 0 && checkIncidents && hasNetwork(app) && TomTomQuota.take(app, TomTomQuota.INCIDENTS)) {
                         checkRouteIncidents(app, ttKey, routes);
                     }
                     if (checkCameras) {
@@ -801,6 +812,47 @@ public class Nav {
         }).start();
     }
 
+    /**
+     * Las variantes para elegir: la más rápida, la más corta y la de más autopista (cada una gana en lo suyo).
+     * Si una ruta gana en dos cosas lleva las dos etiquetas; rutas casi iguales se juntan. Máximo 3.
+     */
+    static List<Route> variants(List<Route> in) {
+        List<Route> rs = new ArrayList<Route>();
+        for (Route r : in) {
+            boolean dup = false;
+            for (Route o : rs)
+                if (Math.abs(o.totalDistM - r.totalDistM) < Math.max(150, r.totalDistM * 0.01)
+                    && Math.abs(o.totalDurS - r.totalDurS) < Math.max(30, r.totalDurS * 0.02)) { dup = true; break; }
+            if (!dup) rs.add(r);
+        }
+        if (rs.size() < 2) { if (!rs.isEmpty()) rs.get(0).label = I18n.t("Más rápida"); return rs; }
+        Route fast = rs.get(0), shortR = rs.get(0), mw = rs.get(0);
+        for (Route r : rs) {
+            if (r.totalDurS < fast.totalDurS) fast = r;
+            if (r.totalDistM < shortR.totalDistM) shortR = r;
+            double share = r.totalDistM > 0 ? r.motorwayM / r.totalDistM : 0, best = mw.totalDistM > 0 ? mw.motorwayM / mw.totalDistM : 0;
+            if (share > best + 0.02) mw = r;
+        }
+        double lo = 1;
+        for (Route r : rs) lo = Math.min(lo, r.totalDistM > 0 ? r.motorwayM / r.totalDistM : 0);
+        // «más autopista» solo si de verdad lleva más que otra variante (no si todas van igual)
+        boolean anyMw = mw.motorwayM > 1000 && (mw.totalDistM > 0 ? mw.motorwayM / mw.totalDistM : 0) > lo + 0.05;
+        List<Route> out = new ArrayList<Route>(3);
+        out.add(fast);
+        if (!out.contains(shortR)) out.add(shortR);
+        if (anyMw && !out.contains(mw)) out.add(mw);
+        for (Route r : rs) if (out.size() < 3 && !out.contains(r)) out.add(r);
+        for (Route r : out) {
+            StringBuilder b = new StringBuilder();
+            if (r == fast) b.append(I18n.t("Más rápida"));
+            if (r == shortR) { if (b.length() > 0) b.append(" · "); b.append(I18n.t("Más corta")); }
+            if (anyMw && r == mw) { if (b.length() > 0) b.append(" · "); b.append(I18n.t("Más autopista")); }
+            if (b.length() == 0) b.append(I18n.t("Alternativa"));
+            r.label = b.toString();
+        }
+        return out;
+    }
+
     /** Normaliza una URL base de servidor de rutas OSRM (vacía = servidores públicos por defecto). */
     public static String normalizeOsrmBase(String raw) {
         if (raw == null) return null;
@@ -814,6 +866,17 @@ public class Nav {
 
     private static List<Route> fetchTomTomList(Context c, String key, double lat1, double lon1, List<Place> stops,
                                                boolean wantAlternatives, boolean avoidTolls, boolean avoidHighways, String[] errOut) {
+        return fetchTomTomList(c, key, lat1, lon1, stops, wantAlternatives, avoidTolls, avoidHighways, "fastest", errOut);
+    }
+
+    private static List<Route> fetchTomTomList(Context c, String key, double lat1, double lon1, List<Place> stops,
+                                               boolean wantAlternatives, boolean avoidTolls, boolean avoidHighways,
+                                               String routeType, String[] errOut) {
+        // dentro del cupo gratis del mes (si no queda, se calcula con OSRM, gratis)
+        if (!TomTomQuota.take(c, TomTomQuota.ROUTING)) {
+            if (errOut != null) errOut[0] = I18n.t("Cupo gratis de TomTom de hoy usado");
+            return null;
+        }
         try {
             StringBuilder coords = new StringBuilder();
             coords.append(String.format(Locale.US, "%.6f,%.6f", lat1, lon1));
@@ -822,7 +885,7 @@ public class Nav {
             base.append("https://api.tomtom.com/routing/1/calculateRoute/").append(coords)
                 .append("/json?key=").append(URLEncoder.encode(key, "UTF-8"))
                 .append("&traffic=true&instructionsType=text&language=").append(URLEncoder.encode(tomtomLang(), "UTF-8"))
-                .append("&routeType=fastest&sectionType=speedLimit");
+                .append("&routeType=").append(routeType).append("&sectionType=speedLimit&sectionType=motorway");
             if (avoidTolls) base.append("&avoid=tollRoads");
             if (avoidHighways) base.append("&avoid=motorways");
             String url = base.toString();
@@ -831,7 +894,8 @@ public class Nav {
             try {
                 raw = new String(navGet(c, url, 12000), "UTF-8");
             } catch (Throwable firstErr) {
-                if (wantAlternatives && stops.size() == 1) {
+                if (TomTomQuota.isRefusal(firstErr)) throw firstErr;
+                if (wantAlternatives && stops.size() == 1 && TomTomQuota.take(c, TomTomQuota.ROUTING)) {
                     raw = new String(navGet(c, base.toString(), 12000), "UTF-8");
                 } else {
                     throw firstErr;
@@ -839,6 +903,7 @@ public class Nav {
             }
             return parseTomTomList(raw, stops);
         } catch (Throwable e) {
+            if (TomTomQuota.isRefusal(e)) TomTomQuota.refused(c, TomTomQuota.ROUTING);
             if (errOut != null) errOut[0] = shortErr(e);
             return null;
         }
@@ -1583,6 +1648,11 @@ public class Nav {
                             Step st = new Step();
                             st.distM = sObj.optDouble("distance", 0);
                             st.durS = sObj.optDouble("duration", 0);
+                            JSONArray mwInts = sObj.optJSONArray("intersections");
+                            JSONArray cls = mwInts != null && mwInts.length() > 0 && mwInts.optJSONObject(0) != null
+                                ? mwInts.optJSONObject(0).optJSONArray("classes") : null;
+                            if (cls != null) for (int ci = 0; ci < cls.length(); ci++)
+                                if ("motorway".equals(cls.optString(ci))) { r.motorwayM += st.distM; break; }
                             String name = sObj.optString("name", "").trim();
                             String ref = sObj.optString("ref", "").trim();
                             st.street = name.length() > 0 ? name : ref;
@@ -1798,6 +1868,11 @@ public class Nav {
             boolean hasSp = false;
             for (int si = 0; si < secs.length(); si++) {
                 JSONObject sc = secs.optJSONObject(si);
+                if (sc != null && "MOTORWAY".equals(sc.optString("sectionType", ""))) {
+                    int a = Math.max(0, sc.optInt("startPointIndex", 0)), b = Math.min(nPts - 1, sc.optInt("endPointIndex", a));
+                    if (b > a) r.motorwayM += r.cumDistM[b] - r.cumDistM[a];
+                    continue;
+                }
                 if (sc == null || !"SPEED_LIMIT".equals(sc.optString("sectionType", ""))) continue;
                 int kmh = sc.optInt("maxSpeedLimitInKmh", 0);
                 if (kmh <= 0 || kmh > 220) continue;
@@ -2100,6 +2175,12 @@ public class Nav {
         final Route r = active;
         if (r == null || l == null || r.pts == null || r.pts.length < 4) return;
         double lat = l.getLatitude(), lon = l.getLongitude();
+        if (r.preview) {
+            // ruta desde otro punto (A): sin guía ni recálculo hasta que llegues cerca de A
+            if (approxDist(lat, lon, r.pts[0], r.pts[1]) > 80) return;
+            r.preview = false;
+            if (c != null) announceStart(c, r);
+        }
         int nPts = r.pts.length / 2;
 
         // buscar segmento más cercano primero en una ventana local alrededor de curPtIdx
